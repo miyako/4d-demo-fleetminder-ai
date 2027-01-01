@@ -1,0 +1,13 @@
+{
+	"checks": [
+		{
+			"name": "stock receipt and reference persisted",
+			"passed": true
+		},
+		{
+			"name": "receipt remains idempotent after reopen",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T06:22:07.515Z"
+}

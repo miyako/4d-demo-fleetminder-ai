@@ -105,3 +105,88 @@ Catch
 	End if
 	$result.message:="Service verification failed: "+String(Last errors[0].message)
 End try
+
+Function setIntervals($vehicleID : Integer; $days : Integer; $distance : Integer; $hours : Integer; $reason : Text) -> $result : Object
+var $vehicle : cs.VehiclesEntity
+var $event : cs.IntervalEventsEntity
+var $status : Object
+var $user : Text
+var $locked; $inTransaction : Boolean
+$result:=New object("ok"; False; "message"; "Service intervals were not changed.")
+$user:=Current system user
+$reason:=Trim($reason)
+If ((Length(Trim($user))=0) | (ds.UserRoles.query("systemUser = :1 and role = :2"; $user; "Supervisor").length#1))
+	$result.message:="Only a demo supervisor can change service intervals."
+	return $result
+End if
+If (($days<=0) | ($days>3650) | ($distance<=0) | ($distance>1000000) | ($hours<=0) | ($hours>1000000) | (Length($reason)=0) | (Length($reason)>200))
+	$result.message:="Enter positive intervals and a reason."
+	return $result
+End if
+$vehicle:=ds.Vehicles.get($vehicleID)
+If ($vehicle=Null)
+	$result.message:="Select a vehicle."
+	return $result
+End if
+Try
+	$status:=$vehicle.lock()
+	If (Not($status.success))
+		$result.message:="The vehicle is being changed by another process."
+		return $result
+	End if
+	$locked:=True
+	$status:=$vehicle.reload()
+	If (Not($status.success))
+		throw(1001; "Could not reload vehicle: "+String($status.statusText))
+	End if
+	If (($vehicle.serviceDays=$days) & ($vehicle.serviceDistance=$distance) & ($vehicle.serviceHours=$hours))
+		$vehicle.unlock()
+		$result.ok:=True
+		$result.message:="These intervals are already configured."
+		return $result
+	End if
+	ds.startTransaction()
+	$inTransaction:=True
+	$event:=ds.IntervalEvents.new()
+	$event.vehicleID:=$vehicle.ID
+	$event.oldDays:=$vehicle.serviceDays
+	$event.oldDistance:=$vehicle.serviceDistance
+	$event.oldHours:=$vehicle.serviceHours
+	$event.newDays:=$days
+	$event.newDistance:=$distance
+	$event.newHours:=$hours
+	$event.reason:=$reason
+	$event.recordedBy:=$user
+	$event.recordedOn:=Current date
+	$status:=$event.save()
+	If (Not($status.success))
+		throw(1002; "Could not save interval history: "+String($status.statusText))
+	End if
+	$vehicle.serviceDays:=$days
+	$vehicle.serviceDistance:=$distance
+	$vehicle.serviceHours:=$hours
+	$status:=$vehicle.save()
+	If (Not($status.success))
+		throw(1003; "Could not update intervals: "+String($status.statusText))
+	End if
+	If (Not(ds.validateTransaction()))
+		ds.cancelTransaction()
+		$inTransaction:=False
+		$vehicle.unlock()
+		$result.message:="The interval change could not be committed."
+		return $result
+	End if
+	$inTransaction:=False
+	$vehicle.unlock()
+	$locked:=False
+	$result.ok:=True
+	$result.message:="Service intervals updated."
+Catch
+	If ($inTransaction)
+		ds.cancelTransaction()
+	End if
+	If ($locked)
+		$vehicle.unlock()
+	End if
+	$result.message:="Interval change failed: "+String(Last errors[0].message)
+End try

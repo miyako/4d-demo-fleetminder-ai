@@ -37,7 +37,15 @@
 			"passed": true
 		},
 		{
-			"name": "inspection history and latest failure persisted",
+			"name": "vehicle profile versions persisted",
+			"passed": true
+		},
+		{
+			"name": "service interval history persisted",
+			"passed": true
+		},
+		{
+			"name": "inspection history and latest result persisted",
 			"passed": true
 		},
 		{
@@ -45,5 +53,5 @@
 			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T05:56:51.288Z"
+	"timestamp": "2027-01-01T06:21:33.178Z"
 }

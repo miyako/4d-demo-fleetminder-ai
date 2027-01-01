@@ -26,6 +26,9 @@
 		<field name="state" uuid="F0020005000000000000000000000000" type="10" limiting_length="30" not_null="true" never_null="true" id="5"/>
 		<field name="reportedOn" uuid="F0020006000000000000000000000000" type="8" id="6"/>
 		<field name="reading" uuid="F0020007000000000000000000000000" type="4" not_null="true" id="7"/>
+		<field name="resolution" uuid="F0020008000000000000000000000000" type="10" limiting_length="255" never_null="true" id="8"/>
+		<field name="resolvedBy" uuid="F0020009000000000000000000000000" type="10" limiting_length="120" never_null="true" id="9"/>
+		<field name="resolvedOn" uuid="F0020010000000000000000000000000" type="8" id="10"/>
 		<primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
 	</table>
 	<table name="Jobs" uuid="A0030000000000000000000000000000" id="3">
@@ -154,6 +157,9 @@
 		<field name="recordedOn" uuid="F0170005000000000000000000000000" type="8" not_null="true" id="5"/>
 		<field name="source" uuid="F0170006000000000000000000000000" type="10" limiting_length="30" not_null="true" never_null="true" id="6"/>
 		<field name="note" uuid="F0170007000000000000000000000000" type="10" limiting_length="120" never_null="true" id="7"/>
+		<field name="previousOdometer" uuid="F0170008000000000000000000000000" type="4" not_null="true" id="8"/>
+		<field name="previousHours" uuid="F0170009000000000000000000000000" type="4" not_null="true" id="9"/>
+		<field name="recordedBy" uuid="F0170010000000000000000000000000" type="10" limiting_length="120" never_null="true" id="10"/>
 		<primary_key field_name="ID" field_uuid="F0170001000000000000000000000000"/>
 	</table>
 	<table name="Inspections" uuid="A0180000000000000000000000000000" id="18">
@@ -166,6 +172,112 @@
 		<field name="evidence" uuid="F0180007000000000000000000000000" type="10" limiting_length="120" not_null="true" never_null="true" id="7"/>
 		<field name="recordedBy" uuid="F0180008000000000000000000000000" type="10" limiting_length="80" not_null="true" never_null="true" id="8"/>
 		<primary_key field_name="ID" field_uuid="F0180001000000000000000000000000"/>
+	</table>
+	<table name="StockReceipts" uuid="A0190000000000000000000000000000" id="19">
+		<field name="ID" uuid="F0190001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="movementID" uuid="F0190002000000000000000000000000" type="4" unique="true" not_null="true" id="2"/>
+		<field name="operationID" uuid="F0190003000000000000000000000000" type="10" limiting_length="60" unique="true" not_null="true" never_null="true" id="3"/>
+		<field name="reference" uuid="F0190004000000000000000000000000" type="10" limiting_length="120" not_null="true" never_null="true" id="4"/>
+		<field name="recordedBy" uuid="F0190005000000000000000000000000" type="10" limiting_length="80" not_null="true" never_null="true" id="5"/>
+		<primary_key field_name="ID" field_uuid="F0190001000000000000000000000000"/>
+	</table>
+	<table name="VehicleProfiles" uuid="A0200000000000000000000000000000" id="20">
+		<field name="ID" uuid="F0200001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="vehicleID" uuid="F0200002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="ownership" uuid="F0200003000000000000000000000000" type="10" limiting_length="80" not_null="true" never_null="true" id="3"/>
+		<field name="specification" uuid="F0200004000000000000000000000000" type="10" limiting_length="255" not_null="true" never_null="true" id="4"/>
+		<field name="warrantyUntil" uuid="F0200005000000000000000000000000" type="8" id="5"/>
+		<field name="warrantyReference" uuid="F0200006000000000000000000000000" type="10" limiting_length="120" never_null="true" id="6"/>
+		<field name="recordedOn" uuid="F0200007000000000000000000000000" type="8" not_null="true" id="7"/>
+		<field name="recordedBy" uuid="F0200008000000000000000000000000" type="10" limiting_length="120" not_null="true" never_null="true" id="8"/>
+		<primary_key field_name="ID" field_uuid="F0200001000000000000000000000000"/>
+	</table>
+	<table name="DailyChecks" uuid="A0210000000000000000000000000000" id="21">
+		<field name="ID" uuid="F0210001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="vehicleID" uuid="F0210002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="driverID" uuid="F0210003000000000000000000000000" type="4" not_null="true" id="3"/>
+		<field name="checkedOn" uuid="F0210004000000000000000000000000" type="8" not_null="true" id="4"/>
+		<field name="outcome" uuid="F0210005000000000000000000000000" type="10" limiting_length="20" not_null="true" never_null="true" id="5"/>
+		<field name="note" uuid="F0210006000000000000000000000000" type="10" limiting_length="200" not_null="true" never_null="true" id="6"/>
+		<field name="attachmentRef" uuid="F0210007000000000000000000000000" type="10" limiting_length="200" never_null="true" id="7"/>
+		<field name="reading" uuid="F0210008000000000000000000000000" type="4" not_null="true" id="8"/>
+		<field name="recordedBy" uuid="F0210009000000000000000000000000" type="10" limiting_length="120" not_null="true" never_null="true" id="9"/>
+		<primary_key field_name="ID" field_uuid="F0210001000000000000000000000000"/>
+	</table>
+	<table name="JobCosts" uuid="A0220000000000000000000000000000" id="22">
+		<field name="ID" uuid="F0220001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="jobID" uuid="F0220002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="category" uuid="F0220003000000000000000000000000" type="10" limiting_length="30" not_null="true" never_null="true" id="3"/>
+		<field name="description" uuid="F0220004000000000000000000000000" type="10" limiting_length="200" not_null="true" never_null="true" id="4"/>
+		<field name="minutes" uuid="F0220005000000000000000000000000" type="4" not_null="true" id="5"/>
+		<field name="ratePence" uuid="F0220006000000000000000000000000" type="4" not_null="true" id="6"/>
+		<field name="amountPence" uuid="F0220007000000000000000000000000" type="4" not_null="true" id="7"/>
+		<field name="recordedOn" uuid="F0220008000000000000000000000000" type="8" not_null="true" id="8"/>
+		<field name="recordedBy" uuid="F0220009000000000000000000000000" type="10" limiting_length="120" not_null="true" never_null="true" id="9"/>
+		<field name="operationID" uuid="F0220010000000000000000000000000" type="10" limiting_length="60" unique="true" not_null="true" never_null="true" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0220001000000000000000000000000"/>
+	</table>
+	<table name="EnergyEvents" uuid="A0230000000000000000000000000000" id="23">
+		<field name="ID" uuid="F0230001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="vehicleID" uuid="F0230002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="recordedOn" uuid="F0230003000000000000000000000000" type="8" not_null="true" id="3"/>
+		<field name="reading" uuid="F0230004000000000000000000000000" type="4" not_null="true" id="4"/>
+		<field name="centiKWh" uuid="F0230005000000000000000000000000" type="4" not_null="true" id="5"/>
+		<field name="costPence" uuid="F0230006000000000000000000000000" type="4" not_null="true" id="6"/>
+		<field name="operationID" uuid="F0230007000000000000000000000000" type="10" limiting_length="60" unique="true" not_null="true" never_null="true" id="7"/>
+		<primary_key field_name="ID" field_uuid="F0230001000000000000000000000000"/>
+	</table>
+	<table name="BookingEvents" uuid="A0240000000000000000000000000000" id="24">
+		<field name="ID" uuid="F0240001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="bookingID" uuid="F0240002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="kind" uuid="F0240003000000000000000000000000" type="10" limiting_length="30" not_null="true" never_null="true" id="3"/>
+		<field name="oldBayID" uuid="F0240004000000000000000000000000" type="4" not_null="true" id="4"/>
+		<field name="oldMechanicID" uuid="F0240005000000000000000000000000" type="4" not_null="true" id="5"/>
+		<field name="oldDate" uuid="F0240006000000000000000000000000" type="8" id="6"/>
+		<field name="newBayID" uuid="F0240007000000000000000000000000" type="4" not_null="true" id="7"/>
+		<field name="newMechanicID" uuid="F0240008000000000000000000000000" type="4" not_null="true" id="8"/>
+		<field name="newDate" uuid="F0240009000000000000000000000000" type="8" id="9"/>
+		<field name="recordedOn" uuid="F0240010000000000000000000000000" type="8" not_null="true" id="10"/>
+		<field name="recordedBy" uuid="F0240011000000000000000000000000" type="10" limiting_length="120" not_null="true" never_null="true" id="11"/>
+		<primary_key field_name="ID" field_uuid="F0240001000000000000000000000000"/>
+	</table>
+	<table name="RoleControl" uuid="A0250000000000000000000000000000" id="25">
+		<field name="ID" uuid="F0250001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<primary_key field_name="ID" field_uuid="F0250001000000000000000000000000"/>
+	</table>
+	<table name="RoleEvents" uuid="A0260000000000000000000000000000" id="26">
+		<field name="ID" uuid="F0260001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="subject" uuid="F0260002000000000000000000000000" type="10" limiting_length="120" not_null="true" never_null="true" id="2"/>
+		<field name="previousRole" uuid="F0260003000000000000000000000000" type="10" limiting_length="30" not_null="true" never_null="true" id="3"/>
+		<field name="newRole" uuid="F0260004000000000000000000000000" type="10" limiting_length="30" not_null="true" never_null="true" id="4"/>
+		<field name="reason" uuid="F0260005000000000000000000000000" type="10" limiting_length="200" not_null="true" never_null="true" id="5"/>
+		<field name="actor" uuid="F0260006000000000000000000000000" type="10" limiting_length="120" not_null="true" never_null="true" id="6"/>
+		<field name="recordedOn" uuid="F0260007000000000000000000000000" type="8" not_null="true" id="7"/>
+		<primary_key field_name="ID" field_uuid="F0260001000000000000000000000000"/>
+	</table>
+	<table name="IntervalEvents" uuid="A0270000000000000000000000000000" id="27">
+		<field name="ID" uuid="F0270001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="vehicleID" uuid="F0270002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="oldDays" uuid="F0270003000000000000000000000000" type="4" not_null="true" id="3"/>
+		<field name="oldDistance" uuid="F0270004000000000000000000000000" type="4" not_null="true" id="4"/>
+		<field name="oldHours" uuid="F0270005000000000000000000000000" type="4" not_null="true" id="5"/>
+		<field name="newDays" uuid="F0270006000000000000000000000000" type="4" not_null="true" id="6"/>
+		<field name="newDistance" uuid="F0270007000000000000000000000000" type="4" not_null="true" id="7"/>
+		<field name="newHours" uuid="F0270008000000000000000000000000" type="4" not_null="true" id="8"/>
+		<field name="reason" uuid="F0270009000000000000000000000000" type="10" limiting_length="200" not_null="true" never_null="true" id="9"/>
+		<field name="recordedBy" uuid="F0270010000000000000000000000000" type="10" limiting_length="120" not_null="true" never_null="true" id="10"/>
+		<field name="recordedOn" uuid="F0270011000000000000000000000000" type="8" not_null="true" id="11"/>
+		<primary_key field_name="ID" field_uuid="F0270001000000000000000000000000"/>
+	</table>
+	<table name="InspectionRequirements" uuid="A0280000000000000000000000000000" id="28">
+		<field name="ID" uuid="F0280001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="vehicleID" uuid="F0280002000000000000000000000000" type="4" not_null="true" id="2"/>
+		<field name="kind" uuid="F0280003000000000000000000000000" type="10" limiting_length="40" not_null="true" never_null="true" id="3"/>
+		<field name="dueOn" uuid="F0280004000000000000000000000000" type="8" not_null="true" id="4"/>
+		<field name="reason" uuid="F0280005000000000000000000000000" type="10" limiting_length="200" not_null="true" never_null="true" id="5"/>
+		<field name="recordedBy" uuid="F0280006000000000000000000000000" type="10" limiting_length="120" not_null="true" never_null="true" id="6"/>
+		<field name="recordedOn" uuid="F0280007000000000000000000000000" type="8" not_null="true" id="7"/>
+		<primary_key field_name="ID" field_uuid="F0280001000000000000000000000000"/>
 	</table>
 	<relation uuid="D0010000000000000000000000000000" name_Nto1="vehicle" name_1toN="defects" state="1" integrity="reject">
 		<related_field kind="source">
@@ -360,15 +472,137 @@
 		</related_field>
 	</relation>
 	<relation uuid="D0120000000000000000000000000000" name_Nto1="vehicle" name_1toN="meterEvents" state="1" integrity="reject">
-		<related_field kind="source"><field_ref uuid="F0170002000000000000000000000000" name="vehicleID"><table_ref uuid="A0170000000000000000000000000000" name="MeterEvents"/></field_ref></related_field>
-		<related_field kind="destination"><field_ref uuid="F0010001000000000000000000000000" name="ID"><table_ref uuid="A0010000000000000000000000000000" name="Vehicles"/></field_ref></related_field>
+		<related_field kind="source">
+			<field_ref uuid="F0170002000000000000000000000000" name="vehicleID">
+				<table_ref uuid="A0170000000000000000000000000000" name="MeterEvents"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Vehicles"/>
+			</field_ref>
+		</related_field>
 	</relation>
 	<relation uuid="D0130000000000000000000000000000" name_Nto1="vehicle" name_1toN="inspections" state="1" integrity="reject">
-		<related_field kind="source"><field_ref uuid="F0180002000000000000000000000000" name="vehicleID"><table_ref uuid="A0180000000000000000000000000000" name="Inspections"/></field_ref></related_field>
-		<related_field kind="destination"><field_ref uuid="F0010001000000000000000000000000" name="ID"><table_ref uuid="A0010000000000000000000000000000" name="Vehicles"/></field_ref></related_field>
+		<related_field kind="source">
+			<field_ref uuid="F0180002000000000000000000000000" name="vehicleID">
+				<table_ref uuid="A0180000000000000000000000000000" name="Inspections"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Vehicles"/>
+			</field_ref>
+		</related_field>
 	</relation>
-	<index kind="regular" unique_keys="true" uuid="C0180001000000000000000000000000" type="1"><field_ref uuid="F0180001000000000000000000000000" name="ID"><table_ref uuid="A0180000000000000000000000000000" name="Inspections"/></field_ref></index>
-	<index kind="regular" unique_keys="true" uuid="C0170001000000000000000000000000" type="1"><field_ref uuid="F0170001000000000000000000000000" name="ID"><table_ref uuid="A0170000000000000000000000000000" name="MeterEvents"/></field_ref></index>
+	<relation uuid="D0140000000000000000000000000000" name_Nto1="movement" name_1toN="receipts" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0190002000000000000000000000000" name="movementID">
+				<table_ref uuid="A0190000000000000000000000000000" name="StockReceipts"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0080001000000000000000000000000" name="ID">
+				<table_ref uuid="A0080000000000000000000000000000" name="StockMovements"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0150000000000000000000000000000" name_Nto1="vehicle" name_1toN="profiles" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0200002000000000000000000000000" name="vehicleID">
+				<table_ref uuid="A0200000000000000000000000000000" name="VehicleProfiles"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Vehicles"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0160000000000000000000000000000" name_Nto1="vehicle" name_1toN="dailyChecks" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0210002000000000000000000000000" name="vehicleID">
+				<table_ref uuid="A0210000000000000000000000000000" name="DailyChecks"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Vehicles"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0170000000000000000000000000000" name_Nto1="driver" name_1toN="dailyChecks" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0210003000000000000000000000000" name="driverID">
+				<table_ref uuid="A0210000000000000000000000000000" name="DailyChecks"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0040001000000000000000000000000" name="ID">
+				<table_ref uuid="A0040000000000000000000000000000" name="Drivers"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0180000000000000000000000000000" name_Nto1="job" name_1toN="costs" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0220002000000000000000000000000" name="jobID">
+				<table_ref uuid="A0220000000000000000000000000000" name="JobCosts"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="Jobs"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0190000000000000000000000000000" name_Nto1="vehicle" name_1toN="energyEvents" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0230002000000000000000000000000" name="vehicleID">
+				<table_ref uuid="A0230000000000000000000000000000" name="EnergyEvents"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Vehicles"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0200000000000000000000000000000" name_Nto1="booking" name_1toN="events" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0240002000000000000000000000000" name="bookingID">
+				<table_ref uuid="A0240000000000000000000000000000" name="BookingEvents"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0160001000000000000000000000000" name="ID">
+				<table_ref uuid="A0160000000000000000000000000000" name="Bookings"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0210000000000000000000000000000" name_Nto1="vehicle" name_1toN="intervalEvents" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0270002000000000000000000000000" name="vehicleID">
+				<table_ref uuid="A0270000000000000000000000000000" name="IntervalEvents"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Vehicles"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0220000000000000000000000000000" name_Nto1="vehicle" name_1toN="inspectionRequirements" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0280002000000000000000000000000" name="vehicleID">
+				<table_ref uuid="A0280000000000000000000000000000" name="InspectionRequirements"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Vehicles"/>
+			</field_ref>
+		</related_field>
+	</relation>
 	<index kind="regular" unique_keys="true" uuid="2C18EBFD52C24F148E98928ED618FFD0" type="1">
 		<field_ref uuid="F0030001000000000000000000000000" name="ID">
 			<table_ref uuid="A0030000000000000000000000000000" name="Jobs"/>
@@ -492,6 +726,86 @@
 	<index kind="regular" unique_keys="true" uuid="C0160008000000000000000000000000" type="1">
 		<field_ref uuid="F0160008000000000000000000000000" name="mechanicKey">
 			<table_ref uuid="A0160000000000000000000000000000" name="Bookings"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0170001000000000000000000000000" type="1">
+		<field_ref uuid="F0170001000000000000000000000000" name="ID">
+			<table_ref uuid="A0170000000000000000000000000000" name="MeterEvents"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0180001000000000000000000000000" type="1">
+		<field_ref uuid="F0180001000000000000000000000000" name="ID">
+			<table_ref uuid="A0180000000000000000000000000000" name="Inspections"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0190001000000000000000000000000" type="1">
+		<field_ref uuid="F0190001000000000000000000000000" name="ID">
+			<table_ref uuid="A0190000000000000000000000000000" name="StockReceipts"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0190002000000000000000000000000" type="1">
+		<field_ref uuid="F0190002000000000000000000000000" name="movementID">
+			<table_ref uuid="A0190000000000000000000000000000" name="StockReceipts"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0190003000000000000000000000000" type="1">
+		<field_ref uuid="F0190003000000000000000000000000" name="operationID">
+			<table_ref uuid="A0190000000000000000000000000000" name="StockReceipts"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0200001000000000000000000000000" type="1">
+		<field_ref uuid="F0200001000000000000000000000000" name="ID">
+			<table_ref uuid="A0200000000000000000000000000000" name="VehicleProfiles"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0210001000000000000000000000000" type="1">
+		<field_ref uuid="F0210001000000000000000000000000" name="ID">
+			<table_ref uuid="A0210000000000000000000000000000" name="DailyChecks"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0220001000000000000000000000000" type="1">
+		<field_ref uuid="F0220001000000000000000000000000" name="ID">
+			<table_ref uuid="A0220000000000000000000000000000" name="JobCosts"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0220010000000000000000000000000" type="1">
+		<field_ref uuid="F0220010000000000000000000000000" name="operationID">
+			<table_ref uuid="A0220000000000000000000000000000" name="JobCosts"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0230001000000000000000000000000" type="1">
+		<field_ref uuid="F0230001000000000000000000000000" name="ID">
+			<table_ref uuid="A0230000000000000000000000000000" name="EnergyEvents"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0230007000000000000000000000000" type="1">
+		<field_ref uuid="F0230007000000000000000000000000" name="operationID">
+			<table_ref uuid="A0230000000000000000000000000000" name="EnergyEvents"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0240001000000000000000000000000" type="1">
+		<field_ref uuid="F0240001000000000000000000000000" name="ID">
+			<table_ref uuid="A0240000000000000000000000000000" name="BookingEvents"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0250001000000000000000000000000" type="1">
+		<field_ref uuid="F0250001000000000000000000000000" name="ID">
+			<table_ref uuid="A0250000000000000000000000000000" name="RoleControl"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0260001000000000000000000000000" type="1">
+		<field_ref uuid="F0260001000000000000000000000000" name="ID">
+			<table_ref uuid="A0260000000000000000000000000000" name="RoleEvents"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0270001000000000000000000000000" type="1">
+		<field_ref uuid="F0270001000000000000000000000000" name="ID">
+			<table_ref uuid="A0270000000000000000000000000000" name="IntervalEvents"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0280001000000000000000000000000" type="1">
+		<field_ref uuid="F0280001000000000000000000000000" name="ID">
+			<table_ref uuid="A0280000000000000000000000000000" name="InspectionRequirements"/>
 		</field_ref>
 	</index>
 	<index kind="regular" unique_keys="true" uuid="D05164936A7B4BFEBE4D330E8668A801" type="1">

@@ -1,11 +1,13 @@
 #DECLARE -> $ok : Boolean
 var $vehicle : cs.VehiclesEntity
+var $profile : cs.VehicleProfilesEntity
 var $driver : cs.DriversEntity
 var $part : cs.PartsEntity
 var $movement : cs.StockMovementsEntity
 var $service : cs.ServiceRecordsEntity
 var $fuel : cs.FuelEventsEntity
 var $role : cs.UserRolesEntity
+var $roleControl : cs.RoleControlEntity
 var $bay : cs.BaysEntity
 var $mechanic : cs.MechanicsEntity
 var $meter : cs.MeterEventsEntity
@@ -16,7 +18,10 @@ var $i; $j : Integer
 If (ds.Vehicles.all().length>0)
 	return True
 End if
-If ((ds.Defects.all().length>0) | (ds.Jobs.all().length>0) | (ds.Drivers.all().length>0) | (ds.Assignments.all().length>0) | (ds.Parts.all().length>0) | (ds.Reservations.all().length>0) | (ds.StockMovements.all().length>0) | (ds.ServiceRecords.all().length>0) | (ds.JobTasks.all().length>0) | (ds.FuelEvents.all().length>0) | (ds.UserRoles.all().length>0) | (ds.ReleaseEvents.all().length>0) | (ds.Bays.all().length>0) | (ds.Mechanics.all().length>0) | (ds.Bookings.all().length>0) | (ds.MeterEvents.all().length>0) | (ds.Inspections.all().length>0))
+If ((ds.Defects.all().length>0) | (ds.Jobs.all().length>0) | (ds.Drivers.all().length>0) | (ds.Assignments.all().length>0) | (ds.Parts.all().length>0) | (ds.Reservations.all().length>0) | (ds.StockMovements.all().length>0) | (ds.ServiceRecords.all().length>0) | (ds.JobTasks.all().length>0) | (ds.FuelEvents.all().length>0) | (ds.UserRoles.all().length>0) | (ds.ReleaseEvents.all().length>0) | (ds.Bays.all().length>0) | (ds.Mechanics.all().length>0) | (ds.Bookings.all().length>0) | (ds.MeterEvents.all().length>0) | (ds.Inspections.all().length>0) | (ds.StockReceipts.all().length>0) | (ds.VehicleProfiles.all().length>0) | (ds.DailyChecks.all().length>0) | (ds.JobCosts.all().length>0) | (ds.EnergyEvents.all().length>0))
+	return False
+End if
+If ((ds.BookingEvents.all().length>0) | (ds.RoleControl.all().length>0) | (ds.RoleEvents.all().length>0) | (ds.IntervalEvents.all().length>0) | (ds.InspectionRequirements.all().length>0))
 	return False
 End if
 $systemUser:=Current system user
@@ -62,6 +67,11 @@ Try
 	$status:=$role.save()
 	If (Not($status.success))
 		throw(1008; "Could not save demo supervisor: "+String($status.statusText))
+	End if
+	$roleControl:=ds.RoleControl.new()
+	$status:=$roleControl.save()
+	If (Not($status.success))
+		throw(1013; "Could not save role control: "+String($status.statusText))
 	End if
 	For ($i; 0; $bayNames.length-1)
 		$bay:=ds.Bays.new()
@@ -118,12 +128,27 @@ Try
 		$meter.vehicleID:=$vehicle.ID
 		$meter.odometer:=$vehicle.odometer
 		$meter.engineHours:=$vehicle.engineHours
+		$meter.previousOdometer:=$vehicle.odometer
+		$meter.previousHours:=$vehicle.engineHours
+		$meter.recordedBy:="Synthetic seed"
 		$meter.recordedOn:=Current date
 		$meter.source:="Seed"
 		$meter.note:="Synthetic opening reading"
 		$status:=$meter.save()
 		If (Not($status.success))
 			throw(1011; "Could not save demo meter reading: "+String($status.statusText))
+		End if
+		$profile:=ds.VehicleProfiles.new()
+		$profile.vehicleID:=$vehicle.ID
+		$profile.ownership:="Westborough Services (synthetic)"
+		$profile.specification:=$vehicle.description+" / "+$vehicle.energyType
+		$profile.warrantyUntil:=Current date+180
+		$profile.warrantyReference:="DEMO-WARRANTY-"+$vehicle.assetCode
+		$profile.recordedOn:=Current date
+		$profile.recordedBy:="Synthetic seed"
+		$status:=$profile.save()
+		If (Not($status.success))
+			throw(1012; "Could not save demo profile: "+String($status.statusText))
 		End if
 		$service:=ds.ServiceRecords.new()
 		$service.vehicleID:=$vehicle.ID

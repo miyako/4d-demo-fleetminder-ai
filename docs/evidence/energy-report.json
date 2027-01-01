@@ -1,0 +1,46 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "charging rejected for diesel",
+			"passed": true
+		},
+		{
+			"name": "backward charging reading rejected",
+			"passed": true
+		},
+		{
+			"name": "charging transaction recorded",
+			"passed": true
+		},
+		{
+			"name": "charging retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "operation ID cannot change amount",
+			"passed": true
+		},
+		{
+			"name": "second charging transaction recorded",
+			"passed": true
+		},
+		{
+			"name": "charging cost per distance calculated",
+			"passed": true
+		},
+		{
+			"name": "meter correction recorded",
+			"passed": true
+		},
+		{
+			"name": "meter correction suppresses misleading cost per distance",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T06:22:00.819Z"
+}

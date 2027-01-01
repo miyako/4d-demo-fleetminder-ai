@@ -3,16 +3,16 @@
   "windowSizingX": "fixed",
   "windowSizingY": "fixed",
   "windowMinWidth": 800,
-  "windowMinHeight": 570,
+  "windowMinHeight": 600,
   "events": ["onLoad"],
-  "windowTitle": "FleetMinder - Fuel and cost",
+  "windowTitle": "FleetMinder - Energy and cost",
   "destination": "detailScreen",
   "method": "method.4dm",
   "pages": [
     {"objects": {}},
     {"objects": {
-      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 800, "height": 570, "class": "surface"},
-      "Title": {"type": "text", "left": 30, "top": 25, "width": 740, "height": 35, "text": "Fuel and cost", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 800, "height": 600, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 740, "height": 35, "text": "Energy and cost", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
       "Vehicle": {"type": "input", "left": 30, "top": 70, "width": 740, "height": 25, "dataSource": "Form.vehicleTitle", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "muted"},
       "Events": {
         "type": "listbox", "left": 30, "top": 110, "width": 740, "height": 180,
@@ -21,21 +21,22 @@
           {"name": "date", "dataSource": "This.recordedOn", "width": 140, "truncateMode": "none", "enterable": false, "header": {"name": "dateHeader", "text": "Date"}},
           {"name": "fuel", "dataSource": "This.fuelType", "width": 120, "truncateMode": "none", "enterable": false, "header": {"name": "fuelHeader", "text": "Fuel"}},
           {"name": "reading", "dataSource": "This.reading", "width": 150, "truncateMode": "none", "enterable": false, "header": {"name": "readingHeader", "text": "Odometer (km)"}},
-          {"name": "quantity", "dataSource": "This.centilitres", "width": 150, "truncateMode": "none", "enterable": false, "header": {"name": "quantityHeader", "text": "Centilitres"}},
+          {"name": "quantity", "dataSource": "This.quantity", "width": 150, "truncateMode": "none", "enterable": false, "header": {"name": "quantityHeader", "text": "Hundredths"}},
           {"name": "cost", "dataSource": "This.costPence", "width": 150, "truncateMode": "none", "enterable": false, "header": {"name": "costHeader", "text": "Cost (pence)"}}
         ]
       },
       "Summary": {"type": "input", "left": 30, "top": 300, "width": 740, "height": 25, "dataSource": "Form.summary", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"},
       "Explanation": {"type": "text", "left": 30, "top": 333, "width": 740, "height": 25, "text": "Spend after the first event / distance since it; assumes all purchases are recorded.", "fontSize": 11, "class": "muted"},
-      "ReadingLabel": {"type": "text", "left": 30, "top": 375, "width": 210, "height": 20, "text": "Odometer (km)", "class": "ink"},
-      "QuantityLabel": {"type": "text", "left": 275, "top": 375, "width": 210, "height": 20, "text": "Centilitres (100 = 1 litre)", "class": "ink"},
-      "CostLabel": {"type": "text", "left": 520, "top": 375, "width": 210, "height": 20, "text": "Cost (pence)", "class": "ink"},
-      "Reading": {"type": "input", "left": 30, "top": 400, "width": 210, "height": 30, "dataSource": "Form.reading", "dataSourceTypeHint": "integer"},
-      "Quantity": {"type": "input", "left": 275, "top": 400, "width": 210, "height": 30, "dataSource": "Form.quantity", "dataSourceTypeHint": "integer"},
-      "Cost": {"type": "input", "left": 520, "top": 400, "width": 210, "height": 30, "dataSource": "Form.cost", "dataSourceTypeHint": "integer"},
-      "Record": {"type": "button", "left": 30, "top": 460, "width": 200, "height": 30, "text": "Record fuel purchase", "method": "ObjectMethods/Record.4dm", "events": ["onClick"]},
-      "Close": {"type": "button", "left": 655, "top": 460, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
-      "Feedback": {"type": "input", "left": 30, "top": 510, "width": 740, "height": 28, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none"}
+      "WorkCosts": {"type": "input", "left": 30, "top": 362, "width": 740, "height": 25, "dataSource": "Form.workCostSummary", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"},
+      "ReadingLabel": {"type": "text", "left": 30, "top": 405, "width": 210, "height": 20, "text": "Odometer (km)", "class": "ink"},
+      "QuantityLabel": {"type": "input", "left": 275, "top": 405, "width": 210, "height": 20, "dataSource": "Form.quantityLabel", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"},
+      "CostLabel": {"type": "text", "left": 520, "top": 405, "width": 210, "height": 20, "text": "Cost (pence)", "class": "ink"},
+      "Reading": {"type": "input", "left": 30, "top": 430, "width": 210, "height": 30, "dataSource": "Form.reading", "dataSourceTypeHint": "integer"},
+      "Quantity": {"type": "input", "left": 275, "top": 430, "width": 210, "height": 30, "dataSource": "Form.quantity", "dataSourceTypeHint": "integer"},
+      "Cost": {"type": "input", "left": 520, "top": 430, "width": 210, "height": 30, "dataSource": "Form.cost", "dataSourceTypeHint": "integer"},
+      "Record": {"type": "button", "left": 30, "top": 490, "width": 200, "height": 30, "text": "Record purchase", "method": "ObjectMethods/Record.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 655, "top": 490, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 540, "width": 740, "height": 28, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none"}
     }}
   ]
 }

@@ -7,6 +7,9 @@ var $event : cs.ReleaseEventsEntity
 var $bookings : cs.BookingsSelection
 var $booking : cs.BookingsEntity
 var $status : Object
+var $inspections : cs.InspectionService
+var $block : Text
+var $scheduler : cs.ScheduleService
 var $vehicleLocked; $jobLocked; $inTransaction : Boolean
 $result:=New object("ok"; False; "message"; "Vehicle was not released.")
 $user:=Current system user
@@ -75,6 +78,14 @@ Try
 		$vehicle.unlock()
 		return $result
 	End if
+	$inspections:=cs.InspectionService.new()
+	$block:=$inspections.blockingMessage($vehicle.ID)
+	If (Length($block)>0)
+		$result.message:=$block
+		$job.unlock()
+		$vehicle.unlock()
+		return $result
+	End if
 	ds.startTransaction()
 	$inTransaction:=True
 	$bookings:=ds.Bookings.query("jobID = :1 and state = :2"; $job.ID; "Booked")
@@ -87,8 +98,16 @@ Try
 		If (Not($status.success))
 			throw(1007; "Could not close the workshop booking: "+String($status.statusText))
 		End if
+		$scheduler:=cs.ScheduleService.new()
+		$status:=$scheduler.saveEvent($booking; "Closed"; $booking.bayID; $booking.mechanicID; $booking.plannedDate)
+		If (Not($status.success))
+			throw(1008; "Could not save booking history: "+String($status.statusText))
+		End if
 	End if
 	$defect.state:="Resolved"
+	$defect.resolution:=Trim($note)
+	$defect.resolvedBy:=$user
+	$defect.resolvedOn:=Current date
 	$status:=$defect.save()
 	If (Not($status.success))
 		throw(1003; "Could not resolve defect: "+String($status.statusText))

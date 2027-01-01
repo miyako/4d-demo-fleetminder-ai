@@ -1,0 +1,58 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "passing check records odometer",
+			"passed": true
+		},
+		{
+			"name": "check retains driver and attachment reference",
+			"passed": true
+		},
+		{
+			"name": "concern creates non-critical defect",
+			"passed": true
+		},
+		{
+			"name": "minor resolution requires note",
+			"passed": true
+		},
+		{
+			"name": "minor resolution records sign-off",
+			"passed": true
+		},
+		{
+			"name": "minor resolution cannot be overwritten",
+			"passed": true
+		},
+		{
+			"name": "backward reading rejects entire check",
+			"passed": true
+		},
+		{
+			"name": "route assigned",
+			"passed": true
+		},
+		{
+			"name": "critical check applies safety hold",
+			"passed": true
+		},
+		{
+			"name": "critical check interrupts route",
+			"passed": true
+		},
+		{
+			"name": "failed critical check rolls back record",
+			"passed": true
+		},
+		{
+			"name": "daily check meter history retained",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T06:21:56.411Z"
+}

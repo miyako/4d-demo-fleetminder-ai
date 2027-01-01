@@ -29,6 +29,8 @@
       "Parts": {"type": "button", "left": 230, "top": 360, "width": 150, "height": 30, "text": "Issue parts", "method": "ObjectMethods/Parts.4dm", "events": ["onClick"]},
       "Tasks": {"type": "button", "left": 390, "top": 360, "width": 160, "height": 30, "text": "Workshop tasks", "method": "ObjectMethods/Tasks.4dm", "events": ["onClick"]},
       "Schedule": {"type": "button", "left": 30, "top": 410, "width": 190, "height": 30, "text": "Plan workshop capacity", "method": "ObjectMethods/Schedule.4dm", "events": ["onClick"]},
+      "Inventory": {"type": "button", "left": 230, "top": 410, "width": 150, "height": 30, "text": "Manage stock", "method": "ObjectMethods/Inventory.4dm", "events": ["onClick"]},
+      "Costs": {"type": "button", "left": 390, "top": 410, "width": 160, "height": 30, "text": "Labour and costs", "method": "ObjectMethods/Costs.4dm", "events": ["onClick"]},
       "Close": {"type": "button", "left": 575, "top": 410, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
       "Feedback": {"type": "input", "left": 30, "top": 465, "width": 660, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none"}
     }}

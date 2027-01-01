@@ -3,6 +3,9 @@ var $vehicle : cs.VehiclesEntity
 var $driver : cs.DriversEntity
 var $assignment : cs.AssignmentsEntity
 var $status : Object
+var $inspections : cs.InspectionService
+var $block : Text
+var $vehicleLocked; $driverLocked; $inTransaction : Boolean
 $result:=New object("ok"; False; "message"; "Assignment was not created.")
 $vehicle:=ds.Vehicles.get($vehicleID)
 $driver:=ds.Drivers.get($driverID)
@@ -14,20 +17,56 @@ If (Length(Trim($route))=0)
 	$result.message:="Enter a route or operational task."
 	return $result
 End if
-If (($vehicle.status#"Available") | (ds.Defects.query("vehicleID = :1 and severity = :2 and state = :3"; $vehicleID; "Critical"; "Open").length>0))
-	$result.message:="This vehicle is not available for duty."
-	return $result
-End if
-If ($driver.status#"Available")
-	$result.message:="This driver is already assigned."
-	return $result
-End if
-If (($vehicle.qualification#$driver.qualification) & Not(($vehicle.qualification="Car") & ($driver.qualification="HGV")))
-	$result.message:="The driver does not have the required qualification."
-	return $result
-End if
 Try
+	$status:=$vehicle.lock()
+	If (Not($status.success))
+		$result.message:="The vehicle is being changed by another process."
+		return $result
+	End if
+	$vehicleLocked:=True
+	$status:=$driver.lock()
+	If (Not($status.success))
+		$vehicle.unlock()
+		$result.message:="The driver is being changed by another process."
+		return $result
+	End if
+	$driverLocked:=True
+	$status:=$vehicle.reload()
+	If (Not($status.success))
+		throw(1004; "Could not reload vehicle: "+String($status.statusText))
+	End if
+	$status:=$driver.reload()
+	If (Not($status.success))
+		throw(1005; "Could not reload driver: "+String($status.statusText))
+	End if
+	If (($vehicle.status#"Available") | (ds.Defects.query("vehicleID = :1 and severity = :2 and state = :3"; $vehicleID; "Critical"; "Open").length>0))
+		$result.message:="This vehicle is not available for duty."
+		$driver.unlock()
+		$vehicle.unlock()
+		return $result
+	End if
+	$inspections:=cs.InspectionService.new()
+	$block:=$inspections.blockingMessage($vehicleID)
+	If (Length($block)>0)
+		$result.message:=$block
+		$driver.unlock()
+		$vehicle.unlock()
+		return $result
+	End if
+	If ($driver.status#"Available")
+		$result.message:="This driver is already assigned."
+		$driver.unlock()
+		$vehicle.unlock()
+		return $result
+	End if
+	If (($vehicle.qualification#$driver.qualification) & Not(($vehicle.qualification="Car") & ($driver.qualification="HGV")))
+		$result.message:="The driver does not have the required qualification."
+		$driver.unlock()
+		$vehicle.unlock()
+		return $result
+	End if
 	ds.startTransaction()
+	$inTransaction:=True
 	$assignment:=ds.Assignments.new()
 	$assignment.vehicleID:=$vehicle.ID
 	$assignment.driverID:=$driver.ID
@@ -50,13 +89,29 @@ Try
 	End if
 	If (Not(ds.validateTransaction()))
 		ds.cancelTransaction()
+		$inTransaction:=False
+		$driver.unlock()
+		$vehicle.unlock()
 		$result.message:="The assignment could not be committed."
 		return $result
 	End if
+	$inTransaction:=False
+	$driver.unlock()
+	$driverLocked:=False
+	$vehicle.unlock()
+	$vehicleLocked:=False
 	$result.ok:=True
 	$result.message:="Vehicle assigned to "+$route+"."
 Catch
-	ds.cancelTransaction()
+	If ($inTransaction)
+		ds.cancelTransaction()
+	End if
+	If ($driverLocked)
+		$driver.unlock()
+	End if
+	If ($vehicleLocked)
+		$vehicle.unlock()
+	End if
 	$result.message:="Assignment failed: "+String(Last errors[0].message)
 End try
 
@@ -65,7 +120,7 @@ var $assignment : cs.AssignmentsEntity
 var $vehicle : cs.VehiclesEntity
 var $driver : cs.DriversEntity
 var $status : Object
-var $inTransaction : Boolean
+var $inTransaction; $vehicleLocked; $driverLocked : Boolean
 $result:=New object("ok"; False; "message"; "Assignment was not completed.")
 $assignment:=ds.Assignments.get($assignmentID)
 If ($assignment=Null)
@@ -78,15 +133,44 @@ If (($vehicle=Null) | ($driver=Null))
 	$result.message:="The assigned vehicle or driver no longer exists."
 	return $result
 End if
-If (($assignment.state#"Active") | ($vehicle.status#"Assigned") | ($driver.status#"Assigned"))
-	$result.message:="Only an active, consistent assignment can be completed."
-	return $result
-End if
-If (ds.Defects.query("vehicleID = :1 and severity = :2 and state = :3"; $vehicle.ID; "Critical"; "Open").length>0)
-	$result.message:="The vehicle has an open critical defect; it cannot be made available."
-	return $result
-End if
 Try
+	$status:=$vehicle.lock()
+	If (Not($status.success))
+		$result.message:="The vehicle is being changed by another process."
+		return $result
+	End if
+	$vehicleLocked:=True
+	$status:=$driver.lock()
+	If (Not($status.success))
+		$vehicle.unlock()
+		$result.message:="The driver is being changed by another process."
+		return $result
+	End if
+	$driverLocked:=True
+	$status:=$vehicle.reload()
+	If (Not($status.success))
+		throw(1004; "Could not reload vehicle: "+String($status.statusText))
+	End if
+	$status:=$driver.reload()
+	If (Not($status.success))
+		throw(1005; "Could not reload driver: "+String($status.statusText))
+	End if
+	$status:=$assignment.reload()
+	If (Not($status.success))
+		throw(1006; "Could not reload assignment: "+String($status.statusText))
+	End if
+	If (($assignment.vehicleID#$vehicle.ID) | ($assignment.driverID#$driver.ID) | ($assignment.state#"Active") | ($vehicle.status#"Assigned") | ($driver.status#"Assigned"))
+		$result.message:="Only an active, consistent assignment can be completed."
+		$driver.unlock()
+		$vehicle.unlock()
+		return $result
+	End if
+	If (ds.Defects.query("vehicleID = :1 and severity = :2 and state = :3"; $vehicle.ID; "Critical"; "Open").length>0)
+		$result.message:="The vehicle has an open critical defect; it cannot be made available."
+		$driver.unlock()
+		$vehicle.unlock()
+		return $result
+	End if
 	ds.startTransaction()
 	$inTransaction:=True
 	$assignment.state:="Completed"
@@ -108,15 +192,27 @@ Try
 	If (Not(ds.validateTransaction()))
 		ds.cancelTransaction()
 		$inTransaction:=False
+		$driver.unlock()
+		$vehicle.unlock()
 		$result.message:="The completion could not be committed."
 		return $result
 	End if
 	$inTransaction:=False
+	$driver.unlock()
+	$driverLocked:=False
+	$vehicle.unlock()
+	$vehicleLocked:=False
 	$result.ok:=True
 	$result.message:="Assignment completed; vehicle and driver are available."
 Catch
 	If ($inTransaction)
 		ds.cancelTransaction()
+	End if
+	If ($driverLocked)
+		$driver.unlock()
+	End if
+	If ($vehicleLocked)
+		$vehicle.unlock()
 	End if
 	$result.message:="Assignment completion failed: "+String(Last errors[0].message)
 End try

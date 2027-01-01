@@ -66,6 +66,9 @@ Try
 	$meter.vehicleID:=$vehicle.ID
 	$meter.odometer:=$reading
 	$meter.engineHours:=$vehicle.engineHours
+	$meter.previousOdometer:=$vehicle.odometer
+	$meter.previousHours:=$vehicle.engineHours
+	$meter.recordedBy:=Current system user
 	$meter.recordedOn:=Current date
 	$meter.source:="Fuel"
 	$meter.note:=$operationID
@@ -107,6 +110,10 @@ var $cost : Real
 $result:=New object("ok"; False; "message"; "At least two fuel readings with increasing distance are required.")
 $events:=ds.FuelEvents.query("vehicleID = :1"; $vehicleID).orderBy("recordedOn, ID")
 If ($events.length<2)
+	return $result
+End if
+If (ds.MeterEvents.query("vehicleID = :1 and source = :2 and recordedOn >= :3 and recordedOn <= :4"; $vehicleID; "Correction"; $events[0].recordedOn; $events[$events.length-1].recordedOn).length>0)
+	$result.message:="Cost per distance is unavailable across a meter correction."
 	return $result
 End if
 $distance:=$events[$events.length-1].reading-$events[0].reading

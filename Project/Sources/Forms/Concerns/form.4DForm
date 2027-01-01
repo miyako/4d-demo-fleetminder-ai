@@ -1,0 +1,29 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed", "windowSizingY": "fixed",
+  "windowMinWidth": 740, "windowMinHeight": 480,
+  "events": ["onLoad"], "windowTitle": "FleetMinder - Minor concerns",
+  "destination": "detailScreen", "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 740, "height": 480, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 680, "height": 35, "text": "Open minor concerns", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Intro": {"type": "text", "left": 30, "top": 67, "width": 680, "height": 25, "text": "A demo supervisor records the resolution; critical jobs use workshop sign-off.", "class": "muted"},
+      "Rows": {
+        "type": "listbox", "left": 30, "top": 110, "width": 680, "height": 180,
+        "listboxType": "collection", "dataSource": "Form.rows", "currentItemSource": "Form.selected", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "asset", "dataSource": "This.vehicle.assetCode", "width": 130, "enterable": false, "header": {"name": "assetHeader", "text": "Asset"}},
+          {"name": "description", "dataSource": "This.description", "width": 370, "enterable": false, "header": {"name": "descriptionHeader", "text": "Concern"}},
+          {"name": "date", "dataSource": "This.reportedOn", "width": 150, "enterable": false, "header": {"name": "dateHeader", "text": "Reported"}}
+        ]
+      },
+      "NoteLabel": {"type": "text", "left": 30, "top": 310, "width": 680, "height": 20, "text": "Resolution note", "class": "ink"},
+      "Note": {"type": "input", "left": 30, "top": 335, "width": 440, "height": 30, "dataSource": "Form.note", "dataSourceTypeHint": "text"},
+      "Resolve": {"type": "button", "left": 485, "top": 335, "width": 225, "height": 30, "text": "Resolve concern", "method": "ObjectMethods/Resolve.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 595, "top": 420, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 425, "width": 550, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}
+    }}
+  ]
+}

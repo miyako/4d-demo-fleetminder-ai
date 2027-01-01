@@ -1,0 +1,38 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed", "windowSizingY": "fixed",
+  "windowMinWidth": 740, "windowMinHeight": 620,
+  "events": ["onLoad"], "windowTitle": "FleetMinder - Job costs",
+  "destination": "detailScreen", "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 740, "height": 620, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 680, "height": 35, "text": "Labour and subcontract", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Description": {"type": "text", "left": 30, "top": 67, "width": 680, "height": 25, "text": "Amounts are recorded in pence; labour is rounded to the nearest penny.", "class": "muted"},
+      "Rows": {
+        "type": "listbox", "left": 30, "top": 110, "width": 680, "height": 175,
+        "listboxType": "collection", "dataSource": "Form.rows", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "category", "dataSource": "This.category", "width": 110, "enterable": false, "header": {"name": "categoryHeader", "text": "Category"}},
+          {"name": "description", "dataSource": "This.description", "width": 280, "enterable": false, "header": {"name": "descriptionHeader", "text": "Description"}},
+          {"name": "minutes", "dataSource": "This.minutes", "width": 90, "enterable": false, "header": {"name": "minutesHeader", "text": "Minutes"}},
+          {"name": "amount", "dataSource": "This.amountPence", "width": 160, "enterable": false, "header": {"name": "amountHeader", "text": "Cost (pence)"}}
+        ]
+      },
+      "CategoryLabel": {"type": "text", "left": 30, "top": 305, "width": 300, "height": 20, "text": "Category: Labour or Subcontract", "class": "ink"},
+      "Category": {"type": "input", "left": 30, "top": 330, "width": 300, "height": 30, "dataSource": "Form.category", "dataSourceTypeHint": "text"},
+      "DescriptionLabel": {"type": "text", "left": 370, "top": 305, "width": 340, "height": 20, "text": "Description", "class": "ink"},
+      "DescriptionInput": {"type": "input", "left": 370, "top": 330, "width": 340, "height": 30, "dataSource": "Form.description", "dataSourceTypeHint": "text"},
+      "MinutesLabel": {"type": "text", "left": 30, "top": 385, "width": 200, "height": 20, "text": "Labour minutes", "class": "ink"},
+      "Minutes": {"type": "input", "left": 30, "top": 410, "width": 200, "height": 30, "dataSource": "Form.minutes", "dataSourceTypeHint": "integer"},
+      "RateLabel": {"type": "text", "left": 260, "top": 385, "width": 200, "height": 20, "text": "Rate (pence/hour)", "class": "ink"},
+      "Rate": {"type": "input", "left": 260, "top": 410, "width": 200, "height": 30, "dataSource": "Form.ratePence", "dataSourceTypeHint": "integer"},
+      "AmountLabel": {"type": "text", "left": 490, "top": 385, "width": 220, "height": 20, "text": "Subcontract (pence)", "class": "ink"},
+      "Amount": {"type": "input", "left": 490, "top": 410, "width": 220, "height": 30, "dataSource": "Form.amountPence", "dataSourceTypeHint": "integer"},
+      "Save": {"type": "button", "left": 30, "top": 490, "width": 180, "height": 30, "text": "Record cost", "method": "ObjectMethods/Save.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 595, "top": 490, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 555, "width": 680, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}
+    }}
+  ]
+}

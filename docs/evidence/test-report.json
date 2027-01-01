@@ -34,7 +34,15 @@
 			"passed": true
 		},
 		{
+			"name": "registration records opening meters",
+			"passed": true
+		},
+		{
 			"name": "new vehicle service status is unknown",
+			"passed": true
+		},
+		{
+			"name": "registration test meter removed",
 			"passed": true
 		},
 		{
@@ -50,11 +58,31 @@
 			"passed": true
 		},
 		{
+			"name": "warranty requires reference",
+			"passed": true
+		},
+		{
+			"name": "vehicle details retain historical versions",
+			"passed": true
+		},
+		{
 			"name": "service not yet due for first vehicle",
 			"passed": true
 		},
 		{
 			"name": "service due by elapsed time",
+			"passed": true
+		},
+		{
+			"name": "invalid service interval rejected",
+			"passed": true
+		},
+		{
+			"name": "service interval change recorded",
+			"passed": true
+		},
+		{
+			"name": "unchanged interval creates no duplicate",
 			"passed": true
 		},
 		{
@@ -242,7 +270,7 @@
 			"passed": true
 		},
 		{
-			"name": "calendar shows latest failure without erasing history",
+			"name": "calendar shows latest inspection without erasing history",
 			"passed": true
 		},
 		{
@@ -298,5 +326,5 @@
 			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T05:56:11.319Z"
+	"timestamp": "2027-01-01T06:21:31.134Z"
 }

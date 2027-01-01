@@ -56,18 +56,31 @@ TEST_Check($checks; "negative registration reading rejected"; Not($result.ok) & 
 $result:=$fleet.register("test-1"; "New vehicle"; "Parks"; "Car"; "Standard"; "Petrol"; 100; 10)
 TEST_Check($checks; "vehicle registered with unique asset code"; $result.ok & (ds.Vehicles.query("assetCode = :1"; "TEST-1").length=1))
 $replacement:=ds.Vehicles.query("assetCode = :1"; "TEST-1")[0]
+TEST_Check($checks; "registration records opening meters"; (ds.MeterEvents.query("vehicleID = :1 and source = :2"; $replacement.ID; "Registration").length=1))
 $due:=$maintenance.due($replacement.ID; Current date)
 TEST_Check($checks; "new vehicle service status is unknown"; Not($due.ok))
+$status:=ds.MeterEvents.query("vehicleID = :1"; $replacement.ID)[0].drop()
+TEST_Check($checks; "registration test meter removed"; $status.success)
 $status:=$replacement.drop()
 TEST_Check($checks; "registration test data removed"; $status.success & (ds.Vehicles.all().length=32))
 TEST_Check($checks; "search uses persisted department"; ($search.search("Waste").length=8))
 TEST_Check($checks; "search supports partial asset code"; ($search.search("WB-10").length=2))
 $vehicle:=ds.Vehicles.query("assetCode = :1"; "WB-101")[0]
 $replacement:=ds.Vehicles.query("assetCode = :1"; "WB-102")[0]
+$result:=$fleet.recordProfile($replacement.ID; "Westborough"; "Refuse vehicle"; Current date+30; "")
+TEST_Check($checks; "warranty requires reference"; Not($result.ok) & (ds.VehicleProfiles.query("vehicleID = :1"; $replacement.ID).length=1))
+$result:=$fleet.recordProfile($replacement.ID; "Westborough"; "Refuse vehicle, revised specification"; Current date+30; "Warranty-123")
+TEST_Check($checks; "vehicle details retain historical versions"; $result.ok & (ds.VehicleProfiles.query("vehicleID = :1"; $replacement.ID).length=2))
 $due:=$maintenance.due($vehicle.ID; Current date)
 TEST_Check($checks; "service not yet due for first vehicle"; $due.ok & Not($due.due))
 $due:=$maintenance.due($replacement.ID; Current date)
 TEST_Check($checks; "service due by elapsed time"; $due.ok & $due.dueByDate)
+$result:=$maintenance.setIntervals($replacement.ID; 0; 10000; 500; "Invalid")
+TEST_Check($checks; "invalid service interval rejected"; Not($result.ok) & (ds.IntervalEvents.all().length=0))
+$result:=$maintenance.setIntervals($replacement.ID; 120; 8000; 400; "Usage changed")
+TEST_Check($checks; "service interval change recorded"; $result.ok & (ds.IntervalEvents.all().length=1) & (ds.Vehicles.get($replacement.ID).serviceDays=120))
+$result:=$maintenance.setIntervals($replacement.ID; 120; 8000; 400; "Repeat")
+TEST_Check($checks; "unchanged interval creates no duplicate"; $result.ok & (ds.IntervalEvents.all().length=1))
 $vehicle.serviceDistance:=5000
 $status:=$vehicle.save()
 TEST_Check($checks; "service threshold test setup"; $status.success)
@@ -175,9 +188,9 @@ $result:=$inspections.record($meterVehicle.ID; "Annual"; Current date-1; Current
 TEST_Check($checks; "inspection records evidence"; $result.ok & (ds.Inspections.all().length=1))
 $calendar:=$inspections.calendar()
 TEST_Check($checks; "calendar flags upcoming inspection"; ($calendar.length=1) & ($calendar[0].state="Due soon"))
-$result:=$inspections.record($meterVehicle.ID; "Annual"; Current date; Current date+30; "Fail"; "CERT-2")
+$result:=$inspections.record($meterVehicle.ID; "Annual"; Current date-2; Current date+90; "Pass"; "CERT-2")
 $calendar:=$inspections.calendar()
-TEST_Check($checks; "calendar shows latest failure without erasing history"; $result.ok & ($calendar.length=1) & ($calendar[0].state="Failed") & (ds.Inspections.all().length=2))
+TEST_Check($checks; "calendar shows latest inspection without erasing history"; $result.ok & ($calendar.length=1) & ($calendar[0].state="Due soon") & (ds.Inspections.all().length=2))
 $vehicle:=ds.Vehicles.get($vehicle.ID)
 $part:=ds.Parts.query("partCode = :1"; "BR-100")[0]
 $job:=ds.Jobs.all()[0]

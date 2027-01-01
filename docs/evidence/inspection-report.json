@@ -1,0 +1,94 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "route assigned",
+			"passed": true
+		},
+		{
+			"name": "failed inspection recorded",
+			"passed": true
+		},
+		{
+			"name": "failed inspection holds vehicle and interrupts route",
+			"passed": true
+		},
+		{
+			"name": "failed inspection creates defect and job",
+			"passed": true
+		},
+		{
+			"name": "inspection job task completed",
+			"passed": true
+		},
+		{
+			"name": "inspection job task completed",
+			"passed": true
+		},
+		{
+			"name": "inspection job task completed",
+			"passed": true
+		},
+		{
+			"name": "failed inspection blocks release",
+			"passed": true
+		},
+		{
+			"name": "passing retest recorded",
+			"passed": true
+		},
+		{
+			"name": "passing retest permits signed release",
+			"passed": true
+		},
+		{
+			"name": "overdue inspection recorded",
+			"passed": true
+		},
+		{
+			"name": "overdue inspection blocks assignment",
+			"passed": true
+		},
+		{
+			"name": "current inspection recorded",
+			"passed": true
+		},
+		{
+			"name": "historical failure does not replace newer pass",
+			"passed": true
+		},
+		{
+			"name": "current passing inspection permits assignment",
+			"passed": true
+		},
+		{
+			"name": "deadline registered without a prior inspection",
+			"passed": true
+		},
+		{
+			"name": "overdue registered deadline blocks dispatch",
+			"passed": true
+		},
+		{
+			"name": "registered deadline appears on calendar",
+			"passed": true
+		},
+		{
+			"name": "historical pass cannot advance a newly registered deadline",
+			"passed": true
+		},
+		{
+			"name": "passing inspection advances deadline",
+			"passed": true
+		},
+		{
+			"name": "invalid deadline is rejected",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T06:21:49.681Z"
+}

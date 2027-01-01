@@ -17,9 +17,11 @@ TEST_Check($checks; "workshop capacity booking persisted"; (ds.Bookings.query("s
 TEST_Check($checks; "fuel transaction and odometer persisted"; (ds.FuelEvents.query("operationID = :1"; "test-fuel").length=1) & ($vehicle.odometer=25110))
 TEST_Check($checks; "verified service persisted"; (ds.ServiceRecords.query("vehicleID = :1 and reference = :2"; $vehicle.ID; "test-service").length=1))
 TEST_Check($checks; "meter history persisted"; (ds.MeterEvents.query("source = :1"; "Manual").length=1))
+TEST_Check($checks; "vehicle profile versions persisted"; (ds.VehicleProfiles.query("vehicleID = :1"; ds.Vehicles.query("assetCode = :1"; "WB-102")[0].ID).length=2))
+TEST_Check($checks; "service interval history persisted"; (ds.IntervalEvents.all().length=1) & (ds.Vehicles.query("assetCode = :1"; "WB-102")[0].serviceDays=120))
 $inspections:=cs.InspectionService.new()
 $calendar:=$inspections.calendar()
-TEST_Check($checks; "inspection history and latest failure persisted"; (ds.Inspections.all().length=2) & ($calendar.length=1) & ($calendar[0].state="Failed"))
+TEST_Check($checks; "inspection history and latest result persisted"; (ds.Inspections.all().length=2) & ($calendar.length=1) & ($calendar[0].state="Due soon"))
 $inventory:=cs.InventoryService.new()
 $part:=ds.Parts.query("partCode = :1"; "BR-100")[0]
 TEST_Check($checks; "stock ledger persisted"; ($inventory.available($part.ID)=10))

@@ -26,6 +26,6 @@ If (Not($result.ok))
 	return
 End if
 $window:=Open form window("Schedule"; Plain form window)
-SET WINDOW RECT(80; 70; 880; 760)
+SET WINDOW RECT(80; 70; 880; 810)
 DIALOG("Schedule"; New object("jobID"; $job.ID; "capturePath"; "/PACKAGE/docs/screenshots/runtime-workshop-capacity.png"); *)
 CALL FORM($window; Formula(CAPTURE_Queue))

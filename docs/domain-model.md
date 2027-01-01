@@ -63,18 +63,26 @@ identifies which parts have actually been implemented and verified.
 ## Implemented boundary
 
 The current native schema contains vehicles, defects, jobs, drivers,
-assignments, parts, reservations, stock movements, service records, job
-tasks, fuel events, demo user roles, release events, bays, mechanics,
-bookings, meter events and inspections. The 4D service classes separate
+assignments, parts, reservations, stock movements and receipts, service
+records, job tasks and costs, fuel and charging events, demo user roles and
+role events, release events, bays, mechanics, bookings and booking events,
+meter events, vehicle profiles, daily checks, inspections, inspection
+requirements and interval events. The 4D service classes separate
 commands and calculations from form methods. Meter events retain snapshots
 of both counters because the source event records the readings observed
 together; the vehicle stores current readings for operational checks.
 
-The inspection list presents only the latest recorded outcome by vehicle
-and free-text inspection type. It is not a complete statutory compliance
-model and does not block dispatch or apply a hold. The mandatory
+The inspection list presents the latest recorded outcome and independently
+registered deadline by vehicle and free-text inspection type. Overdue
+deadlines and failed or overdue results block new assignments and release;
+a latest failed result creates a safety hold and job when one is not already
+present. A passing result advances a registered deadline only when the
+inspection is no older than the deadline's registration. Deadline changes
+are append-only, with actor and reason; historical results remain separate.
+Unregistered requirements are unknown, and this is not a statutory rules
+engine. Overdue deadlines do not interrupt active assignments. The mandatory
 roadworthiness check is currently a job task, not a separately modelled
 inspection. Roles are a demonstration OS-user mapping, not a production
-identity system. The implementation and validation gaps are listed in
+identity system or comprehensive authorization. The implementation and validation gaps are listed in
 the README; the target model above must not be read as a claim that those
 features already exist.

@@ -12,6 +12,16 @@ userPreferences.*/
 /preferences-report.json
 /document-report.json
 /weather-report.json
+/inspection-report.json
+/inspection-reopen-report.json
+/stock-report.json
+/stock-reopen-report.json
+/meter-correction-report.json
+/daily-check-report.json
+/job-cost-report.json
+/energy-report.json
+/schedule-report.json
+/roles-report.json
 /Settings/
 seed-error.log
 .DS_Store

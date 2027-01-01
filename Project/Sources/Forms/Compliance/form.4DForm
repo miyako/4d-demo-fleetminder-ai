@@ -9,7 +9,7 @@
     {"objects": {
       "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 800, "height": 480, "class": "surface"},
       "Title": {"type": "text", "left": 30, "top": 25, "width": 740, "height": 35, "text": "Inspection calendar", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
-      "Description": {"type": "text", "left": 30, "top": 67, "width": 740, "height": 25, "text": "Latest recorded outcome per vehicle and inspection type; unrecorded inspections are not shown.", "class": "muted"},
+      "Description": {"type": "text", "left": 30, "top": 67, "width": 740, "height": 25, "text": "Latest results and separately registered inspection deadlines.", "class": "muted"},
       "Rows": {
         "type": "listbox", "left": 30, "top": 110, "width": 740, "height": 270,
         "listboxType": "collection", "dataSource": "Form.rows", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
@@ -22,7 +22,7 @@
           {"name": "evidence", "dataSource": "This.evidence", "width": 150, "enterable": false, "header": {"name": "evidenceHeader", "text": "Evidence"}}
         ]
       },
-      "Warning": {"type": "text", "left": 30, "top": 390, "width": 600, "height": 25, "text": "This demo does not enforce statutory compliance for dispatch.", "class": "muted"},
+      "Warning": {"type": "text", "left": 30, "top": 390, "width": 600, "height": 25, "text": "Failed or overdue recorded inspections block dispatch; unrecorded types are unknown.", "class": "muted"},
       "Close": {"type": "button", "left": 655, "top": 420, "width": 115, "height": 30, "text": "Close", "action": "cancel"}
     }}
   ]

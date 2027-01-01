@@ -3,7 +3,7 @@
   "windowSizingX": "fixed",
   "windowSizingY": "fixed",
   "windowMinWidth": 800,
-  "windowMinHeight": 480,
+  "windowMinHeight": 530,
   "events": ["onLoad"],
   "windowTitle": "FleetMinder - Service planner",
   "destination": "detailScreen",
@@ -11,7 +11,7 @@
   "pages": [
     {"objects": {}},
     {"objects": {
-      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 800, "height": 480, "class": "surface"},
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 800, "height": 530, "class": "surface"},
       "Title": {"type": "text", "left": 30, "top": 25, "width": 740, "height": 35, "text": "Service planner", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
       "Description": {"type": "text", "left": 30, "top": 67, "width": 740, "height": 25, "text": "Due status uses the latest verified service and class-specific intervals.", "class": "muted"},
       "Rows": {
@@ -32,6 +32,9 @@
       "Meters": {"type": "button", "left": 305, "top": 410, "width": 110, "height": 30, "text": "Update meters", "method": "ObjectMethods/Meters.4dm", "events": ["onClick"]},
       "Inspection": {"type": "button", "left": 425, "top": 410, "width": 115, "height": 30, "text": "Add inspection", "method": "ObjectMethods/Inspection.4dm", "events": ["onClick"]},
       "Calendar": {"type": "button", "left": 550, "top": 410, "width": 95, "height": 30, "text": "Calendar", "method": "ObjectMethods/Calendar.4dm", "events": ["onClick"]},
+      "Profile": {"type": "button", "left": 30, "top": 460, "width": 175, "height": 30, "text": "Vehicle details", "method": "ObjectMethods/Profile.4dm", "events": ["onClick"]},
+      "Intervals": {"type": "button", "left": 215, "top": 460, "width": 175, "height": 30, "text": "Service intervals", "method": "ObjectMethods/Intervals.4dm", "events": ["onClick"]},
+      "Requirement": {"type": "button", "left": 405, "top": 460, "width": 175, "height": 30, "text": "Inspection deadline", "method": "ObjectMethods/Requirement.4dm", "events": ["onClick"]},
       "Close": {"type": "button", "left": 655, "top": 410, "width": 115, "height": 30, "text": "Close", "action": "cancel"}
     }}
   ]

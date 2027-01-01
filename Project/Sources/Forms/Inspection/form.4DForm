@@ -20,7 +20,7 @@
       "Due": {"type": "input", "left": 310, "top": 220, "width": 250, "height": 30, "dataSource": "Form.nextDue", "dataSourceTypeHint": "date"},
       "EvidenceLabel": {"type": "text", "left": 30, "top": 275, "width": 560, "height": 20, "text": "Evidence reference", "class": "ink"},
       "Evidence": {"type": "input", "left": 30, "top": 300, "width": 560, "height": 30, "dataSource": "Form.evidence", "dataSourceTypeHint": "text"},
-      "Warning": {"type": "text", "left": 30, "top": 350, "width": 560, "height": 35, "text": "A failed inspection does not apply a safety hold automatically.", "class": "muted"},
+      "Warning": {"type": "text", "left": 30, "top": 350, "width": 560, "height": 35, "text": "A current failed inspection creates a safety hold and workshop job.", "class": "muted"},
       "Save": {"type": "button", "left": 30, "top": 400, "width": 180, "height": 30, "text": "Record inspection", "method": "ObjectMethods/Save.4dm", "events": ["onClick"]},
       "Close": {"type": "button", "left": 475, "top": 400, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
       "Feedback": {"type": "input", "left": 30, "top": 450, "width": 560, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}

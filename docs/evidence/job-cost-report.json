@@ -1,0 +1,42 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "test job created",
+			"passed": true
+		},
+		{
+			"name": "labour cost calculated in pence",
+			"passed": true
+		},
+		{
+			"name": "labour retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "operation ID cannot change labour",
+			"passed": true
+		},
+		{
+			"name": "subcontract amount recorded",
+			"passed": true
+		},
+		{
+			"name": "vehicle work cost totals both categories",
+			"passed": true
+		},
+		{
+			"name": "invalid mixed cost rejected",
+			"passed": true
+		},
+		{
+			"name": "closed job rejects new cost",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T06:21:58.633Z"
+}

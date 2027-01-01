@@ -1,0 +1,46 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "part registered",
+			"passed": true
+		},
+		{
+			"name": "registered part starts at zero",
+			"passed": true
+		},
+		{
+			"name": "duplicate part code rejected",
+			"passed": true
+		},
+		{
+			"name": "nonpositive receipt rejected",
+			"passed": true
+		},
+		{
+			"name": "receipt requires reference",
+			"passed": true
+		},
+		{
+			"name": "receipt updates ledger",
+			"passed": true
+		},
+		{
+			"name": "receipt retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "reused receipt key cannot change quantity",
+			"passed": true
+		},
+		{
+			"name": "reused receipt key cannot change reference",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T06:21:51.927Z"
+}

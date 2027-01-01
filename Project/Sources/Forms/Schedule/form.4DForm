@@ -3,7 +3,7 @@
   "windowSizingX": "fixed",
   "windowSizingY": "fixed",
   "windowMinWidth": 800,
-  "windowMinHeight": 690,
+  "windowMinHeight": 740,
   "events": ["onLoad"],
   "windowTitle": "FleetMinder - Workshop capacity",
   "destination": "detailScreen",
@@ -11,7 +11,7 @@
   "pages": [
     {"objects": {}},
     {"objects": {
-      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 800, "height": 690, "class": "surface"},
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 800, "height": 740, "class": "surface"},
       "Title": {"type": "text", "left": 30, "top": 25, "width": 740, "height": 35, "text": "Workshop capacity", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
       "Intro": {"type": "text", "left": 30, "top": 70, "width": 740, "height": 25, "text": "One job per bay and mechanic per day. Select both resources.", "class": "muted"},
       "BayLabel": {"type": "text", "left": 30, "top": 110, "width": 340, "height": 20, "text": "Workshop bays", "fontWeight": "bold", "class": "ink"},
@@ -45,8 +45,10 @@
       "DateLabel": {"type": "text", "left": 30, "top": 520, "width": 260, "height": 20, "text": "Planned date", "class": "ink"},
       "Date": {"type": "input", "left": 30, "top": 545, "width": 220, "height": 30, "dataSource": "Form.plannedDate", "dataSourceTypeHint": "date"},
       "Book": {"type": "button", "left": 275, "top": 545, "width": 210, "height": 30, "text": "Book selected resources", "method": "ObjectMethods/Book.4dm", "events": ["onClick"]},
-      "Close": {"type": "button", "left": 655, "top": 610, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
-      "Feedback": {"type": "input", "left": 30, "top": 610, "width": 600, "height": 30, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none"}
+      "Reschedule": {"type": "button", "left": 30, "top": 600, "width": 220, "height": 30, "text": "Reschedule this job", "method": "ObjectMethods/Reschedule.4dm", "events": ["onClick"]},
+      "CancelBooking": {"type": "button", "left": 275, "top": 600, "width": 210, "height": 30, "text": "Cancel this job's booking", "method": "ObjectMethods/CancelBooking.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 655, "top": 660, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 660, "width": 600, "height": 30, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none"}
     }}
   ]
 }
