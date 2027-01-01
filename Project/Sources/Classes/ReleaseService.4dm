@@ -76,6 +76,12 @@ Try
 		$vehicle.unlock()
 		return $result
 	End if
+	If (ds.Reservations.query("jobID = :1 and state = :2"; $job.ID; "Reserved").length>0)
+		$result.message:="Issue or cancel all reserved parts before sign-off."
+		$job.unlock()
+		$vehicle.unlock()
+		return $result
+	End if
 	If (ds.Jobs.query("defectID = :1 and state = :2"; $defect.ID; "Open").length#1)
 		$result.message:="The defect has inconsistent open jobs."
 		$job.unlock()

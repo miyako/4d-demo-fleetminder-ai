@@ -38,6 +38,26 @@
 			"passed": true
 		},
 		{
+			"name": "parts can be reserved before service",
+			"passed": true
+		},
+		{
+			"name": "reservation retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "reservation key rejects changed quantity",
+			"passed": true
+		},
+		{
+			"name": "reservation cannot exceed available stock",
+			"passed": true
+		},
+		{
+			"name": "reserved issue requires service start",
+			"passed": true
+		},
+		{
 			"name": "planned vehicle remains dispatchable",
 			"passed": true
 		},
@@ -63,6 +83,10 @@
 		},
 		{
 			"name": "revision retains the same service job",
+			"passed": true
+		},
+		{
+			"name": "revision retains reserved parts",
 			"passed": true
 		},
 		{
@@ -102,6 +126,30 @@
 			"passed": true
 		},
 		{
+			"name": "reserved parts block service completion",
+			"passed": true
+		},
+		{
+			"name": "invalid issue cost leaves reservation and stock unchanged",
+			"passed": true
+		},
+		{
+			"name": "reserved parts issue without reducing availability twice",
+			"passed": true
+		},
+		{
+			"name": "reserved issue retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "reserved issue retry rejects changed cost",
+			"passed": true
+		},
+		{
+			"name": "consumed parts cannot be cancelled",
+			"passed": true
+		},
+		{
 			"name": "overdue inspection blocks service completion",
 			"passed": true
 		},
@@ -126,6 +174,18 @@
 			"passed": true
 		},
 		{
+			"name": "reserved parts block plan cancellation",
+			"passed": true
+		},
+		{
+			"name": "reservation cancellation releases stock with actor",
+			"passed": true
+		},
+		{
+			"name": "reservation cancellation retry is idempotent",
+			"passed": true
+		},
+		{
 			"name": "cancellation requires a reason",
 			"passed": true
 		},
@@ -139,6 +199,10 @@
 		},
 		{
 			"name": "cancellation cannot overwrite history",
+			"passed": true
+		},
+		{
+			"name": "reserved parts block safety sign-off",
 			"passed": true
 		},
 		{
@@ -160,8 +224,12 @@
 		{
 			"name": "unstarted service does not prevent safety release",
 			"passed": true
+		},
+		{
+			"name": "active reservation saved for restart",
+			"passed": true
 		}
 	],
-	"workPath": "/PACKAGE/Data/service-work-4D01F115FDD149FAAE73D71E3D3FDDB6.pdf",
-	"timestamp": "2027-01-01T07:10:55.246Z"
+	"workPath": "/PACKAGE/Data/service-work-D04CBC4873D64646B9F3E0374146C4AB.pdf",
+	"timestamp": "2027-01-01T07:15:37.951Z"
 }

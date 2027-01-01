@@ -204,6 +204,8 @@ Try
 	$reservation.quantity:=$quantity
 	$reservation.state:="Consumed"
 	$reservation.operationID:=$operationID
+	$reservation.recordedBy:=$user
+	$reservation.recordedOn:=Current date
 	$status:=$reservation.save()
 	If (Not($status.success))
 		throw(1001; "Reservation save failed: "+String($status.statusText))
@@ -253,6 +255,258 @@ Catch
 		$part.unlock()
 	End if
 	$result.message:="Stock issue failed: "+String(Last errors[0].message)
+End try
+
+Function reserve($partID : Integer; $jobID : Integer; $quantity : Integer; $operationID : Text) -> $result : Object
+var $part : cs.PartsEntity
+var $job : cs.JobsEntity
+var $reservation : cs.ReservationsEntity
+var $existing : cs.ReservationsSelection
+var $status : Object
+var $user : Text
+var $partLocked; $jobLocked : Boolean
+$result:=New object("ok"; False; "message"; "Parts were not reserved.")
+$user:=Trim(Current system user)
+If (($quantity<=0) | ($quantity>1000000) | (Length(Trim($operationID))=0) | (Length($operationID)>60) | (Length($user)=0))
+	$result.message:="Enter a positive quantity and valid operation ID."
+	return $result
+End if
+$part:=ds.Parts.get($partID)
+$job:=ds.Jobs.get($jobID)
+If (($part=Null) | ($job=Null))
+	$result.message:="The part or job no longer exists."
+	return $result
+End if
+Try
+	$status:=$part.lock()
+	If (Not($status.success))
+		$result.message:="The part is being changed by another process."
+		return $result
+	End if
+	$partLocked:=True
+	$status:=$job.lock()
+	If (Not($status.success))
+		$part.unlock()
+		$result.message:="The job is being changed by another process."
+		return $result
+	End if
+	$jobLocked:=True
+	$status:=$job.reload()
+	If (Not($status.success))
+		throw(1001; "Could not reload job: "+String($status.statusText))
+	End if
+	$existing:=ds.Reservations.query("operationID = :1"; $operationID)
+	If ($existing.length>0)
+		$reservation:=$existing[0]
+		If (($reservation.partID=$partID) & ($reservation.jobID=$jobID) & ($reservation.quantity=$quantity) & ($reservation.state="Reserved"))
+			$result.ok:=True
+			$result.message:="This reservation was already recorded."
+			$result.reservationID:=$reservation.ID
+		Else
+			$result.message:="The operation ID has already been used or the reservation is no longer active."
+		End if
+		$job.unlock()
+		$part.unlock()
+		return $result
+	End if
+	If ($job.state#"Open")
+		$job.unlock()
+		$part.unlock()
+		$result.message:="Parts can only be reserved for an open job."
+		return $result
+	End if
+	If (This.available($partID)<$quantity)
+		$job.unlock()
+		$part.unlock()
+		$result.message:="There is not enough unreserved stock."
+		return $result
+	End if
+	$reservation:=ds.Reservations.new()
+	$reservation.partID:=$partID
+	$reservation.jobID:=$jobID
+	$reservation.quantity:=$quantity
+	$reservation.state:="Reserved"
+	$reservation.operationID:=$operationID
+	$reservation.recordedBy:=$user
+	$reservation.recordedOn:=Current date
+	$status:=$reservation.save()
+	If (Not($status.success))
+		throw(1002; "Reservation save failed: "+String($status.statusText))
+	End if
+	$job.unlock()
+	$jobLocked:=False
+	$part.unlock()
+	$partLocked:=False
+	$result.ok:=True
+	$result.reservationID:=$reservation.ID
+	$result.message:="Parts reserved for the workshop job."
+Catch
+	If ($jobLocked)
+		$job.unlock()
+	End if
+	If ($partLocked)
+		$part.unlock()
+	End if
+	$result.message:="Reservation failed: "+String(Last errors[0].message)
+End try
+
+Function finishReservation($reservationID : Integer; $action : Text; $unitPence : Integer) -> $result : Object
+var $reservation : cs.ReservationsEntity
+var $part : cs.PartsEntity
+var $job : cs.JobsEntity
+var $movement : cs.StockMovementsEntity
+var $cost : cs.PartIssueCostsEntity
+var $costs : cs.PartIssueCostsSelection
+var $status : Object
+var $user : Text
+var $total : Real
+var $partLocked; $jobLocked; $inTransaction : Boolean
+$result:=New object("ok"; False; "message"; "Reservation was not changed.")
+$user:=Trim(Current system user)
+If ((($action#"Issue") & ($action#"Cancel")) | (Length($user)=0))
+	$result.message:="Choose a valid reservation action."
+	return $result
+End if
+$reservation:=ds.Reservations.get($reservationID)
+If ($reservation=Null)
+	$result.message:="Select a reservation."
+	return $result
+End if
+$part:=ds.Parts.get($reservation.partID)
+$job:=ds.Jobs.get($reservation.jobID)
+If (($part=Null) | ($job=Null))
+	$result.message:="The reservation's part or job no longer exists."
+	return $result
+End if
+Try
+	$status:=$part.lock()
+	If (Not($status.success))
+		$result.message:="The part is being changed by another process."
+		return $result
+	End if
+	$partLocked:=True
+	$status:=$job.lock()
+	If (Not($status.success))
+		$part.unlock()
+		$result.message:="The job is being changed by another process."
+		return $result
+	End if
+	$jobLocked:=True
+	$status:=$job.reload()
+	If (Not($status.success))
+		throw(1001; "Could not reload job: "+String($status.statusText))
+	End if
+	$status:=$reservation.reload()
+	If (Not($status.success))
+		throw(1002; "Could not reload reservation: "+String($status.statusText))
+	End if
+	If (($action="Cancel") & ($reservation.state="Cancelled"))
+		$result.ok:=True
+		$result.message:="This reservation is already cancelled."
+		$job.unlock()
+		$part.unlock()
+		return $result
+	End if
+	If (($action="Issue") & ($reservation.state="Consumed"))
+		$costs:=ds.PartIssueCosts.query("reservationID = :1"; $reservation.ID)
+		If ($costs.length=1)
+			$cost:=$costs[0]
+			If ($cost.unitPence=$unitPence)
+				$result.ok:=True
+				$result.message:="This reserved issue was already recorded."
+			Else
+				$result.message:="The reservation was issued at a different unit cost."
+			End if
+		Else
+			$result.message:="The consumed reservation has inconsistent cost records."
+		End if
+		$job.unlock()
+		$part.unlock()
+		return $result
+	End if
+	If (($reservation.state#"Reserved") | ($job.state#"Open"))
+		$job.unlock()
+		$part.unlock()
+		$result.message:="Only active reservations on open jobs can be changed."
+		return $result
+	End if
+	If ($action="Issue")
+		$total:=$reservation.quantity*($unitPence*1.0)
+		If (($unitPence<=0) | ($unitPence>1000000) | ($total>1000000000))
+			$job.unlock()
+			$part.unlock()
+			$result.message:="Enter a valid unit cost."
+			return $result
+		End if
+		If ((ds.ServicePlans.query("jobID = :1 and state = :2"; $job.ID; "Planned").length>0) & (ds.ServicePlans.query("jobID = :1 and state = :2 and started = :3"; $job.ID; "Planned"; True).length=0))
+			$job.unlock()
+			$part.unlock()
+			$result.message:="Start the preventive service before issuing parts."
+			return $result
+		End if
+	End if
+	ds.startTransaction()
+	$inTransaction:=True
+	If ($action="Cancel")
+		$reservation.state:="Cancelled"
+		$reservation.cancelledBy:=$user
+		$reservation.cancelledOn:=Current date
+	Else
+		$reservation.state:="Consumed"
+		$cost:=ds.PartIssueCosts.new()
+		$cost.reservationID:=$reservation.ID
+		$cost.unitPence:=$unitPence
+		$cost.amountPence:=$total
+		$cost.recordedBy:=$user
+		$status:=$cost.save()
+		If (Not($status.success))
+			throw(1003; "Part cost save failed: "+String($status.statusText))
+		End if
+		$movement:=ds.StockMovements.new()
+		$movement.partID:=$part.ID
+		$movement.reservationID:=$reservation.ID
+		$movement.quantity:=-$reservation.quantity
+		$movement.kind:="Issue"
+		$movement.recordedOn:=Current date
+		$status:=$movement.save()
+		If (Not($status.success))
+			throw(1004; "Stock issue failed: "+String($status.statusText))
+		End if
+	End if
+	$status:=$reservation.save()
+	If (Not($status.success))
+		throw(1005; "Reservation update failed: "+String($status.statusText))
+	End if
+	If (Not(ds.validateTransaction()))
+		ds.cancelTransaction()
+		$inTransaction:=False
+		$job.unlock()
+		$part.unlock()
+		$result.message:="The reservation transaction could not be committed."
+		return $result
+	End if
+	$inTransaction:=False
+	$job.unlock()
+	$jobLocked:=False
+	$part.unlock()
+	$partLocked:=False
+	$result.ok:=True
+	If ($action="Cancel")
+		$result.message:="Reservation cancelled; stock is available."
+	Else
+		$result.message:="Reserved parts issued to the workshop job."
+	End if
+Catch
+	If ($inTransaction)
+		ds.cancelTransaction()
+	End if
+	If ($jobLocked)
+		$job.unlock()
+	End if
+	If ($partLocked)
+		$part.unlock()
+	End if
+	$result.message:="Reservation update failed: "+String(Last errors[0].message)
 End try
 
 Function adjust($partID : Integer; $quantity : Integer; $reason : Text; $operationID : Text) -> $result : Object

@@ -123,6 +123,13 @@ Try
 				$result.message:="Start the planned service and complete all workshop tasks before verification."
 				return $result
 			End if
+			If (ds.Reservations.query("jobID = :1 and state = :2"; $job.ID; "Reserved").length>0)
+				$job.unlock()
+				$jobLocked:=False
+				$vehicle.unlock()
+				$result.message:="Issue or cancel all reserved parts before completing service."
+				return $result
+			End if
 			If (($vehicle.status#"Workshop") & ($vehicle.status#"Safety hold"))
 				$job.unlock()
 				$jobLocked:=False
@@ -467,7 +474,7 @@ var $job : cs.JobsEntity
 var $scheduler : cs.ScheduleService
 var $status : Object
 var $user : Text
-var $locked; $inTransaction : Boolean
+var $locked; $jobLocked; $inTransaction : Boolean
 $result:=New object("ok"; False; "message"; "Service plan was not cancelled.")
 $user:=Trim(Current system user)
 $reason:=Trim($reason)
@@ -507,8 +514,26 @@ Try
 	If ($job=Null)
 		throw(1003; "The service job is missing or not open.")
 	End if
+	$status:=$job.lock()
+	If (Not($status.success))
+		$vehicle.unlock()
+		$result.message:="The service job is being changed by another process."
+		return $result
+	End if
+	$jobLocked:=True
+	$status:=$job.reload()
+	If (Not($status.success))
+		throw(1005; "Could not reload service job: "+String($status.statusText))
+	End if
 	If ($job.state#"Open")
 		throw(1003; "The service job is missing or not open.")
+	End if
+	If (ds.Reservations.query("jobID = :1 and state = :2"; $job.ID; "Reserved").length>0)
+		$job.unlock()
+		$jobLocked:=False
+		$vehicle.unlock()
+		$result.message:="Cancel all reserved parts before cancelling the service plan."
+		return $result
 	End if
 	ds.startTransaction()
 	$inTransaction:=True
@@ -533,11 +558,15 @@ Try
 	If (Not(ds.validateTransaction()))
 		ds.cancelTransaction()
 		$inTransaction:=False
+		$job.unlock()
+		$jobLocked:=False
 		$vehicle.unlock()
 		$result.message:="The service plan cancellation could not be committed."
 		return $result
 	End if
 	$inTransaction:=False
+	$job.unlock()
+	$jobLocked:=False
 	$vehicle.unlock()
 	$locked:=False
 	$result.ok:=True
@@ -545,6 +574,9 @@ Try
 Catch
 	If ($inTransaction)
 		ds.cancelTransaction()
+	End if
+	If ($jobLocked)
+		$job.unlock()
 	End if
 	If ($locked)
 		$vehicle.unlock()

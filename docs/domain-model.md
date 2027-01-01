@@ -81,8 +81,11 @@ service completes an active plan atomically after work starts and its mandatory
 tasks and inspection gates are complete; a backdated service does not complete
 the plan. A plan creates a defect-free workshop job, and revisions retain that
 job. Starting work explicitly takes an available vehicle out of duty; safety
-holds remain in force when critical repairs overlap. Parts can be issued to
-the job after work starts, but cannot be reserved in advance. A plan may reserve
+holds remain in force when critical repairs overlap. Parts can be reserved
+before work starts and issued afterward; active reservations must be issued
+or cancelled before closing the job or cancelling its plan. Reservation
+and issue retries retain their operation identity and stock availability.
+A plan may reserve
 a bay and General-skilled mechanic in the same booking
 ledger used by repair jobs. Unique owner and resource keys prevent duplicate
 bookings; cancellation, revision or verified completion releases its capacity

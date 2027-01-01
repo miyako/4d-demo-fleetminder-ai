@@ -17,12 +17,13 @@ var $part : cs.PartsEntity
 var $bay : cs.BaysEntity
 var $mechanic : cs.MechanicsEntity
 var $assignment : cs.AssignmentsEntity
+var $reservation : cs.ReservationsEntity
 var $role : cs.UserRolesEntity
 var $plans : cs.ServicePlansSelection
 var $plan : cs.ServicePlansEntity
 var $result; $due; $status; $report : Object
 var $workPath : Text
-var $i : Integer
+var $i; $available; $reservationID : Integer
 var $allPass : Boolean
 $checks:=New collection()
 $maintenance:=cs.MaintenanceService.new()
@@ -62,6 +63,18 @@ TEST_Check($checks; "service tasks require start"; Not($result.ok))
 $part:=ds.Parts.query("partCode = :1"; "BR-100")[0]
 $result:=$inventory.issue($part.ID; $job.ID; 1; 100; "service-before-start")
 TEST_Check($checks; "parts issue requires start"; Not($result.ok))
+$available:=$inventory.available($part.ID)
+$result:=$inventory.reserve($part.ID; $job.ID; 2; "service-reservation")
+$reservationID:=$result.reservationID
+TEST_Check($checks; "parts can be reserved before service"; $result.ok & ($inventory.available($part.ID)=($available-2)))
+$result:=$inventory.reserve($part.ID; $job.ID; 2; "service-reservation")
+TEST_Check($checks; "reservation retry is idempotent"; $result.ok & ($result.reservationID=$reservationID) & ($inventory.available($part.ID)=($available-2)))
+$result:=$inventory.reserve($part.ID; $job.ID; 3; "service-reservation")
+TEST_Check($checks; "reservation key rejects changed quantity"; Not($result.ok))
+$result:=$inventory.reserve($part.ID; $job.ID; $available; "service-overreserve")
+TEST_Check($checks; "reservation cannot exceed available stock"; Not($result.ok))
+$result:=$inventory.finishReservation($reservationID; "Issue"; 100)
+TEST_Check($checks; "reserved issue requires service start"; Not($result.ok))
 $driver:=ds.Drivers.query("fullName = :1"; "Alex Morgan")[0]
 $result:=$assignmentService.assign($vehicle.ID; $driver.ID; "Service route"; "Waste"; "Morning"; 0)
 TEST_Check($checks; "planned vehicle remains dispatchable"; $result.ok)
@@ -78,6 +91,7 @@ $result:=$maintenance.plan($vehicle.ID; Current date+3; "Revised")
 $plans:=ds.ServicePlans.query("vehicleID = :1"; $vehicle.ID).orderBy("ID")
 TEST_Check($checks; "revision preserves previous plan"; $result.ok & ($plans.length=2) & ($plans[0].state="Superseded") & ($plans[1].state="Planned") & ($plans[1].reason="Revised"))
 TEST_Check($checks; "revision retains the same service job"; ($plans[0].jobID=$plans[1].jobID) & ($plans[1].jobID=$job.ID))
+TEST_Check($checks; "revision retains reserved parts"; ds.Reservations.query("jobID = :1 and state = :2"; $job.ID; "Reserved").length=1)
 $result:=$maintenance.recordVerified($vehicle.ID; Current date-1; $vehicle.odometer; $vehicle.engineHours; "historic service")
 TEST_Check($checks; "backdated service does not complete new plan"; $result.ok & (ds.ServicePlans.query("vehicleID = :1 and state = :2"; $vehicle.ID; "Planned").length=1))
 $result:=$maintenance.recordVerified($vehicle.ID; Current date; $vehicle.odometer; $vehicle.engineHours; "service completed")
@@ -99,6 +113,18 @@ TEST_Check($checks; "parts can be issued to service job"; $result.ok)
 For ($i; 0; $tasks.length-1)
 	$result:=$workshop.completeTask($tasks[$i].ID; "Completed")
 End for
+$result:=$maintenance.recordVerified($vehicle.ID; Current date; $vehicle.odometer; $vehicle.engineHours; "service completed")
+TEST_Check($checks; "reserved parts block service completion"; Not($result.ok))
+$result:=$inventory.finishReservation($reservationID; "Issue"; 0)
+TEST_Check($checks; "invalid issue cost leaves reservation and stock unchanged"; Not($result.ok) & (ds.Reservations.get($reservationID).state="Reserved") & ($inventory.available($part.ID)=($available-3)) & (ds.PartIssueCosts.query("reservationID = :1"; $reservationID).length=0))
+$result:=$inventory.finishReservation($reservationID; "Issue"; 100)
+TEST_Check($checks; "reserved parts issue without reducing availability twice"; $result.ok & ($inventory.available($part.ID)=($available-3)))
+$result:=$inventory.finishReservation($reservationID; "Issue"; 100)
+TEST_Check($checks; "reserved issue retry is idempotent"; $result.ok & (ds.StockMovements.query("reservationID = :1 and kind = :2"; $reservationID; "Issue").length=1))
+$result:=$inventory.finishReservation($reservationID; "Issue"; 101)
+TEST_Check($checks; "reserved issue retry rejects changed cost"; Not($result.ok))
+$result:=$inventory.finishReservation($reservationID; "Cancel"; 0)
+TEST_Check($checks; "consumed parts cannot be cancelled"; Not($result.ok))
 $result:=$inspections.setRequirement($vehicle.ID; "Annual"; Current date-1; "Overdue test")
 $result:=$maintenance.recordVerified($vehicle.ID; Current date; $vehicle.odometer; $vehicle.engineHours; "service completed")
 TEST_Check($checks; "overdue inspection blocks service completion"; Not($result.ok) & (ds.Vehicles.get($vehicle.ID).status="Workshop"))
@@ -115,6 +141,15 @@ TEST_Check($checks; "completed plan clears scheduled date"; ($rows.length=1) & (
 $other:=ds.Vehicles.query("assetCode = :1"; "WB-102")[0]
 $result:=$maintenance.plan($other.ID; Current date+2; "Routine")
 TEST_Check($checks; "another vehicle can be planned"; $result.ok)
+$plan:=ds.ServicePlans.query("vehicleID = :1 and state = :2"; $other.ID; "Planned")[0]
+$result:=$inventory.reserve($part.ID; $plan.jobID; 1; "cancel-service-reservation")
+$reservation:=ds.Reservations.get($result.reservationID)
+$result:=$maintenance.cancelPlan($other.ID; "Vehicle retired")
+TEST_Check($checks; "reserved parts block plan cancellation"; Not($result.ok))
+$result:=$inventory.finishReservation($reservation.ID; "Cancel"; 0)
+TEST_Check($checks; "reservation cancellation releases stock with actor"; $result.ok & (ds.Reservations.get($reservation.ID).cancelledBy=Current system user))
+$result:=$inventory.finishReservation($reservation.ID; "Cancel"; 0)
+TEST_Check($checks; "reservation cancellation retry is idempotent"; $result.ok)
 $result:=$maintenance.cancelPlan($other.ID; "")
 TEST_Check($checks; "cancellation requires a reason"; Not($result.ok) & (ds.ServicePlans.query("vehicleID = :1 and state = :2"; $other.ID; "Planned").length=1))
 $result:=$maintenance.cancelPlan($other.ID; "Vehicle retired")
@@ -132,6 +167,11 @@ $tasks:=ds.JobTasks.query("jobID = :1"; $repair.ID)
 For ($i; 0; $tasks.length-1)
 	$result:=$workshop.completeTask($tasks[$i].ID; "Repaired")
 End for
+$result:=$inventory.reserve($part.ID; $repair.ID; 1; "safety-repair-reservation")
+$reservation:=ds.Reservations.get($result.reservationID)
+$result:=$release.release($repair.ID; "Safety repair complete")
+TEST_Check($checks; "reserved parts block safety sign-off"; Not($result.ok) & (ds.Vehicles.get($other.ID).status="Safety hold"))
+$result:=$inventory.finishReservation($reservation.ID; "Cancel"; 0)
 $result:=$release.release($repair.ID; "Safety repair complete")
 TEST_Check($checks; "repair release retains active service hold"; $result.ok & (ds.Vehicles.get($other.ID).status="Workshop"))
 $tasks:=ds.JobTasks.query("jobID = :1"; $plan.jobID)
@@ -168,6 +208,9 @@ For ($i; 0; $tasks.length-1)
 End for
 $result:=$release.release($repair.ID; "Safety repair complete")
 TEST_Check($checks; "unstarted service does not prevent safety release"; $result.ok & (ds.Vehicles.get($other.ID).status="Available"))
+$plan:=ds.ServicePlans.query("vehicleID = :1 and state = :2"; $other.ID; "Planned")[0]
+$result:=$inventory.reserve($part.ID; $plan.jobID; 1; "persist-active-reservation")
+TEST_Check($checks; "active reservation saved for restart"; $result.ok)
 $allPass:=True
 For ($i; 0; $checks.length-1)
 	If (Not($checks[$i].passed))
