@@ -11,7 +11,7 @@ var $vehicle; $other; $scheduled; $held : cs.VehiclesEntity
 var $driver : cs.DriversEntity
 var $job : cs.JobsEntity
 var $tasks : cs.JobTasksSelection
-var $result; $report : Object
+var $result; $report; $counts; $display : Object
 var $i : Integer
 var $allPass : Boolean
 $checks:=New collection()
@@ -60,6 +60,9 @@ $result:=$assignments.assign($scheduled.ID; $driver.ID; "Missing inspection test
 TEST_Check($checks; "overdue registered deadline blocks dispatch"; Not($result.ok) & ($inspections.blockingMessage($scheduled.ID)#""))
 $board:=$search.boardRows($scheduled.assetCode)
 TEST_Check($checks; "fleet board flags inspection-blocked availability"; ($board.length=1) & ($board[0].displayStatus="Inspection blocked"))
+$counts:=$search.boardCounts()
+$display:=$search.displayStatus(ds.Vehicles.get($scheduled.ID))
+TEST_Check($checks; "report counts exclude inspection-blocked availability"; ($counts.inspectionBlocked=1) & ($counts.available=(ds.Vehicles.query("status = :1"; "Available").length-1)) & ($display.displayStatus="Inspection blocked"))
 $result:=$search.filter("WB-203"; "high"; "Inspection blocked"; 32000; 33000)
 TEST_Check($checks; "combined search finds blocked asset within meter range"; $result.ok & ($result.rows.length=1) & ($result.rows[0].ID=$scheduled.ID))
 $result:=$search.filter("WB-203"; "Waste"; ""; -1; -1)

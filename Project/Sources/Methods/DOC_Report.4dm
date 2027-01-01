@@ -3,22 +3,26 @@ var $data; $due : Object
 var $vehicle : cs.VehiclesEntity
 var $rows : Collection
 var $maintenance : cs.MaintenanceService
+var $search : cs.FleetSearch
+var $counts; $status : Object
 var $i; $dueCount; $unknownCount : Integer
 $result:=New object("ok"; False; "message"; "Unknown report.")
 $data:=New object()
 $data.generated:=String(Current date; "yyyy-MM-dd")
 Case of
 	: ($kind="fleet")
+		$search:=cs.FleetSearch.new()
+		$counts:=$search.boardCounts()
 		$data.title:="Fleet status summary"
 		$data.subtitle:="Operational snapshot / all departments"
 		$data.label1:="Vehicles"
 		$data.value1:=String(ds.Vehicles.all().length)
-		$data.label2:="Available"
-		$data.value2:=String(ds.Vehicles.query("status = :1"; "Available").length)
+		$data.label2:="Available / inspection blocked"
+		$data.value2:=String($counts.available)+" / "+String($counts.inspectionBlocked)
 		$data.label3:="Assigned"
-		$data.value3:=String(ds.Vehicles.query("status = :1"; "Assigned").length)
+		$data.value3:=String($counts.assigned)
 		$data.label4:="Safety hold"
-		$data.value4:=String(ds.Vehicles.query("status = :1"; "Safety hold").length)
+		$data.value4:=String($counts.safetyHold)
 		$rows:=PLANNER_Rows()
 		For ($i; 0; $rows.length-1)
 			If ($rows[$i].status="Due")
@@ -48,7 +52,9 @@ Case of
 		$data.label1:="Department"
 		$data.value1:=$vehicle.department
 		$data.label2:="Status"
-		$data.value2:=$vehicle.status
+		$search:=cs.FleetSearch.new()
+		$status:=$search.displayStatus($vehicle)
+		$data.value2:=$status.displayStatus
 		$data.label3:="Odometer"
 		$data.value3:=String($vehicle.odometer)
 		$data.label4:="Qualification"

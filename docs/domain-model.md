@@ -71,6 +71,9 @@ requirements and interval events. The 4D service classes separate
 commands and calculations from form methods. Meter events retain snapshots
 of both counters because the source event records the readings observed
 together; the vehicle stores current readings for operational checks.
+The fleet report and vehicle dossier use the same inspection-aware display
+status as the board, so an otherwise available vehicle with a known overdue
+inspection is counted separately rather than represented as dispatchable.
 
 An assignment stores the task, department and shift as dispatch-time
 snapshots; a replacement links to the interrupted assignment it covers.

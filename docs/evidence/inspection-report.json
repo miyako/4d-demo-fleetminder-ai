@@ -78,6 +78,10 @@
 			"passed": true
 		},
 		{
+			"name": "report counts exclude inspection-blocked availability",
+			"passed": true
+		},
+		{
 			"name": "combined search finds blocked asset within meter range",
 			"passed": true
 		},
@@ -126,5 +130,5 @@
 			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T06:42:42.239Z"
+	"timestamp": "2027-01-01T06:48:43.860Z"
 }
