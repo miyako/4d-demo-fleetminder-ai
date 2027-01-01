@@ -16,14 +16,18 @@
       "Description": {"type": "text", "left": 30, "top": 67, "width": 650, "height": 25, "text": "Routes affected by a safety hold remain visible here.", "class": "muted"},
       "Assignments": {
         "type": "listbox", "left": 30, "top": 110, "width": 660, "height": 230,
-        "listboxType": "collection", "dataSource": "Form.assignments", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "listboxType": "collection", "dataSource": "Form.assignments", "currentItemSource": "Form.selected", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
         "columns": [
-          {"name": "route", "dataSource": "This.route", "width": 250, "truncateMode": "none", "enterable": false, "header": {"name": "routeHeader", "text": "Route / task"}},
-          {"name": "asset", "dataSource": "This.vehicle.assetCode", "width": 120, "truncateMode": "none", "enterable": false, "header": {"name": "assetHeader", "text": "Vehicle"}},
-          {"name": "driver", "dataSource": "This.driver.fullName", "width": 170, "truncateMode": "none", "enterable": false, "header": {"name": "driverHeader", "text": "Driver"}},
-          {"name": "date", "dataSource": "This.assignedOn", "width": 100, "truncateMode": "none", "enterable": false, "header": {"name": "dateHeader", "text": "Date"}}
+          {"name": "route", "dataSource": "This.route", "width": 160, "truncateMode": "none", "enterable": false, "header": {"name": "routeHeader", "text": "Route / task"}},
+          {"name": "asset", "dataSource": "This.asset", "width": 90, "truncateMode": "none", "enterable": false, "header": {"name": "assetHeader", "text": "Vehicle"}},
+          {"name": "driver", "dataSource": "This.driver", "width": 120, "truncateMode": "none", "enterable": false, "header": {"name": "driverHeader", "text": "Driver"}},
+          {"name": "department", "dataSource": "This.department", "width": 95, "truncateMode": "none", "enterable": false, "header": {"name": "departmentHeader", "text": "Department"}},
+          {"name": "shift", "dataSource": "This.shift", "width": 75, "truncateMode": "none", "enterable": false, "header": {"name": "shiftHeader", "text": "Shift"}},
+          {"name": "coverage", "dataSource": "This.coverage", "width": 100, "truncateMode": "none", "enterable": false, "header": {"name": "coverageHeader", "text": "Cover"}}
         ]
       },
+      "Cover": {"type": "button", "left": 30, "top": 370, "width": 155, "height": 28, "text": "Cover selected", "method": "ObjectMethods/Cover.4dm", "events": ["onClick"]},
+      "Refresh": {"type": "button", "left": 200, "top": 370, "width": 115, "height": 28, "text": "Refresh", "method": "ObjectMethods/Refresh.4dm", "events": ["onClick"]},
       "Close": {"type": "button", "left": 575, "top": 370, "width": 115, "height": 28, "text": "Close", "action": "cancel"}
     }}
   ]

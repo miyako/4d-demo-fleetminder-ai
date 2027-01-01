@@ -18,10 +18,12 @@
         "type": "listbox", "left": 30, "top": 110, "width": 740, "height": 230,
         "listboxType": "collection", "dataSource": "Form.assignments", "currentItemSource": "Form.selected", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
         "columns": [
-          {"name": "asset", "dataSource": "This.vehicle.assetCode", "width": 115, "truncateMode": "none", "enterable": false, "header": {"name": "assetHeader", "text": "Asset"}},
-          {"name": "driver", "dataSource": "This.driver.fullName", "width": 200, "truncateMode": "none", "enterable": false, "header": {"name": "driverHeader", "text": "Driver"}},
-          {"name": "route", "dataSource": "This.route", "width": 260, "truncateMode": "none", "enterable": false, "header": {"name": "routeHeader", "text": "Route"}},
-          {"name": "date", "dataSource": "This.assignedOn", "width": 140, "truncateMode": "none", "enterable": false, "header": {"name": "dateHeader", "text": "Assigned"}}
+          {"name": "asset", "dataSource": "This.vehicle.assetCode", "width": 95, "truncateMode": "none", "enterable": false, "header": {"name": "assetHeader", "text": "Asset"}},
+          {"name": "driver", "dataSource": "This.driver.fullName", "width": 145, "truncateMode": "none", "enterable": false, "header": {"name": "driverHeader", "text": "Driver"}},
+          {"name": "route", "dataSource": "This.route", "width": 170, "truncateMode": "none", "enterable": false, "header": {"name": "routeHeader", "text": "Route"}},
+          {"name": "department", "dataSource": "This.department", "width": 115, "truncateMode": "none", "enterable": false, "header": {"name": "departmentHeader", "text": "Department"}},
+          {"name": "shift", "dataSource": "This.shift", "width": 95, "truncateMode": "none", "enterable": false, "header": {"name": "shiftHeader", "text": "Shift"}},
+          {"name": "date", "dataSource": "This.assignedOn", "width": 100, "truncateMode": "none", "enterable": false, "header": {"name": "dateHeader", "text": "Assigned"}}
         ]
       },
       "Complete": {"type": "button", "left": 30, "top": 365, "width": 210, "height": 30, "text": "Complete selected route", "method": "ObjectMethods/Complete.4dm", "events": ["onClick"]},

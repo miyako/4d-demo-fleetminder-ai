@@ -2,10 +2,13 @@ MESSAGES OFF
 var $checks : Collection
 var $vehicle : cs.VehiclesEntity
 var $replacement : cs.VehiclesEntity
+var $alternateVehicle : cs.VehiclesEntity
 var $driver : cs.DriversEntity
+var $alternateDriver : cs.DriversEntity
 var $unqualified : cs.DriversEntity
 var $defectService : cs.DefectService
 var $assignmentService : cs.AssignmentService
+var $interrupted : cs.AssignmentsEntity
 var $inventory : cs.InventoryService
 var $part : cs.PartsEntity
 var $job : cs.JobsEntity
@@ -21,6 +24,7 @@ var $fuel : cs.FuelService
 var $meters : cs.MeterService
 var $inspections : cs.InspectionService
 var $calendar : Collection
+var $interruptionRows : Collection
 var $meterVehicle : cs.VehiclesEntity
 var $task : cs.JobTasksEntity
 var $otherJob : cs.JobsEntity
@@ -106,11 +110,16 @@ $result:=$maintenance.recordVerified($vehicle.ID; Current date-1; $vehicle.odome
 TEST_Check($checks; "duplicate service date rejected"; Not($result.ok))
 $driver:=ds.Drivers.query("fullName = :1"; "Alex Morgan")[0]
 $unqualified:=ds.Drivers.query("fullName = :1"; "Sam Taylor")[0]
-$result:=$assignmentService.assign($vehicle.ID; $unqualified.ID; "North collection")
+$result:=$assignmentService.assign($vehicle.ID; $driver.ID; "North collection"; ""; "Morning"; 0)
+TEST_Check($checks; "assignment requires department"; Not($result.ok) & (ds.Assignments.all().length=0))
+$result:=$assignmentService.assign($vehicle.ID; $driver.ID; "North collection"; "Waste"; ""; 0)
+TEST_Check($checks; "assignment requires shift"; Not($result.ok) & (ds.Assignments.all().length=0))
+$result:=$assignmentService.assign($vehicle.ID; $unqualified.ID; "North collection"; "Waste"; "Morning"; 0)
 TEST_Check($checks; "unqualified driver rejected"; Not($result.ok))
 TEST_Check($checks; "ineligible assignment writes nothing"; (ds.Assignments.all().length=0))
-$result:=$assignmentService.assign($vehicle.ID; $driver.ID; "North collection")
+$result:=$assignmentService.assign($vehicle.ID; $driver.ID; "North collection"; "Waste"; "Morning"; 0)
 TEST_Check($checks; "qualified assignment succeeds"; $result.ok)
+TEST_Check($checks; "assignment retains department and shift"; ds.Assignments.query("route = :1 and department = :2 and shift = :3"; "North collection"; "Waste"; "Morning").length=1)
 $vehicle:=ds.Vehicles.get($vehicle.ID)
 $result:=$defectService.reportCritical($vehicle.ID; "Brake pedal travel"; $vehicle.odometer-1)
 TEST_Check($checks; "backward reading rejected"; Not($result.ok))
@@ -224,10 +233,22 @@ Catch
 End try
 TEST_Check($checks; "transaction rollback removes a saved reservation"; (ds.Reservations.all().length=$before) & ($inventory.available($part.ID)=10))
 TEST_Check($checks; "active route interrupted"; (ds.Assignments.all()[0].state="Interrupted"))
-$result:=$assignmentService.assign($vehicle.ID; $driver.ID; "North collection")
+$result:=$assignmentService.assign($vehicle.ID; $driver.ID; "North collection"; "Waste"; "Morning"; 0)
 TEST_Check($checks; "held vehicle cannot be assigned"; Not($result.ok))
-$result:=$assignmentService.assign($replacement.ID; $driver.ID; "North collection")
+$interrupted:=ds.Assignments.query("route = :1 and state = :2"; "North collection"; "Interrupted")[0]
+$interruptionRows:=INTERRUPT_Rows()
+TEST_Check($checks; "interrupted route is visible as needing cover"; ($interruptionRows.length=1) & ($interruptionRows[0].coverage="Needs cover"))
+$result:=$assignmentService.assign($replacement.ID; $driver.ID; "Other route"; "Waste"; "Morning"; $interrupted.ID)
+TEST_Check($checks; "cover must match interrupted task"; Not($result.ok) & (ds.Assignments.all().length=1))
+$result:=$assignmentService.assign($replacement.ID; $driver.ID; "North collection"; "Waste"; "Morning"; $interrupted.ID)
 TEST_Check($checks; "qualified replacement can be assigned"; $result.ok)
+TEST_Check($checks; "replacement links to interrupted route"; ds.Assignments.query("replacesID = :1 and state = :2"; $interrupted.ID; "Active").length=1)
+$interruptionRows:=INTERRUPT_Rows()
+TEST_Check($checks; "interrupted route shows linked cover"; ($interruptionRows.length=1) & ($interruptionRows[0].coverage="Covered"))
+$alternateVehicle:=ds.Vehicles.query("assetCode = :1"; "WB-501")[0]
+$alternateDriver:=ds.Drivers.query("fullName = :1"; "Priya Shah")[0]
+$result:=$assignmentService.assign($alternateVehicle.ID; $alternateDriver.ID; "North collection"; "Waste"; "Morning"; $interrupted.ID)
+TEST_Check($checks; "interrupted route cannot be covered twice"; Not($result.ok) & (Position("already has cover"; $result.message)>0) & (ds.Assignments.all().length=2))
 $result:=$defectService.reportCritical($vehicle.ID; "Brake pedal travel"; $vehicle.odometer)
 TEST_Check($checks; "repeat report rejected"; Not($result.ok))
 TEST_Check($checks; "repeat does not duplicate records"; (ds.Defects.all().length=1) & (ds.Jobs.all().length=1))

@@ -1,0 +1,28 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed", "windowSizingY": "fixed",
+  "windowMinWidth": 740, "windowMinHeight": 480,
+  "events": ["onLoad"], "windowTitle": "FleetMinder - Cover interrupted route",
+  "destination": "detailScreen", "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 740, "height": 480, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 680, "height": 35, "text": "Cover an interrupted route", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Route": {"type": "input", "left": 30, "top": 70, "width": 680, "height": 25, "dataSource": "Form.routeTitle", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "muted"},
+      "Vehicles": {
+        "type": "listbox", "left": 30, "top": 115, "width": 680, "height": 240,
+        "listboxType": "collection", "dataSource": "Form.vehicles", "currentItemSource": "Form.selected", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "asset", "dataSource": "This.assetCode", "width": 120, "enterable": false, "header": {"name": "assetHeader", "text": "Asset"}},
+          {"name": "description", "dataSource": "This.description", "width": 220, "enterable": false, "header": {"name": "descriptionHeader", "text": "Vehicle"}},
+          {"name": "department", "dataSource": "This.department", "width": 160, "enterable": false, "header": {"name": "departmentHeader", "text": "Home department"}},
+          {"name": "status", "dataSource": "This.displayStatus", "width": 150, "enterable": false, "header": {"name": "statusHeader", "text": "Status"}}
+        ]
+      },
+      "Continue": {"type": "button", "left": 30, "top": 380, "width": 210, "height": 30, "text": "Choose driver", "method": "ObjectMethods/Continue.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 595, "top": 380, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 430, "width": 680, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}
+    }}
+  ]
+}

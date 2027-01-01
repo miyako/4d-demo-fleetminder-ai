@@ -227,3 +227,98 @@ Catch
 	End if
 	$result.message:="Stock issue failed: "+String(Last errors[0].message)
 End try
+
+Function adjust($partID : Integer; $quantity : Integer; $reason : Text; $operationID : Text) -> $result : Object
+var $part : cs.PartsEntity
+var $movement : cs.StockMovementsEntity
+var $adjustment : cs.StockAdjustmentsEntity
+var $existing : cs.StockAdjustmentsSelection
+var $status : Object
+var $user : Text
+var $locked; $inTransaction : Boolean
+$result:=New object("ok"; False; "message"; "Stock was not adjusted.")
+$reason:=Trim($reason)
+$user:=Current system user
+If ((Length(Trim($user))=0) | (ds.UserRoles.query("systemUser = :1 and role = :2"; $user; "Supervisor").length#1))
+	$result.message:="Only a demo supervisor can adjust stock."
+	return $result
+End if
+If (($quantity=0) | ($quantity< -1000000) | ($quantity>1000000) | (Length($reason)=0) | (Length($reason)>200) | (Length(Trim($operationID))=0) | (Length($operationID)>60))
+	$result.message:="Enter a nonzero adjustment, reason and valid operation ID."
+	return $result
+End if
+$part:=ds.Parts.get($partID)
+If ($part=Null)
+	$result.message:="Select a part."
+	return $result
+End if
+Try
+	$status:=$part.lock()
+	If (Not($status.success))
+		$result.message:="The part is being changed by another process."
+		return $result
+	End if
+	$locked:=True
+	$existing:=ds.StockAdjustments.query("operationID = :1"; $operationID)
+	If ($existing.length>0)
+		$adjustment:=$existing[0]
+		$movement:=ds.StockMovements.get($adjustment.movementID)
+		If ($movement=Null)
+			$result.message:="The existing adjustment references a missing movement."
+		Else
+			If (($movement.partID=$partID) & ($movement.quantity=$quantity) & ($adjustment.reason=$reason))
+				$result.ok:=True
+				$result.message:="This adjustment was already recorded."
+			Else
+				$result.message:="The operation ID has already been used for another request."
+			End if
+		End if
+		$part.unlock()
+		return $result
+	End if
+	If ((This.available($partID)+$quantity)<0)
+		$part.unlock()
+		$result.message:="The adjustment would consume unavailable or reserved stock."
+		return $result
+	End if
+	ds.startTransaction()
+	$inTransaction:=True
+	$movement:=ds.StockMovements.new()
+	$movement.partID:=$partID
+	$movement.quantity:=$quantity
+	$movement.kind:="Adjustment"
+	$movement.recordedOn:=Current date
+	$status:=$movement.save()
+	If (Not($status.success))
+		throw(1001; "Could not save stock movement: "+String($status.statusText))
+	End if
+	$adjustment:=ds.StockAdjustments.new()
+	$adjustment.movementID:=$movement.ID
+	$adjustment.operationID:=$operationID
+	$adjustment.reason:=$reason
+	$adjustment.recordedBy:=$user
+	$status:=$adjustment.save()
+	If (Not($status.success))
+		throw(1002; "Could not save adjustment history: "+String($status.statusText))
+	End if
+	If (Not(ds.validateTransaction()))
+		ds.cancelTransaction()
+		$inTransaction:=False
+		$part.unlock()
+		$result.message:="The adjustment could not be committed."
+		return $result
+	End if
+	$inTransaction:=False
+	$part.unlock()
+	$locked:=False
+	$result.ok:=True
+	$result.message:="Stock adjustment recorded."
+Catch
+	If ($inTransaction)
+		ds.cancelTransaction()
+	End if
+	If ($locked)
+		$part.unlock()
+	End if
+	$result.message:="Stock adjustment failed: "+String(Last errors[0].message)
+End try

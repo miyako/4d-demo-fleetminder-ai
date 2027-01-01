@@ -65,7 +65,7 @@ TEST_Check($checks; "release frees booked capacity"; (ds.Bookings.query("jobID =
 $result:=$service.release($job.ID; "Again")
 TEST_Check($checks; "duplicate sign-off rejected"; Not($result.ok) & (ds.ReleaseEvents.all().length=1))
 $driver:=ds.Drivers.query("fullName = :1"; "Priya Shah")[0]
-$result:=$assignment.assign($vehicle.ID; $driver.ID; "Afternoon collection")
+$result:=$assignment.assign($vehicle.ID; $driver.ID; "Afternoon collection"; "Waste"; "Afternoon"; 0)
 TEST_Check($checks; "released vehicle can be assigned"; $result.ok)
 $active:=ds.Assignments.query("route = :1 and state = :2"; "North collection"; "Active")[0]
 $result:=$assignment.complete($active.ID)

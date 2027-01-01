@@ -27,6 +27,8 @@
       "Code": {"type": "input", "left": 30, "top": 485, "width": 150, "height": 30, "dataSource": "Form.code", "dataSourceTypeHint": "text", "placeholder": "Part code"},
       "PartDescription": {"type": "input", "left": 195, "top": 485, "width": 240, "height": 30, "dataSource": "Form.description", "dataSourceTypeHint": "text", "placeholder": "Description"},
       "Register": {"type": "button", "left": 450, "top": 485, "width": 140, "height": 30, "text": "Register part", "method": "ObjectMethods/Register.4dm", "events": ["onClick"]},
+      "Adjust": {"type": "button", "left": 610, "top": 380, "width": 160, "height": 30, "text": "Adjust selected", "method": "ObjectMethods/Adjust.4dm", "events": ["onClick"]},
+      "Refresh": {"type": "button", "left": 610, "top": 485, "width": 160, "height": 30, "text": "Refresh stock", "method": "ObjectMethods/Refresh.4dm", "events": ["onClick"]},
       "Close": {"type": "button", "left": 655, "top": 550, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
       "Feedback": {"type": "input", "left": 30, "top": 555, "width": 600, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}
     }}

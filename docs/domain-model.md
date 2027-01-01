@@ -63,7 +63,7 @@ identifies which parts have actually been implemented and verified.
 ## Implemented boundary
 
 The current native schema contains vehicles, defects, jobs, drivers,
-assignments, parts, reservations, stock movements and receipts, service
+assignments, parts, reservations, stock movements, receipts and adjustments, service
 records, job tasks and costs, fuel and charging events, demo user roles and
 role events, release events, bays, mechanics, bookings and booking events,
 meter events, vehicle profiles, daily checks, inspections, inspection
@@ -71,6 +71,12 @@ requirements and interval events. The 4D service classes separate
 commands and calculations from form methods. Meter events retain snapshots
 of both counters because the source event records the readings observed
 together; the vehicle stores current readings for operational checks.
+
+An assignment stores the task, department and shift as dispatch-time
+snapshots; a replacement links to the interrupted assignment it covers.
+The current model handles active duty, not scheduled future time intervals.
+Stock corrections append a signed movement with an actor and reason; they
+cannot reduce available stock below zero or consume reserved quantities.
 
 The inspection list presents the latest recorded outcome and independently
 registered deadline by vehicle and free-text inspection type. Overdue

@@ -122,6 +122,14 @@
 			"passed": true
 		},
 		{
+			"name": "assignment requires department",
+			"passed": true
+		},
+		{
+			"name": "assignment requires shift",
+			"passed": true
+		},
+		{
 			"name": "unqualified driver rejected",
 			"passed": true
 		},
@@ -131,6 +139,10 @@
 		},
 		{
 			"name": "qualified assignment succeeds",
+			"passed": true
+		},
+		{
+			"name": "assignment retains department and shift",
 			"passed": true
 		},
 		{
@@ -314,7 +326,27 @@
 			"passed": true
 		},
 		{
+			"name": "interrupted route is visible as needing cover",
+			"passed": true
+		},
+		{
+			"name": "cover must match interrupted task",
+			"passed": true
+		},
+		{
 			"name": "qualified replacement can be assigned",
+			"passed": true
+		},
+		{
+			"name": "replacement links to interrupted route",
+			"passed": true
+		},
+		{
+			"name": "interrupted route shows linked cover",
+			"passed": true
+		},
+		{
+			"name": "interrupted route cannot be covered twice",
 			"passed": true
 		},
 		{
@@ -326,5 +358,5 @@
 			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T06:30:58.994Z"
+	"timestamp": "2027-01-01T06:37:57.847Z"
 }

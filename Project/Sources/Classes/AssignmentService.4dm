@@ -1,11 +1,12 @@
-Function assign($vehicleID : Integer; $driverID : Integer; $route : Text) -> $result : Object
+Function assign($vehicleID : Integer; $driverID : Integer; $route : Text; $department : Text; $shift : Text; $interruptedID : Integer) -> $result : Object
 var $vehicle : cs.VehiclesEntity
 var $driver : cs.DriversEntity
 var $assignment : cs.AssignmentsEntity
+var $interrupted : cs.AssignmentsEntity
 var $status : Object
 var $inspections : cs.InspectionService
 var $block : Text
-var $vehicleLocked; $driverLocked; $inTransaction : Boolean
+var $vehicleLocked; $driverLocked; $interruptedLocked; $inTransaction : Boolean
 $result:=New object("ok"; False; "message"; "Assignment was not created.")
 $vehicle:=ds.Vehicles.get($vehicleID)
 $driver:=ds.Drivers.get($driverID)
@@ -13,8 +14,11 @@ If (($vehicle=Null) | ($driver=Null))
 	$result.message:="Select a vehicle and driver."
 	return $result
 End if
-If (Length(Trim($route))=0)
-	$result.message:="Enter a route or operational task."
+$route:=Trim($route)
+$department:=Trim($department)
+$shift:=Trim($shift)
+If ((Length($route)=0) | (Length($route)>120) | (Length($department)=0) | (Length($department)>80) | (Length($shift)=0) | (Length($shift)>80) | ($interruptedID<0))
+	$result.message:="Enter a route or task, department and shift."
 	return $result
 End if
 Try
@@ -65,12 +69,45 @@ Try
 		$vehicle.unlock()
 		return $result
 	End if
+	If ($interruptedID>0)
+		$interrupted:=ds.Assignments.get($interruptedID)
+		If ($interrupted=Null)
+			$driver.unlock()
+			$vehicle.unlock()
+			$result.message:="The interrupted assignment no longer exists."
+			return $result
+		End if
+		$status:=$interrupted.lock()
+		If (Not($status.success))
+			$driver.unlock()
+			$vehicle.unlock()
+			$result.message:="The interrupted assignment is being changed."
+			return $result
+		End if
+		$interruptedLocked:=True
+		$status:=$interrupted.reload()
+		If (Not($status.success))
+			throw(1006; "Could not reload interrupted assignment: "+String($status.statusText))
+		End if
+		If (($interrupted.state#"Interrupted") | ($interrupted.vehicleID=$vehicleID) | ($interrupted.route#$route) | ($interrupted.department#$department) | ($interrupted.shift#$shift) | (ds.Assignments.query("replacesID = :1"; $interruptedID).length>0))
+			$interrupted.unlock()
+			$driver.unlock()
+			$vehicle.unlock()
+			$result.message:="The route is not interrupted, already has cover, or its details do not match."
+			return $result
+		End if
+	End if
 	ds.startTransaction()
 	$inTransaction:=True
 	$assignment:=ds.Assignments.new()
 	$assignment.vehicleID:=$vehicle.ID
 	$assignment.driverID:=$driver.ID
 	$assignment.route:=$route
+	$assignment.department:=$department
+	$assignment.shift:=$shift
+	If ($interruptedID>0)
+		$assignment.replacesID:=$interruptedID
+	End if
 	$assignment.state:="Active"
 	$assignment.assignedOn:=Current date
 	$status:=$assignment.save()
@@ -90,12 +127,20 @@ Try
 	If (Not(ds.validateTransaction()))
 		ds.cancelTransaction()
 		$inTransaction:=False
+		If ($interruptedLocked)
+			$interrupted.unlock()
+			$interruptedLocked:=False
+		End if
 		$driver.unlock()
 		$vehicle.unlock()
 		$result.message:="The assignment could not be committed."
 		return $result
 	End if
 	$inTransaction:=False
+	If ($interruptedLocked)
+		$interrupted.unlock()
+		$interruptedLocked:=False
+	End if
 	$driver.unlock()
 	$driverLocked:=False
 	$vehicle.unlock()
@@ -105,6 +150,9 @@ Try
 Catch
 	If ($inTransaction)
 		ds.cancelTransaction()
+	End if
+	If ($interruptedLocked)
+		$interrupted.unlock()
 	End if
 	If ($driverLocked)
 		$driver.unlock()

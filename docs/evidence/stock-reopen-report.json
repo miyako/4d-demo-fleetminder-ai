@@ -7,7 +7,15 @@
 		{
 			"name": "receipt remains idempotent after reopen",
 			"passed": true
+		},
+		{
+			"name": "adjustment audit survives reopen",
+			"passed": true
+		},
+		{
+			"name": "adjustment remains idempotent after reopen",
+			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T06:22:07.515Z"
+	"timestamp": "2027-01-01T06:39:00.932Z"
 }
