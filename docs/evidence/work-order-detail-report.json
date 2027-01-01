@@ -1,0 +1,88 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "job created",
+			"passed": true
+		},
+		{
+			"name": "task fixture 1 saved",
+			"passed": true
+		},
+		{
+			"name": "task fixture 2 saved",
+			"passed": true
+		},
+		{
+			"name": "task fixture 3 saved",
+			"passed": true
+		},
+		{
+			"name": "task fixture 4 saved",
+			"passed": true
+		},
+		{
+			"name": "task fixture 5 saved",
+			"passed": true
+		},
+		{
+			"name": "task fixture 6 saved",
+			"passed": true
+		},
+		{
+			"name": "task fixture 7 saved",
+			"passed": true
+		},
+		{
+			"name": "task fixture 8 saved",
+			"passed": true
+		},
+		{
+			"name": "task fixture 9 saved",
+			"passed": true
+		},
+		{
+			"name": "task fixture 10 saved",
+			"passed": true
+		},
+		{
+			"name": "task fixture 11 saved",
+			"passed": true
+		},
+		{
+			"name": "task fixture 12 saved",
+			"passed": true
+		},
+		{
+			"name": "issued part saved",
+			"passed": true
+		},
+		{
+			"name": "labour saved",
+			"passed": true
+		},
+		{
+			"name": "missing-cost fixture saved",
+			"passed": true
+		},
+		{
+			"name": "detailed work order exported",
+			"passed": true
+		},
+		{
+			"name": "existing work order not overwritten",
+			"passed": true
+		},
+		{
+			"name": "missing job rejected",
+			"passed": true
+		}
+	],
+	"workPath": "/PACKAGE/Data/detail-7CAD3A34E0AF4A978F42C37AB0448966.pdf",
+	"expectedOutcome": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW 部品部品部品部品部品部品部品部品部品部品 ENDMARKER",
+	"timestamp": "2027-01-01T07:32:07.862Z"
+}

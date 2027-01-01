@@ -41,6 +41,10 @@ Case of
 		$data.value7:=String(ds.Assignments.query("state = :1"; "Interrupted").length)
 		$data.label8:="Stock issue movements"
 		$data.value8:=String(ds.StockMovements.query("kind = :1"; "Issue").length)
+		$data.number:="FLEET"
+		$data.asset:="ALL ASSETS"
+		$data.detailTitle:="Fleet status details"
+		$data.lines:=DOC_FleetDetail()
 	: ($kind="vehicle")
 		$vehicle:=ds.Vehicles.get($vehicleID)
 		If ($vehicle=Null)
@@ -73,6 +77,10 @@ Case of
 		Else
 			$data.value8:=$due.message
 		End if
+		$data.number:="DOSSIER"
+		$data.asset:=$vehicle.assetCode
+		$data.detailTitle:="Vehicle dossier details"
+		$data.lines:=DOC_VehicleDetail($vehicle)
 	Else
 		return $result
 End case
