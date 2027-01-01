@@ -21,7 +21,7 @@ End if
 If ((ds.Defects.all().length>0) | (ds.Jobs.all().length>0) | (ds.Drivers.all().length>0) | (ds.Assignments.all().length>0) | (ds.Parts.all().length>0) | (ds.Reservations.all().length>0) | (ds.StockMovements.all().length>0) | (ds.ServiceRecords.all().length>0) | (ds.JobTasks.all().length>0) | (ds.FuelEvents.all().length>0) | (ds.UserRoles.all().length>0) | (ds.ReleaseEvents.all().length>0) | (ds.Bays.all().length>0) | (ds.Mechanics.all().length>0) | (ds.Bookings.all().length>0) | (ds.MeterEvents.all().length>0) | (ds.Inspections.all().length>0) | (ds.StockReceipts.all().length>0) | (ds.VehicleProfiles.all().length>0) | (ds.DailyChecks.all().length>0) | (ds.JobCosts.all().length>0) | (ds.EnergyEvents.all().length>0))
 	return False
 End if
-If ((ds.BookingEvents.all().length>0) | (ds.RoleControl.all().length>0) | (ds.RoleEvents.all().length>0) | (ds.IntervalEvents.all().length>0) | (ds.InspectionRequirements.all().length>0) | (ds.StockAdjustments.all().length>0) | (ds.PartIssueCosts.all().length>0) | (ds.JobEstimates.all().length>0))
+If ((ds.BookingEvents.all().length>0) | (ds.RoleControl.all().length>0) | (ds.RoleEvents.all().length>0) | (ds.IntervalEvents.all().length>0) | (ds.InspectionRequirements.all().length>0) | (ds.StockAdjustments.all().length>0) | (ds.PartIssueCosts.all().length>0) | (ds.JobEstimates.all().length>0) | (ds.ServicePlans.all().length>0))
 	return False
 End if
 $systemUser:=Current system user

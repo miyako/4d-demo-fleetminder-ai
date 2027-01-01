@@ -18,13 +18,14 @@
         "type": "listbox", "left": 30, "top": 110, "width": 740, "height": 270,
         "listboxType": "collection", "dataSource": "Form.rows", "currentItemSource": "Form.selected", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
         "columns": [
-          {"name": "asset", "dataSource": "This.asset", "width": 90, "truncateMode": "none", "enterable": false, "header": {"name": "assetHeader", "text": "Asset"}},
-          {"name": "vehicle", "dataSource": "This.vehicle", "width": 140, "truncateMode": "none", "enterable": false, "header": {"name": "vehicleHeader", "text": "Vehicle"}},
-          {"name": "class", "dataSource": "This.usageClass", "width": 80, "truncateMode": "none", "enterable": false, "header": {"name": "classHeader", "text": "Usage"}},
-          {"name": "status", "dataSource": "This.status", "width": 90, "truncateMode": "none", "enterable": false, "header": {"name": "statusHeader", "text": "Status"}},
-          {"name": "date", "dataSource": "This.nextDate", "width": 110, "truncateMode": "none", "enterable": false, "header": {"name": "dateHeader", "text": "Due date"}},
-          {"name": "reading", "dataSource": "This.nextReading", "width": 120, "truncateMode": "none", "enterable": false, "header": {"name": "readingHeader", "text": "Due odometer"}},
-          {"name": "hours", "dataSource": "This.nextHours", "width": 110, "truncateMode": "none", "enterable": false, "header": {"name": "hoursHeader", "text": "Due hours"}}
+          {"name": "asset", "dataSource": "This.asset", "width": 80, "truncateMode": "none", "enterable": false, "header": {"name": "assetHeader", "text": "Asset"}},
+          {"name": "vehicle", "dataSource": "This.vehicle", "width": 120, "truncateMode": "none", "enterable": false, "header": {"name": "vehicleHeader", "text": "Vehicle"}},
+          {"name": "class", "dataSource": "This.usageClass", "width": 65, "truncateMode": "none", "enterable": false, "header": {"name": "classHeader", "text": "Usage"}},
+          {"name": "status", "dataSource": "This.status", "width": 75, "truncateMode": "none", "enterable": false, "header": {"name": "statusHeader", "text": "Status"}},
+          {"name": "date", "dataSource": "This.nextDate", "width": 95, "truncateMode": "none", "enterable": false, "header": {"name": "dateHeader", "text": "Due date"}},
+          {"name": "reading", "dataSource": "This.nextReading", "width": 90, "truncateMode": "none", "enterable": false, "header": {"name": "readingHeader", "text": "Due km"}},
+          {"name": "hours", "dataSource": "This.nextHours", "width": 80, "truncateMode": "none", "enterable": false, "header": {"name": "hoursHeader", "text": "Due hours"}},
+          {"name": "planned", "dataSource": "This.planned", "width": 100, "truncateMode": "none", "enterable": false, "header": {"name": "plannedHeader", "text": "Planned"}}
         ]
       },
       "Record": {"type": "button", "left": 30, "top": 410, "width": 175, "height": 30, "text": "Record service", "method": "ObjectMethods/Record.4dm", "events": ["onClick"]},
@@ -35,6 +36,7 @@
       "Profile": {"type": "button", "left": 30, "top": 460, "width": 175, "height": 30, "text": "Vehicle details", "method": "ObjectMethods/Profile.4dm", "events": ["onClick"]},
       "Intervals": {"type": "button", "left": 215, "top": 460, "width": 175, "height": 30, "text": "Service intervals", "method": "ObjectMethods/Intervals.4dm", "events": ["onClick"]},
       "Requirement": {"type": "button", "left": 405, "top": 460, "width": 175, "height": 30, "text": "Inspection deadline", "method": "ObjectMethods/Requirement.4dm", "events": ["onClick"]},
+      "Plan": {"type": "button", "left": 595, "top": 460, "width": 175, "height": 30, "text": "Plan service", "method": "ObjectMethods/Plan.4dm", "events": ["onClick"]},
       "Close": {"type": "button", "left": 655, "top": 410, "width": 115, "height": 30, "text": "Close", "action": "cancel"}
     }}
   ]

@@ -29,6 +29,7 @@ $nextDistance:=$last.reading+$vehicle.serviceDistance
 $nextHours:=$last.engineHours+$vehicle.serviceHours
 $result.ok:=True
 $result.message:="Service status calculated."
+$result.serviceID:=$last.ID
 $result.nextDate:=$nextDate
 $result.nextDistance:=$nextDistance
 $result.nextHours:=$nextHours
@@ -43,7 +44,9 @@ var $last : cs.ServiceRecordsSelection
 var $record : cs.ServiceRecordsEntity
 var $status : Object
 var $user : Text
-var $locked : Boolean
+var $plans : cs.ServicePlansSelection
+var $plan : cs.ServicePlansEntity
+var $locked; $inTransaction : Boolean
 $result:=New object("ok"; False; "message"; "Service record was not saved.")
 $user:=Current system user
 If ((Length(Trim($user))=0) | (ds.UserRoles.query("systemUser = :1 and role = :2"; $user; "Supervisor").length#1))
@@ -83,6 +86,14 @@ Try
 			return $result
 		End if
 	End if
+	$plans:=ds.ServicePlans.query("vehicleID = :1 and state = :2"; $vehicle.ID; "Planned")
+	If ($plans.length>1)
+		$vehicle.unlock()
+		$result.message:="The vehicle has inconsistent active service plans."
+		return $result
+	End if
+	ds.startTransaction()
+	$inTransaction:=True
 	$record:=ds.ServiceRecords.new()
 	$record.vehicleID:=$vehicle.ID
 	$record.serviceDate:=$date
@@ -95,15 +106,194 @@ Try
 	If (Not($status.success))
 		throw(1002; "Service save failed: "+String($status.statusText))
 	End if
+	If ($plans.length=1)
+		$plan:=$plans[0]
+		If ($date>=$plan.recordedOn)
+			$plan.state:="Completed"
+			$plan.completionServiceID:=$record.ID
+			$status:=$plan.save()
+			If (Not($status.success))
+				throw(1003; "Could not complete the service plan: "+String($status.statusText))
+			End if
+		End if
+	End if
+	If (Not(ds.validateTransaction()))
+		ds.cancelTransaction()
+		$inTransaction:=False
+		$vehicle.unlock()
+		$result.message:="The service record could not be committed."
+		return $result
+	End if
+	$inTransaction:=False
 	$vehicle.unlock()
 	$locked:=False
 	$result.ok:=True
 	$result.message:="Verified service recorded."
 Catch
+	If ($inTransaction)
+		ds.cancelTransaction()
+	End if
 	If ($locked)
 		$vehicle.unlock()
 	End if
 	$result.message:="Service verification failed: "+String(Last errors[0].message)
+End try
+
+Function plan($vehicleID : Integer; $plannedOn : Date; $reason : Text) -> $result : Object
+var $vehicle : cs.VehiclesEntity
+var $plans : cs.ServicePlansSelection
+var $previous; $plan : cs.ServicePlansEntity
+var $status; $due : Object
+var $user : Text
+var $locked; $inTransaction : Boolean
+$result:=New object("ok"; False; "message"; "Service plan was not recorded.")
+$user:=Trim(Current system user)
+$reason:=Trim($reason)
+If ((Length($user)=0) | (ds.UserRoles.query("systemUser = :1 and role = :2"; $user; "Supervisor").length#1))
+	$result.message:="Only a demo supervisor can plan a service."
+	return $result
+End if
+If (($plannedOn=!00-00-00!) | ($plannedOn<Current date) | (Length($reason)=0) | (Length($reason)>200))
+	$result.message:="Enter today or a future date and a planning reason."
+	return $result
+End if
+$vehicle:=ds.Vehicles.get($vehicleID)
+If ($vehicle=Null)
+	$result.message:="Select a vehicle."
+	return $result
+End if
+Try
+	$status:=$vehicle.lock()
+	If (Not($status.success))
+		$result.message:="The vehicle is being changed by another process."
+		return $result
+	End if
+	$locked:=True
+	$status:=$vehicle.reload()
+	If (Not($status.success))
+		throw(1001; "Could not reload vehicle: "+String($status.statusText))
+	End if
+	$due:=This.due($vehicleID; Current date)
+	If (Not($due.ok))
+		$vehicle.unlock()
+		$result.message:=$due.message
+		return $result
+	End if
+	$plans:=ds.ServicePlans.query("vehicleID = :1 and state = :2"; $vehicleID; "Planned")
+	If ($plans.length>1)
+		$vehicle.unlock()
+		$result.message:="The vehicle has inconsistent active service plans."
+		return $result
+	End if
+	If ($plans.length=1)
+		$previous:=$plans[0]
+		If (($previous.plannedOn=$plannedOn) & ($previous.reason=$reason) & ($previous.baselineServiceID=$due.serviceID) & ($previous.dueOn=$due.nextDate) & ($previous.dueDistance=$due.nextDistance) & ($previous.dueHours=$due.nextHours))
+			$vehicle.unlock()
+			$result.ok:=True
+			$result.message:="This service plan is already recorded."
+			return $result
+		End if
+	End if
+	ds.startTransaction()
+	$inTransaction:=True
+	If ($plans.length=1)
+		$previous.state:="Superseded"
+		$status:=$previous.save()
+		If (Not($status.success))
+			throw(1002; "Could not supersede service plan: "+String($status.statusText))
+		End if
+	End if
+	$plan:=ds.ServicePlans.new()
+	$plan.vehicleID:=$vehicleID
+	$plan.plannedOn:=$plannedOn
+	$plan.state:="Planned"
+	$plan.baselineServiceID:=$due.serviceID
+	$plan.dueOn:=$due.nextDate
+	$plan.dueDistance:=$due.nextDistance
+	$plan.dueHours:=$due.nextHours
+	$plan.reason:=$reason
+	$plan.recordedBy:=$user
+	$plan.recordedOn:=Current date
+	$status:=$plan.save()
+	If (Not($status.success))
+		throw(1003; "Could not save service plan: "+String($status.statusText))
+	End if
+	If (Not(ds.validateTransaction()))
+		ds.cancelTransaction()
+		$inTransaction:=False
+		$vehicle.unlock()
+		$result.message:="The service plan could not be committed."
+		return $result
+	End if
+	$inTransaction:=False
+	$vehicle.unlock()
+	$locked:=False
+	$result.ok:=True
+	$result.message:="Service planned. Workshop resources are not reserved."
+Catch
+	If ($inTransaction)
+		ds.cancelTransaction()
+	End if
+	If ($locked)
+		$vehicle.unlock()
+	End if
+	$result.message:="Service planning failed: "+String(Last errors[0].message)
+End try
+
+Function cancelPlan($vehicleID : Integer; $reason : Text) -> $result : Object
+var $vehicle : cs.VehiclesEntity
+var $plans : cs.ServicePlansSelection
+var $plan : cs.ServicePlansEntity
+var $status : Object
+var $user : Text
+var $locked : Boolean
+$result:=New object("ok"; False; "message"; "Service plan was not cancelled.")
+$user:=Trim(Current system user)
+$reason:=Trim($reason)
+If ((Length($user)=0) | (ds.UserRoles.query("systemUser = :1 and role = :2"; $user; "Supervisor").length#1))
+	$result.message:="Only a demo supervisor can cancel a service plan."
+	return $result
+End if
+If ((Length($reason)=0) | (Length($reason)>200))
+	$result.message:="Enter a cancellation reason."
+	return $result
+End if
+$vehicle:=ds.Vehicles.get($vehicleID)
+If ($vehicle=Null)
+	$result.message:="Select a vehicle."
+	return $result
+End if
+Try
+	$status:=$vehicle.lock()
+	If (Not($status.success))
+		$result.message:="The vehicle is being changed by another process."
+		return $result
+	End if
+	$locked:=True
+	$plans:=ds.ServicePlans.query("vehicleID = :1 and state = :2"; $vehicleID; "Planned")
+	If ($plans.length#1)
+		$vehicle.unlock()
+		$result.message:="The vehicle must have exactly one active service plan."
+		return $result
+	End if
+	$plan:=$plans[0]
+	$plan.state:="Cancelled"
+	$plan.cancelReason:=$reason
+	$plan.cancelledBy:=$user
+	$plan.cancelledOn:=Current date
+	$status:=$plan.save()
+	If (Not($status.success))
+		throw(1001; "Could not cancel service plan: "+String($status.statusText))
+	End if
+	$vehicle.unlock()
+	$locked:=False
+	$result.ok:=True
+	$result.message:="Service plan cancelled."
+Catch
+	If ($locked)
+		$vehicle.unlock()
+	End if
+	$result.message:="Service plan cancellation failed: "+String(Last errors[0].message)
 End try
 
 Function setIntervals($vehicleID : Integer; $days : Integer; $distance : Integer; $hours : Integer; $reason : Text) -> $result : Object

@@ -74,6 +74,11 @@ together; the vehicle stores current readings for operational checks.
 The fleet report and vehicle dossier use the same inspection-aware display
 status as the board, so an otherwise available vehicle with a known overdue
 inspection is counted separately rather than represented as dispatchable.
+Preventive service plans snapshot the verified-service baseline and its
+due date, distance and hour thresholds. Revisions supersede rather than erase
+the prior plan; cancellation records a reason and actor. A later verified
+service completes an active plan atomically, while a backdated service does
+not. Plans do not reserve capacity or create workshop jobs.
 
 An assignment stores the task, department and shift as dispatch-time
 snapshots; a replacement links to the interrupted assignment it covers.

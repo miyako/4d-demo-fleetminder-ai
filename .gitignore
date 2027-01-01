@@ -25,6 +25,8 @@ userPreferences.*/
 /energy-report.json
 /schedule-report.json
 /schedule-reopen-report.json
+/service-planning-report.json
+/service-planning-reopen-report.json
 /roles-report.json
 /Settings/
 seed-error.log

@@ -1,0 +1,66 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "past plan rejected",
+			"passed": true
+		},
+		{
+			"name": "plan requires a reason",
+			"passed": true
+		},
+		{
+			"name": "plan requires a supervisor",
+			"passed": true
+		},
+		{
+			"name": "plan snapshots verified service thresholds",
+			"passed": true
+		},
+		{
+			"name": "planner shows scheduled date",
+			"passed": true
+		},
+		{
+			"name": "identical plan retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "revision preserves previous plan",
+			"passed": true
+		},
+		{
+			"name": "backdated service does not complete new plan",
+			"passed": true
+		},
+		{
+			"name": "verified service completes plan with evidence link",
+			"passed": true
+		},
+		{
+			"name": "completed plan clears scheduled date",
+			"passed": true
+		},
+		{
+			"name": "another vehicle can be planned",
+			"passed": true
+		},
+		{
+			"name": "cancellation requires a reason",
+			"passed": true
+		},
+		{
+			"name": "cancellation records reason and actor",
+			"passed": true
+		},
+		{
+			"name": "cancellation cannot overwrite history",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T06:54:52.932Z"
+}
