@@ -44,6 +44,11 @@ Try
 		$job.unlock()
 		return $result
 	End if
+	If ((ds.ServicePlans.query("jobID = :1 and state = :2"; $job.ID; "Planned").length>0) & (ds.ServicePlans.query("jobID = :1 and state = :2 and started = :3"; $job.ID; "Planned"; True).length=0))
+		$result.message:="Start the preventive service before completing its tasks."
+		$job.unlock()
+		return $result
+	End if
 	$task.state:="Completed"
 	$task.outcome:=Trim($outcome)
 	$task.completedBy:=$user

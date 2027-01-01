@@ -50,6 +50,11 @@ Try
 		$job.unlock()
 		return $result
 	End if
+	If (ds.ServicePlans.query("jobID = :1 and state = :2"; $job.ID; "Planned").length>0)
+		$result.message:="Reserve capacity from the preventive service plan."
+		$job.unlock()
+		return $result
+	End if
 	If (($job.requiredSkill="") | ($mechanic.skill#$job.requiredSkill))
 		$result.message:="The selected mechanic does not have the required skill."
 		$job.unlock()

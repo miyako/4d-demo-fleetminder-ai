@@ -50,7 +50,7 @@ For ($i; 0; $rows.length-1)
 			$counts.inspectionBlocked:=$counts.inspectionBlocked+1
 		: ($row.status="Assigned")
 			$counts.assigned:=$counts.assigned+1
-		: ($row.status="Safety hold")
+		: (($row.status="Safety hold") | ($row.status="Workshop"))
 			$counts.safetyHold:=$counts.safetyHold+1
 	End case
 End for
@@ -67,8 +67,8 @@ If (($minimum< -1) | ($maximum< -1) | (($minimum>=0) & ($maximum>=0) & ($minimum
 	$result.message:="Use -1 for no meter limit, or enter a valid minimum and maximum."
 	return $result
 End if
-If (($state#"") & ($state#"Available") & ($state#"Assigned") & ($state#"Safety hold") & ($state#"Inspection blocked"))
-	$result.message:="Status must be blank, Available, Assigned, Safety hold or Inspection blocked."
+If (($state#"") & ($state#"Available") & ($state#"Assigned") & ($state#"Safety hold") & ($state#"Workshop") & ($state#"Inspection blocked"))
+	$result.message:="Status must be blank, Available, Assigned, Safety hold, Workshop or Inspection blocked."
 	return $result
 End if
 $matches:=New collection()

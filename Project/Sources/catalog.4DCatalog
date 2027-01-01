@@ -34,7 +34,7 @@
 	<table name="Jobs" uuid="A0030000000000000000000000000000" id="3">
 		<field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
 		<field name="vehicleID" uuid="F0030002000000000000000000000000" type="4" not_null="true" id="2"/>
-		<field name="defectID" uuid="F0030003000000000000000000000000" type="4" not_null="true" id="3"/>
+		<field name="defectID" uuid="F0030003000000000000000000000000" type="4" id="3"/>
 		<field name="state" uuid="F0030004000000000000000000000000" type="10" limiting_length="30" not_null="true" never_null="true" id="4"/>
 		<field name="openedOn" uuid="F0030005000000000000000000000000" type="8" id="5"/>
 		<field name="requiredSkill" uuid="F0030006000000000000000000000000" type="10" limiting_length="30" never_null="true" id="6"/>
@@ -325,6 +325,10 @@
 		<field name="cancelReason" uuid="F0320013000000000000000000000000" type="10" limiting_length="200" never_null="true" id="13"/>
 		<field name="cancelledBy" uuid="F0320014000000000000000000000000" type="10" limiting_length="120" never_null="true" id="14"/>
 		<field name="cancelledOn" uuid="F0320015000000000000000000000000" type="8" id="15"/>
+		<field name="jobID" uuid="F0320016000000000000000000000000" type="4" not_null="true" id="16"/>
+		<field name="started" uuid="F0320017000000000000000000000000" type="1" not_null="true" id="17"/>
+		<field name="startedOn" uuid="F0320018000000000000000000000000" type="8" id="18"/>
+		<field name="startedBy" uuid="F0320019000000000000000000000000" type="10" limiting_length="120" never_null="true" id="19"/>
 		<primary_key field_name="ID" field_uuid="F0320001000000000000000000000000"/>
 	</table>
 	<relation uuid="D0010000000000000000000000000000" name_Nto1="vehicle" name_1toN="defects" state="1" integrity="reject">
@@ -746,6 +750,10 @@
 				<table_ref uuid="A0320000000000000000000000000000" name="ServicePlans"/>
 			</field_ref>
 		</related_field>
+	</relation>
+	<relation uuid="D0310000000000000000000000000000" name_Nto1="job" name_1toN="servicePlans" state="1" integrity="reject">
+		<related_field kind="source"><field_ref uuid="F0320016000000000000000000000000" name="jobID"><table_ref uuid="A0320000000000000000000000000000" name="ServicePlans"/></field_ref></related_field>
+		<related_field kind="destination"><field_ref uuid="F0030001000000000000000000000000" name="ID"><table_ref uuid="A0030000000000000000000000000000" name="Jobs"/></field_ref></related_field>
 	</relation>
 	<index kind="regular" unique_keys="true" uuid="2C18EBFD52C24F148E98928ED618FFD0" type="1">
 		<field_ref uuid="F0030001000000000000000000000000" name="ID">

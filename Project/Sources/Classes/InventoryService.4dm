@@ -178,6 +178,12 @@ Try
 		$part.unlock()
 		return $result
 	End if
+	If ((ds.ServicePlans.query("jobID = :1 and state = :2"; $job.ID; "Planned").length>0) & (ds.ServicePlans.query("jobID = :1 and state = :2 and started = :3"; $job.ID; "Planned"; True).length=0))
+		$job.unlock()
+		$part.unlock()
+		$result.message:="Start the preventive service before issuing parts."
+		return $result
+	End if
 	If ($job.state#"Open")
 		$result.message:="Parts can only be issued to an open job."
 		$job.unlock()

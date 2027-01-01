@@ -21,7 +21,7 @@ Case of
 		$data.value2:=String($counts.available)+" / "+String($counts.inspectionBlocked)
 		$data.label3:="Assigned"
 		$data.value3:=String($counts.assigned)
-		$data.label4:="Safety hold"
+		$data.label4:="Safety hold / workshop"
 		$data.value4:=String($counts.safetyHold)
 		$rows:=PLANNER_Rows()
 		For ($i; 0; $rows.length-1)

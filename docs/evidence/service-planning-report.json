@@ -22,6 +22,34 @@
 			"passed": true
 		},
 		{
+			"name": "plan creates a defect-free service job and tasks",
+			"passed": true
+		},
+		{
+			"name": "service job cannot bypass service capacity booking",
+			"passed": true
+		},
+		{
+			"name": "service tasks require start",
+			"passed": true
+		},
+		{
+			"name": "parts issue requires start",
+			"passed": true
+		},
+		{
+			"name": "planned vehicle remains dispatchable",
+			"passed": true
+		},
+		{
+			"name": "active assignment prevents service start",
+			"passed": true
+		},
+		{
+			"name": "assignment can be completed before service",
+			"passed": true
+		},
+		{
 			"name": "planner shows scheduled date",
 			"passed": true
 		},
@@ -34,7 +62,55 @@
 			"passed": true
 		},
 		{
+			"name": "revision retains the same service job",
+			"passed": true
+		},
+		{
 			"name": "backdated service does not complete new plan",
+			"passed": true
+		},
+		{
+			"name": "service cannot be verified before start",
+			"passed": true
+		},
+		{
+			"name": "service start takes vehicle out of duty",
+			"passed": true
+		},
+		{
+			"name": "service in progress blocks dispatch",
+			"passed": true
+		},
+		{
+			"name": "service start retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "started service cannot be cancelled",
+			"passed": true
+		},
+		{
+			"name": "started service cannot be replanned",
+			"passed": true
+		},
+		{
+			"name": "pending tasks prevent service verification",
+			"passed": true
+		},
+		{
+			"name": "parts can be issued to service job",
+			"passed": true
+		},
+		{
+			"name": "overdue inspection blocks service completion",
+			"passed": true
+		},
+		{
+			"name": "passing inspection clears service gate",
+			"passed": true
+		},
+		{
+			"name": "service job exports work order",
 			"passed": true
 		},
 		{
@@ -58,9 +134,34 @@
 			"passed": true
 		},
 		{
+			"name": "cancellation closes its unstarted job",
+			"passed": true
+		},
+		{
 			"name": "cancellation cannot overwrite history",
+			"passed": true
+		},
+		{
+			"name": "repair release retains active service hold",
+			"passed": true
+		},
+		{
+			"name": "service completion releases vehicle after repair",
+			"passed": true
+		},
+		{
+			"name": "service completion retains critical safety hold",
+			"passed": true
+		},
+		{
+			"name": "final repair release makes vehicle available",
+			"passed": true
+		},
+		{
+			"name": "unstarted service does not prevent safety release",
 			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T07:01:54.275Z"
+	"workPath": "/PACKAGE/Data/service-work-4D01F115FDD149FAAE73D71E3D3FDDB6.pdf",
+	"timestamp": "2027-01-01T07:10:55.246Z"
 }

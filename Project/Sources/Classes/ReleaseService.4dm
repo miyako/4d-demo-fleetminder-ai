@@ -10,6 +10,10 @@ var $status : Object
 var $inspections : cs.InspectionService
 var $block : Text
 var $scheduler : cs.ScheduleService
+var $otherJobs : cs.JobsSelection
+var $otherJob : cs.JobsEntity
+var $i : Integer
+var $nextStatus : Text
 var $vehicleLocked; $jobLocked; $inTransaction; $otherOpen : Boolean
 $result:=New object("ok"; False; "message"; "Vehicle was not released.")
 $user:=Current system user
@@ -78,7 +82,22 @@ Try
 		$vehicle.unlock()
 		return $result
 	End if
-	$otherOpen:=(ds.Defects.query("vehicleID = :1 and severity = :2 and state = :3 and ID # :4"; $vehicle.ID; "Critical"; "Open"; $defect.ID).length>0) | (ds.Jobs.query("vehicleID = :1 and state = :2 and ID # :3"; $vehicle.ID; "Open"; $job.ID).length>0)
+	$otherOpen:=(ds.Defects.query("vehicleID = :1 and severity = :2 and state = :3 and ID # :4"; $vehicle.ID; "Critical"; "Open"; $defect.ID).length>0)
+	$otherJobs:=ds.Jobs.query("vehicleID = :1 and state = :2 and ID # :3"; $vehicle.ID; "Open"; $job.ID)
+	For ($i; 0; $otherJobs.length-1)
+		$otherJob:=$otherJobs[$i]
+		If (ds.ServicePlans.query("jobID = :1 and state = :2"; $otherJob.ID; "Planned").length#1)
+			$otherOpen:=True
+		End if
+	End for
+	$nextStatus:="Available"
+	If ($otherOpen)
+		$nextStatus:="Safety hold"
+	Else
+		If (ds.ServicePlans.query("vehicleID = :1 and state = :2 and started = :3"; $vehicle.ID; "Planned"; True).length>0)
+			$nextStatus:="Workshop"
+		End if
+	End if
 	$inspections:=cs.InspectionService.new()
 	$block:=$inspections.blockingMessage($vehicle.ID)
 	If (Length($block)>0)
@@ -118,8 +137,8 @@ Try
 	If (Not($status.success))
 		throw(1004; "Could not close job: "+String($status.statusText))
 	End if
-	If (Not($otherOpen))
-		$vehicle.status:="Available"
+	If ($vehicle.status#$nextStatus)
+		$vehicle.status:=$nextStatus
 		$status:=$vehicle.save()
 		If (Not($status.success))
 			throw(1005; "Could not update vehicle: "+String($status.statusText))
@@ -148,10 +167,14 @@ Try
 	$vehicle.unlock()
 	$vehicleLocked:=False
 	$result.ok:=True
-	If ($otherOpen)
+	If ($nextStatus="Safety hold")
 		$result.message:="Job signed off; the vehicle remains on safety hold for other open work."
 	Else
-		$result.message:="Sign-off recorded; the vehicle is available."
+		If ($nextStatus="Workshop")
+			$result.message:="Job signed off; preventive service remains in progress."
+		Else
+			$result.message:="Sign-off recorded; the vehicle is available."
+		End if
 	End if
 Catch
 	If ($inTransaction)

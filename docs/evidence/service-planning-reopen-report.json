@@ -10,9 +10,13 @@
 			"passed": true
 		},
 		{
+			"name": "service job and started audit survive restart",
+			"passed": true
+		},
+		{
 			"name": "cancellation reason survives restart",
 			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T07:02:09.635Z"
+	"timestamp": "2027-01-01T07:10:57.264Z"
 }

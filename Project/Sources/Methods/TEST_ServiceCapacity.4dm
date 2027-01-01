@@ -3,12 +3,14 @@ var $checks : Collection
 var $maintenance : cs.MaintenanceService
 var $scheduler : cs.ScheduleService
 var $defects : cs.DefectService
+var $workshop : cs.WorkshopService
 var $vehicle1; $vehicle2; $vehicle3; $vehicle4 : cs.VehiclesEntity
 var $bay1; $bay2 : cs.BaysEntity
 var $general; $safety : cs.MechanicsEntity
 var $job : cs.JobsEntity
 var $plan : cs.ServicePlansEntity
 var $booking : cs.BookingsEntity
+var $tasks : cs.JobTasksSelection
 var $result; $status; $report : Object
 var $i : Integer
 var $allPass : Boolean
@@ -16,6 +18,7 @@ $checks:=New collection()
 $maintenance:=cs.MaintenanceService.new()
 $scheduler:=cs.ScheduleService.new()
 $defects:=cs.DefectService.new()
+$workshop:=cs.WorkshopService.new()
 TEST_Check($checks; "fresh seed"; SEED_Ensure())
 $vehicle1:=ds.Vehicles.query("assetCode = :1"; "WB-101")[0]
 $vehicle2:=ds.Vehicles.query("assetCode = :1"; "WB-102")[0]
@@ -62,6 +65,12 @@ $result:=$maintenance.plan($vehicle1.ID; Current date+3; "Revised")
 TEST_Check($checks; "plan revision releases old capacity"; $result.ok & (ds.Bookings.query("servicePlanID = :1 and state = :2"; $plan.ID; "Cancelled").length=1))
 $result:=$scheduler.bookService($vehicle1.ID; $bay1.ID; $general.ID)
 TEST_Check($checks; "revised plan can reserve capacity"; $result.ok)
+$plan:=ds.ServicePlans.query("vehicleID = :1 and state = :2"; $vehicle1.ID; "Planned")[0]
+$result:=$maintenance.startService($vehicle1.ID)
+$tasks:=ds.JobTasks.query("jobID = :1"; $plan.jobID)
+For ($i; 0; $tasks.length-1)
+	$result:=$workshop.completeTask($tasks[$i].ID; "Completed")
+End for
 $result:=$maintenance.recordVerified($vehicle1.ID; Current date; $vehicle1.odometer; $vehicle1.engineHours; "service complete")
 $plan:=ds.ServicePlans.query("vehicleID = :1 and state = :2"; $vehicle1.ID; "Completed")[0]
 $booking:=ds.Bookings.query("servicePlanID = :1"; $plan.ID)[0]

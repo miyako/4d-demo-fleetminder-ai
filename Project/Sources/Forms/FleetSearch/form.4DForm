@@ -21,7 +21,7 @@
       "MaxLabel": {"type": "text", "left": 315, "top": 180, "width": 260, "height": 20, "text": "Maximum km (-1 = no limit)", "class": "ink"},
       "Maximum": {"type": "input", "left": 315, "top": 205, "width": 260, "height": 30, "dataSource": "Form.maximum", "dataSourceTypeHint": "integer"},
       "Search": {"type": "button", "left": 600, "top": 205, "width": 150, "height": 30, "text": "Search", "method": "ObjectMethods/Search.4dm", "events": ["onClick"]},
-      "Help": {"type": "text", "left": 30, "top": 250, "width": 840, "height": 22, "text": "Status: Available, Assigned, Safety hold or Inspection blocked.", "class": "muted"},
+      "Help": {"type": "text", "left": 30, "top": 250, "width": 840, "height": 22, "text": "Status: Available, Assigned, Safety hold, Workshop or Inspection blocked.", "class": "muted"},
       "Rows": {
         "type": "listbox", "left": 30, "top": 285, "width": 840, "height": 240,
         "listboxType": "collection", "dataSource": "Form.rows", "currentItemSource": "Form.selected", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
