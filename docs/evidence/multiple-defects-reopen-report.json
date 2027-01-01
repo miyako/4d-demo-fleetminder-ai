@@ -1,0 +1,18 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "both defects remain resolved",
+			"passed": true
+		},
+		{
+			"name": "both jobs and sign-offs persist",
+			"passed": true
+		},
+		{
+			"name": "vehicle remains available",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T06:27:20.560Z"
+}

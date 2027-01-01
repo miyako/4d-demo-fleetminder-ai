@@ -1,7 +1,9 @@
+var $search : cs.FleetSearch
 Case of
 	: (FORM Event.code=On Load)
 		FORM GOTO PAGE(1; *)
-		Form.vehicles:=ds.Vehicles.all().orderBy("assetCode")
+		$search:=cs.FleetSearch.new()
+		Form.vehicles:=$search.boardRows("")
 		Form.note:=""
 		Form.search:=""
 		Form.reading:=0

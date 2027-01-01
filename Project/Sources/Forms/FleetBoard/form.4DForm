@@ -23,6 +23,7 @@
       "Reports": {"type": "button", "left": 485, "top": 36, "width": 145, "height": 30, "text": "Reports", "method": "ObjectMethods/Reports.4dm", "events": ["onClick"]},
       "Preferences": {"type": "button", "left": 875, "top": 647, "width": 145, "height": 30, "text": "Appearance", "method": "ObjectMethods/Preferences.4dm", "events": ["onClick"]},
       "Heading": {"type": "text", "left": 38, "top": 130, "width": 600, "height": 35, "text": "A clear view of the fleet.", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "AdvancedSearch": {"type": "button", "left": 345, "top": 125, "width": 175, "height": 30, "text": "Advanced search", "method": "ObjectMethods/AdvancedSearch.4dm", "events": ["onClick"]},
       "Assignments": {"type": "button", "left": 550, "top": 125, "width": 150, "height": 30, "text": "Active assignments", "method": "ObjectMethods/Assignments.4dm", "events": ["onClick"]},
       "Intro": {"type": "text", "left": 40, "top": 170, "width": 490, "height": 22, "text": "Select an asset to report a critical defect.", "fontSize": 12, "class": "muted"},
       "Register": {"type": "button", "left": 550, "top": 165, "width": 150, "height": 30, "text": "Register vehicle", "method": "ObjectMethods/Register.4dm", "events": ["onClick"]},
@@ -35,9 +36,9 @@
         "method": "ObjectMethods/Vehicles.4dm", "events": ["onSelectionChange"],
         "columns": [
           {"name": "code", "dataSource": "This.assetCode", "width": 100, "truncateMode": "none", "enterable": false, "header": {"name": "codeHeader", "text": "Asset"}},
-          {"name": "vehicle", "dataSource": "This.description", "width": 175, "truncateMode": "none", "enterable": false, "header": {"name": "vehicleHeader", "text": "Vehicle"}},
+          {"name": "vehicle", "dataSource": "This.description", "width": 150, "truncateMode": "none", "enterable": false, "header": {"name": "vehicleHeader", "text": "Vehicle"}},
           {"name": "department", "dataSource": "This.department", "width": 120, "truncateMode": "none", "enterable": false, "header": {"name": "departmentHeader", "text": "Department"}},
-          {"name": "status", "dataSource": "This.status", "width": 120, "truncateMode": "none", "enterable": false, "header": {"name": "statusHeader", "text": "Status"}},
+          {"name": "status", "dataSource": "This.displayStatus", "width": 145, "truncateMode": "none", "enterable": false, "header": {"name": "statusHeader", "text": "Status"}},
           {"name": "meter", "dataSource": "This.odometer", "width": 120, "truncateMode": "none", "enterable": false, "header": {"name": "meterHeader", "text": "Odometer"}}
         ]
       },

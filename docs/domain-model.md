@@ -75,12 +75,17 @@ together; the vehicle stores current readings for operational checks.
 The inspection list presents the latest recorded outcome and independently
 registered deadline by vehicle and free-text inspection type. Overdue
 deadlines and failed or overdue results block new assignments and release;
-a latest failed result creates a safety hold and job when one is not already
-present. A passing result advances a registered deadline only when the
+a latest failed result creates a safety hold and a job unless the same
+inspection failure already has an open defect. A passing result advances a registered deadline only when the
 inspection is no older than the deadline's registration. Deadline changes
 are append-only, with actor and reason; historical results remain separate.
 Unregistered requirements are unknown, and this is not a statutory rules
-engine. Overdue deadlines do not interrupt active assignments. The mandatory
+engine. Overdue deadlines do not interrupt active assignments. Multiple distinct
+critical defects can have separate jobs; an individual job can be signed off
+without returning the vehicle to service while another job or critical defect
+remains open. The downtime report merges overlapping critical-defect periods
+per vehicle; date-only timestamps cannot distinguish separate holds on the
+same day, and non-defect downtime is not captured. The mandatory
 roadworthiness check is currently a job task, not a separately modelled
 inspection. Roles are a demonstration OS-user mapping, not a production
 identity system or comprehensive authorization. The implementation and validation gaps are listed in

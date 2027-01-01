@@ -39,7 +39,9 @@ $result:=$daily.record($vehicle.ID; $driver.ID; "Critical"; "Brake defect"; "PHO
 TEST_Check($checks; "critical check applies safety hold"; $result.ok & (ds.Vehicles.get($vehicle.ID).status="Safety hold") & (ds.Jobs.query("vehicleID = :1 and state = :2"; $vehicle.ID; "Open").length=1))
 TEST_Check($checks; "critical check interrupts route"; (ds.Assignments.query("route = :1 and state = :2"; "Daily check route"; "Interrupted").length=1))
 $result:=$daily.record($vehicle.ID; $driver.ID; "Critical"; "Additional defect"; ""; $reading+20)
-TEST_Check($checks; "failed critical check rolls back record"; Not($result.ok) & (ds.DailyChecks.all().length=3) & (ds.Vehicles.get($vehicle.ID).odometer=($reading+15)))
+TEST_Check($checks; "additional critical check on hold creates another job"; $result.ok & (ds.DailyChecks.all().length=4) & (ds.Jobs.query("vehicleID = :1 and state = :2"; $vehicle.ID; "Open").length=2) & (ds.Vehicles.get($vehicle.ID).odometer=($reading+20)))
+$result:=$daily.record($vehicle.ID; $driver.ID; "Critical"; "Additional defect"; ""; $reading+20)
+TEST_Check($checks; "duplicate critical check rolls back its record"; Not($result.ok) & (ds.DailyChecks.all().length=4))
 TEST_Check($checks; "daily check meter history retained"; (ds.MeterEvents.query("vehicleID = :1 and source = :2"; $vehicle.ID; "Daily check").length=2))
 $allPass:=True
 For ($i; 0; $checks.length-1)

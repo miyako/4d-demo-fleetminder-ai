@@ -4,13 +4,13 @@ A native 4D desktop demonstration for a fictional municipal fleet. It connects a
 
 ![Native 4D fleet board](docs/screenshots/runtime-fleet-board.png)
 
-The [dark appearance](docs/screenshots/runtime-fleet-board-dark.png), [workshop capacity screen](docs/screenshots/runtime-workshop-capacity.png) and [inventory screen](docs/screenshots/runtime-inventory.png) are also actual 4D runtime captures, not mockups. They use synthetic data; the scenario was prepared programmatically rather than through recorded mouse interaction.
+The [dark appearance](docs/screenshots/runtime-fleet-board-dark.png), [fleet search](docs/screenshots/runtime-fleet-search.png), [workshop capacity screen](docs/screenshots/runtime-workshop-capacity.png) and [inventory screen](docs/screenshots/runtime-inventory.png) are also actual 4D runtime captures, not mockups. They use synthetic data; the scenario was prepared programmatically rather than through recorded mouse interaction.
 
 ## What works in the demonstration
 
-- Search persisted vehicles by asset, description or department; register vehicles and assign available vehicles to qualified drivers.
+- Search persisted vehicles by asset, description or department, combining department, status and odometer-range filters; open vehicle details or dispatch from the results. Register vehicles and assign available vehicles to qualified drivers. The board flags recorded inspection blocks rather than displaying those vehicles as available.
 - Report a critical defect: the vehicle is held, the active route is interrupted, and a job and three mandatory tasks are created in a transaction. Dispatch can assign a qualified replacement.
-- Record daily checks with an optional attachment reference; critical outcomes hold the vehicle and create a job, and minor concerns can be resolved with a demo supervisor's note.
+- Record daily checks with an optional attachment reference; critical outcomes hold the vehicle and create a job, including when another critical defect is already open. Minor concerns can be resolved with a demo supervisor's note.
 - Record task outcomes, book, cancel or reschedule a suitable mechanic and bay for one day, receive and issue stock from a movement ledger, and record labour and subcontract costs. Release requires completed tasks, passing inspection gates and demo supervisor sign-off.
 - Calculate service due dates, kilometres and engine hours from verified service records and editable intervals. Retain meter history and authorised correction records. Register inspection deadlines independently of results; failed or overdue recorded inspections and overdue registered deadlines block dispatch and release.
 - Store versioned ownership, specification and warranty details. Record petrol, diesel or electric charging transactions and calculate spend per kilometre between the first and last readings; view downtime; export a work order, fleet status report or vehicle dossier as a native PDF.
@@ -65,20 +65,22 @@ Additional scenarios each require a **different fresh** data file:
 for pair in 'TEST_Inspection inspection' 'TEST_Stock stock' \
   'TEST_MeterCorrection meter' 'TEST_DailyCheck daily' \
   'TEST_JobCosts costs' 'TEST_Energy energy' \
-  'TEST_ScheduleChanges schedule' 'TEST_Roles roles'; do
+  'TEST_ScheduleChanges schedule' 'TEST_Roles roles' \
+  'TEST_MultipleDefects multi'; do
   set -- $pair
   "$TOOL" --project "$PROJECT" --opening-mode=interpreted \
     --startup-method="$1" --data "$PWD/Data/Check-$2-fresh.4DD" \
     --create-data --skip-onstartup
 done
-for pair in 'TEST_InspectionReopen inspection' 'TEST_StockReopen stock'; do
+for pair in 'TEST_InspectionReopen inspection' 'TEST_StockReopen stock' \
+  'TEST_MultipleDefectsReopen multi'; do
   set -- $pair
   "$TOOL" --project "$PROJECT" --opening-mode=interpreted \
     --startup-method="$1" --data "$PWD/Data/Check-$2-fresh.4DD" --skip-onstartup
 done
 ```
 
-Inspect the corresponding `*-report.json` files and timestamps. The preserved [evidence](docs/evidence/) records a successful 4D compile, 81 fresh workflow checks, 13 pre-release reopen checks, five PDF checks, 18 release checks and six post-release reopen checks. The independent inspection, stock, meter correction, daily-check, job-cost, energy, scheduling and role scenarios passed 22, 10, 8, 13, 9, 10, 11 and 9 checks respectively; inspection and stock reopen each passed two. Six preference checks passed in a separate earlier run. A real uncached Open-Meteo request and subsequent cache read succeeded; the source and retrieval timestamp are recorded in the weather report. A deliberate rollback test emits `Force transaction rollback`, which is expected. PDF output was rendered by 4D; the screenshots were captured from the full 4D application. macOS denied the available automation process accessibility access, so the button-by-button GUI scenario was **not** automated or verified. Windows and concurrent multi-user operation were not tested.
+Inspect the corresponding `*-report.json` files and timestamps. The preserved [evidence](docs/evidence/) records a successful 4D compile, 81 fresh workflow checks, 13 pre-release reopen checks, five PDF checks, 18 release checks and six post-release reopen checks. The independent inspection/search, stock, meter correction, daily-check, job-cost, energy, scheduling, role and multiple-defect scenarios passed 31, 10, 8, 14, 9, 10, 11, 9 and 20 checks respectively; inspection and stock reopen each passed two, and multiple-defect reopen passed three. Six preference checks passed in a separate earlier run. A real uncached Open-Meteo request and subsequent cache read succeeded; the source and retrieval timestamp are recorded in the weather report. A deliberate rollback test emits `Force transaction rollback`, which is expected. PDF output was rendered by 4D; the screenshots were captured from the full 4D application. macOS denied the available automation process accessibility access, so the button-by-button GUI scenario was **not** automated or verified. Windows and concurrent multi-user operation were not tested.
 
 ## External data and site
 
@@ -89,13 +91,13 @@ The original illustration and actual screenshots appear in the supplementary Ast
 ## Limitations
 
 - The demo's OS-user role mapping is not production identity or secure authentication, and roles are not enforced for every operation. Complete access controls, audit coverage, backup/recovery, privacy, deployment hardening and real multi-user contention testing are missing.
-- Registered overdue inspection deadlines and recorded failed or overdue results block new dispatch and release. A newly recorded latest failure applies a safety hold and opens a job if the vehicle is not already held. Overdue deadlines do not automatically interrupt active assignments. Requirements must be entered manually; unrecorded types are unknown, and the calendar is not a statutory rules engine. A job's roadworthiness task is not a complete inspection workflow.
-- Daily-check attachments are references only; uploading, storing and viewing photographs is not implemented. Stock adjustment and valuation, total operating costs, broader booking/shift planning, historical document issuance, advanced search/reporting and other brief requirements remain incomplete. A vehicle already on a safety hold cannot receive another critical daily-check defect through the current workflow.
-- Capacity is one-day booking only. Fuel and charging cost per kilometre assume all relevant purchases were entered, exclude the first purchase and are unavailable across a meter correction; they are not total operating cost or fuel economy. Labour and subcontract totals exclude parts. Downtime is based on recorded hold dates.
+- Registered overdue inspection deadlines and recorded failed or overdue results block new dispatch and release. A newly recorded latest failure applies a safety hold and opens a job, including for a vehicle already held. Overdue deadlines do not automatically interrupt active assignments. Requirements must be entered manually; unrecorded types are unknown, and the calendar is not a statutory rules engine. A job's roadworthiness task is not a complete inspection workflow.
+- Daily-check attachments are references only; uploading, storing and viewing photographs is not implemented. An open critical defect with the same description is treated as a duplicate even if its reading differs. Stock adjustment and valuation, total operating costs, broader booking/shift planning, historical document issuance, advanced search/reporting and other brief requirements remain incomplete.
+- Capacity is one-day booking only. Fuel and charging cost per kilometre assume all relevant purchases were entered, exclude the first purchase and are unavailable across a meter correction; they are not total operating cost or fuel economy. Labour and subcontract totals exclude parts. Downtime merges overlapping critical-defect holds at day granularity; same-day separate holds cannot be distinguished and non-defect downtime is not captured.
 - Native GUI actions, screen-reader/keyboard accessibility, printing on other configurations, and Windows appearance were not verified. Do not use the demonstration to make real safety or regulatory decisions.
 
 The intended domain and design tradeoffs are described in [docs/domain-model.md](docs/domain-model.md).
 
 ## Work and usage measurement
 
-Snapshot at **2027-01-01 06:22:37 UTC**: this implementation session began at 05:06:55 UTC, approximately **1 hour 15 minutes 42 seconds elapsed**. The local session usage ledger recorded **454 model calls**, **59,713,379 input tokens**, **274,981 output tokens**, **58,986,877 cache-read tokens**, **724,502 cache-write tokens**, and **3,939,371 ms aggregate API duration** for `gpt-6.1-terra`. Cache figures may overlap input and must not be added to it. API duration is summed request duration, not elapsed or human work time; wall time includes waiting and does not measure active effort. This is a point-in-time snapshot of this session only, excludes later work and any coordinator/other-session usage, and is not a billing statement.
+Snapshot at **2027-01-01 06:31:28 UTC**: this implementation session began at 05:06:55 UTC, approximately **1 hour 24 minutes 33 seconds elapsed**. The local session usage ledger recorded **512 model calls**, **67,269,854 input tokens**, **303,891 output tokens**, **66,488,168 cache-read tokens**, **779,512 cache-write tokens**, and **4,349,580 ms aggregate API duration** for `gpt-6.1-terra`. Cache figures may overlap input and must not be added to it. API duration is summed request duration, not elapsed or human work time; wall time includes waiting and does not measure active effort. This is a point-in-time snapshot of this session only, excludes later work and any coordinator/other-session usage, and is not a billing statement.

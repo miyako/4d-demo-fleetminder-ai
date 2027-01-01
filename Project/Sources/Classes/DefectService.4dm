@@ -111,8 +111,8 @@ If ($reading<$vehicle.odometer)
 	$result.message:="The reading cannot be lower than the last recorded odometer."
 	return $result
 End if
-If ($vehicle.status="Safety hold")
-	$result.message:="This vehicle already has a safety hold; review its existing defects."
+If (ds.Defects.query("vehicleID = :1 and severity = :2 and state = :3 and description = :4"; $vehicle.ID; "Critical"; "Open"; $description).length>0)
+	$result.message:="An open critical defect with this description is already recorded."
 	return $result
 End if
 Try

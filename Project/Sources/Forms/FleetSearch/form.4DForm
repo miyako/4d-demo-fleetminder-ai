@@ -1,0 +1,42 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed", "windowSizingY": "fixed",
+  "windowMinWidth": 900, "windowMinHeight": 640,
+  "events": ["onLoad"], "windowTitle": "FleetMinder - Explore fleet",
+  "destination": "detailScreen", "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 900, "height": 640, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 840, "height": 35, "text": "Explore fleet", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Description": {"type": "text", "left": 30, "top": 67, "width": 840, "height": 25, "text": "Combine persisted vehicle, department, status and odometer criteria.", "class": "muted"},
+      "TermLabel": {"type": "text", "left": 30, "top": 105, "width": 260, "height": 20, "text": "Asset, vehicle or department", "class": "ink"},
+      "Term": {"type": "input", "left": 30, "top": 130, "width": 260, "height": 30, "dataSource": "Form.term", "dataSourceTypeHint": "text"},
+      "DepartmentLabel": {"type": "text", "left": 315, "top": 105, "width": 260, "height": 20, "text": "Department contains", "class": "ink"},
+      "Department": {"type": "input", "left": 315, "top": 130, "width": 260, "height": 30, "dataSource": "Form.department", "dataSourceTypeHint": "text"},
+      "StateLabel": {"type": "text", "left": 600, "top": 105, "width": 270, "height": 20, "text": "Status (blank for all)", "class": "ink"},
+      "State": {"type": "input", "left": 600, "top": 130, "width": 270, "height": 30, "dataSource": "Form.state", "dataSourceTypeHint": "text"},
+      "MinLabel": {"type": "text", "left": 30, "top": 180, "width": 260, "height": 20, "text": "Minimum km (-1 = no limit)", "class": "ink"},
+      "Minimum": {"type": "input", "left": 30, "top": 205, "width": 260, "height": 30, "dataSource": "Form.minimum", "dataSourceTypeHint": "integer"},
+      "MaxLabel": {"type": "text", "left": 315, "top": 180, "width": 260, "height": 20, "text": "Maximum km (-1 = no limit)", "class": "ink"},
+      "Maximum": {"type": "input", "left": 315, "top": 205, "width": 260, "height": 30, "dataSource": "Form.maximum", "dataSourceTypeHint": "integer"},
+      "Search": {"type": "button", "left": 600, "top": 205, "width": 150, "height": 30, "text": "Search", "method": "ObjectMethods/Search.4dm", "events": ["onClick"]},
+      "Help": {"type": "text", "left": 30, "top": 250, "width": 840, "height": 22, "text": "Status: Available, Assigned, Safety hold or Inspection blocked.", "class": "muted"},
+      "Rows": {
+        "type": "listbox", "left": 30, "top": 285, "width": 840, "height": 240,
+        "listboxType": "collection", "dataSource": "Form.rows", "currentItemSource": "Form.selected", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "asset", "dataSource": "This.assetCode", "width": 120, "enterable": false, "header": {"name": "assetHeader", "text": "Asset"}},
+          {"name": "description", "dataSource": "This.description", "width": 200, "enterable": false, "header": {"name": "descriptionHeader", "text": "Vehicle"}},
+          {"name": "department", "dataSource": "This.department", "width": 160, "enterable": false, "header": {"name": "departmentHeader", "text": "Department"}},
+          {"name": "status", "dataSource": "This.displayStatus", "width": 175, "enterable": false, "header": {"name": "statusHeader", "text": "Status"}},
+          {"name": "meter", "dataSource": "This.odometer", "width": 150, "enterable": false, "header": {"name": "meterHeader", "text": "Odometer (km)"}}
+        ]
+      },
+      "Profile": {"type": "button", "left": 30, "top": 550, "width": 165, "height": 30, "text": "Vehicle details", "method": "ObjectMethods/Profile.4dm", "events": ["onClick"]},
+      "Assign": {"type": "button", "left": 210, "top": 550, "width": 165, "height": 30, "text": "Assign vehicle", "method": "ObjectMethods/Assign.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 755, "top": 550, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 595, "width": 840, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}
+    }}
+  ]
+}

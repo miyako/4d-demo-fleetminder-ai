@@ -14,6 +14,8 @@ userPreferences.*/
 /weather-report.json
 /inspection-report.json
 /inspection-reopen-report.json
+/multiple-defects-report.json
+/multiple-defects-reopen-report.json
 /stock-report.json
 /stock-reopen-report.json
 /meter-correction-report.json

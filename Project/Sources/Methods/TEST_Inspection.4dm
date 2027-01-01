@@ -4,7 +4,10 @@ var $inspections : cs.InspectionService
 var $assignments : cs.AssignmentService
 var $workshop : cs.WorkshopService
 var $release : cs.ReleaseService
-var $vehicle; $other; $scheduled : cs.VehiclesEntity
+var $defects : cs.DefectService
+var $search : cs.FleetSearch
+var $board : Collection
+var $vehicle; $other; $scheduled; $held : cs.VehiclesEntity
 var $driver : cs.DriversEntity
 var $job : cs.JobsEntity
 var $tasks : cs.JobTasksSelection
@@ -16,6 +19,8 @@ $inspections:=cs.InspectionService.new()
 $assignments:=cs.AssignmentService.new()
 $workshop:=cs.WorkshopService.new()
 $release:=cs.ReleaseService.new()
+$defects:=cs.DefectService.new()
+$search:=cs.FleetSearch.new()
 TEST_Check($checks; "fresh seed"; SEED_Ensure())
 $vehicle:=ds.Vehicles.query("assetCode = :1"; "WB-101")[0]
 $other:=ds.Vehicles.query("assetCode = :1"; "WB-102")[0]
@@ -53,13 +58,32 @@ $result:=$inspections.setRequirement($scheduled.ID; "Statutory"; Current date-1;
 TEST_Check($checks; "deadline registered without a prior inspection"; $result.ok & (ds.Inspections.query("vehicleID = :1 and kind = :2"; $scheduled.ID; "Statutory").length=0))
 $result:=$assignments.assign($scheduled.ID; $driver.ID; "Missing inspection test")
 TEST_Check($checks; "overdue registered deadline blocks dispatch"; Not($result.ok) & ($inspections.blockingMessage($scheduled.ID)#""))
+$board:=$search.boardRows($scheduled.assetCode)
+TEST_Check($checks; "fleet board flags inspection-blocked availability"; ($board.length=1) & ($board[0].displayStatus="Inspection blocked"))
+$result:=$search.filter("WB-203"; "high"; "Inspection blocked"; 32000; 33000)
+TEST_Check($checks; "combined search finds blocked asset within meter range"; $result.ok & ($result.rows.length=1) & ($result.rows[0].ID=$scheduled.ID))
+$result:=$search.filter("WB-203"; "Waste"; ""; -1; -1)
+TEST_Check($checks; "related department criterion excludes nonmatching asset"; $result.ok & ($result.rows.length=0))
+$result:=$search.filter(""; ""; ""; 100; 50)
+TEST_Check($checks; "invalid meter range is rejected"; Not($result.ok))
+$result:=$search.filter(""; ""; "Unknown status"; -1; -1)
+TEST_Check($checks; "invalid status is rejected"; Not($result.ok))
 TEST_Check($checks; "registered deadline appears on calendar"; $inspections.calendar().query("vehicleID = :1 and kind = :2 and outcome = :3"; $scheduled.ID; "Statutory"; "Required").length=1)
 $result:=$inspections.record($scheduled.ID; "Statutory"; Current date-2; Current date+365; "Pass"; "older-result")
 TEST_Check($checks; "historical pass cannot advance a newly registered deadline"; $result.ok & ($inspections.blockingMessage($scheduled.ID)#""))
 $result:=$inspections.record($scheduled.ID; "Statutory"; Current date; Current date+365; "Pass"; "new-result")
 TEST_Check($checks; "passing inspection advances deadline"; $result.ok & ($inspections.blockingMessage($scheduled.ID)="") & (ds.InspectionRequirements.query("vehicleID = :1 and kind = :2"; $scheduled.ID; "Statutory").length=2))
+$board:=$search.boardRows($scheduled.assetCode)
+TEST_Check($checks; "fleet board clears inspection flag after passing"; ($board.length=1) & ($board[0].displayStatus="Available"))
 $result:=$inspections.setRequirement($scheduled.ID; ""; Current date; "Invalid")
 TEST_Check($checks; "invalid deadline is rejected"; Not($result.ok))
+$held:=ds.Vehicles.query("assetCode = :1"; "WB-204")[0]
+$result:=$defects.reportCritical($held.ID; "Existing fault"; $held.odometer)
+TEST_Check($checks; "existing safety hold created"; $result.ok)
+$result:=$inspections.record($held.ID; "Brake test"; Current date; Current date+30; "Fail"; "failed-brake")
+TEST_Check($checks; "failure while already held creates its own job"; $result.ok & (ds.Jobs.query("vehicleID = :1 and state = :2"; $held.ID; "Open").length=2))
+$result:=$inspections.record($held.ID; "Brake test"; Current date; Current date+30; "Fail"; "failed-again")
+TEST_Check($checks; "repeat failure does not duplicate its existing job"; $result.ok & (ds.Jobs.query("vehicleID = :1 and state = :2"; $held.ID; "Open").length=2))
 $allPass:=True
 For ($i; 0; $checks.length-1)
 	If (Not($checks[$i].passed))

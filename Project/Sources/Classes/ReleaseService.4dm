@@ -10,7 +10,7 @@ var $status : Object
 var $inspections : cs.InspectionService
 var $block : Text
 var $scheduler : cs.ScheduleService
-var $vehicleLocked; $jobLocked; $inTransaction : Boolean
+var $vehicleLocked; $jobLocked; $inTransaction; $otherOpen : Boolean
 $result:=New object("ok"; False; "message"; "Vehicle was not released.")
 $user:=Current system user
 If ((Length(Trim($user))=0) | (ds.UserRoles.query("systemUser = :1 and role = :2"; $user; "Supervisor").length#1))
@@ -72,12 +72,13 @@ Try
 		$vehicle.unlock()
 		return $result
 	End if
-	If ((ds.Defects.query("vehicleID = :1 and severity = :2 and state = :3"; $vehicle.ID; "Critical"; "Open").length#1) | (ds.Jobs.query("vehicleID = :1 and state = :2"; $vehicle.ID; "Open").length#1))
-		$result.message:="Other open critical defects or jobs must be resolved first."
+	If (ds.Jobs.query("defectID = :1 and state = :2"; $defect.ID; "Open").length#1)
+		$result.message:="The defect has inconsistent open jobs."
 		$job.unlock()
 		$vehicle.unlock()
 		return $result
 	End if
+	$otherOpen:=(ds.Defects.query("vehicleID = :1 and severity = :2 and state = :3 and ID # :4"; $vehicle.ID; "Critical"; "Open"; $defect.ID).length>0) | (ds.Jobs.query("vehicleID = :1 and state = :2 and ID # :3"; $vehicle.ID; "Open"; $job.ID).length>0)
 	$inspections:=cs.InspectionService.new()
 	$block:=$inspections.blockingMessage($vehicle.ID)
 	If (Length($block)>0)
@@ -117,10 +118,12 @@ Try
 	If (Not($status.success))
 		throw(1004; "Could not close job: "+String($status.statusText))
 	End if
-	$vehicle.status:="Available"
-	$status:=$vehicle.save()
-	If (Not($status.success))
-		throw(1005; "Could not update vehicle: "+String($status.statusText))
+	If (Not($otherOpen))
+		$vehicle.status:="Available"
+		$status:=$vehicle.save()
+		If (Not($status.success))
+			throw(1005; "Could not update vehicle: "+String($status.statusText))
+		End if
 	End if
 	$event:=ds.ReleaseEvents.new()
 	$event.jobID:=$job.ID
@@ -145,7 +148,11 @@ Try
 	$vehicle.unlock()
 	$vehicleLocked:=False
 	$result.ok:=True
-	$result.message:="Sign-off recorded; the vehicle is available."
+	If ($otherOpen)
+		$result.message:="Job signed off; the vehicle remains on safety hold for other open work."
+	Else
+		$result.message:="Sign-off recorded; the vehicle is available."
+	End if
 Catch
 	If ($inTransaction)
 		ds.cancelTransaction()
