@@ -92,7 +92,7 @@ done
 
 The optional weather panel uses 4D's HTTP client with Open-Meteo's free forecast API, using explicitly labelled London demonstration coordinates. Responses are validated and cached for 15 minutes with provenance and retrieval time; on failure the app reports the error or uses a valid cached response. Fleet operations do not require the service. See [Open-Meteo](https://open-meteo.com/) for its current terms.
 
-The original illustration and actual screenshots appear in the supplementary Astro site. Build it with `npm ci --prefix site && npm run build --prefix site`; output is in `site/dist/`. The [printable brochure](docs/FleetMinder-brochure.pdf) is also in `site/public/`. A GitHub Pages workflow is included for `main`, but **the site has not been published or verified live**. The repository's `github-pages` environment currently permits deployments from `main` only.
+The original illustration and actual screenshots appear in the supplementary [FleetMinder site](https://miyako.github.io/4d-demo-fleetminder-ai/). Build it with `npm ci --prefix site && npm run build --prefix site`; output is in `site/dist/`. The [printable brochure](docs/FleetMinder-brochure.pdf) is also in `site/public/`. The site is published with GitHub Pages; its home page, brochure page and linked assets were verified live. The `github-pages` environment permits deployments from `main` only.
 
 ## Limitations
 
