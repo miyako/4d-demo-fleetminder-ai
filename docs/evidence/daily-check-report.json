@@ -6,11 +6,11 @@
 			"passed": true
 		},
 		{
-			"name": "passing check records odometer",
+			"name": "passing check records both meters",
 			"passed": true
 		},
 		{
-			"name": "check retains driver and attachment reference",
+			"name": "check retains driver, attachment and hours",
 			"passed": true
 		},
 		{
@@ -34,11 +34,15 @@
 			"passed": true
 		},
 		{
+			"name": "backward hours reject entire check",
+			"passed": true
+		},
+		{
 			"name": "route assigned",
 			"passed": true
 		},
 		{
-			"name": "critical check applies safety hold",
+			"name": "critical check applies safety hold and records hours",
 			"passed": true
 		},
 		{
@@ -50,7 +54,7 @@
 			"passed": true
 		},
 		{
-			"name": "duplicate critical check rolls back its record",
+			"name": "duplicate critical check rolls back its record and hours",
 			"passed": true
 		},
 		{
@@ -58,5 +62,5 @@
 			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T07:14:48.578Z"
+	"timestamp": "2027-01-01T07:25:42.040Z"
 }

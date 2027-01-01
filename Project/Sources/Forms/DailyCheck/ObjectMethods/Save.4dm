@@ -5,5 +5,5 @@ If (Form.selectedDriver=Null)
 	return
 End if
 $service:=cs.DailyCheckService.new()
-$result:=$service.record(Form.vehicleID; Form.selectedDriver.ID; Form.outcome; Form.note; Form.attachmentRef; Form.reading)
+$result:=$service.record(Form.vehicleID; Form.selectedDriver.ID; Form.outcome; Form.note; Form.attachmentRef; Form.reading; Form.hours)
 Form.feedback:=$result.message

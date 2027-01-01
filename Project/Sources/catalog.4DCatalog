@@ -118,6 +118,8 @@
 		<field name="costPence" uuid="F0110006000000000000000000000000" type="4" not_null="true" id="6"/>
 		<field name="operationID" uuid="F0110007000000000000000000000000" type="10" limiting_length="60" unique="true" not_null="true" never_null="true" id="7"/>
 		<field name="fuelType" uuid="F0110008000000000000000000000000" type="10" limiting_length="30" not_null="true" never_null="true" id="8"/>
+		<field name="engineHours" uuid="F0110009000000000000000000000000" type="4" id="9"/>
+		<field name="hoursKnown" uuid="F0110010000000000000000000000000" type="1" not_null="true" id="10"/>
 		<primary_key field_name="ID" field_uuid="F0110001000000000000000000000000"/>
 	</table>
 	<table name="UserRoles" uuid="A0120000000000000000000000000000" id="12">
@@ -211,6 +213,7 @@
 		<field name="attachmentRef" uuid="F0210007000000000000000000000000" type="10" limiting_length="200" never_null="true" id="7"/>
 		<field name="reading" uuid="F0210008000000000000000000000000" type="4" not_null="true" id="8"/>
 		<field name="recordedBy" uuid="F0210009000000000000000000000000" type="10" limiting_length="120" not_null="true" never_null="true" id="9"/>
+		<field name="engineHours" uuid="F0210010000000000000000000000000" type="4" not_null="true" id="10"/>
 		<primary_key field_name="ID" field_uuid="F0210001000000000000000000000000"/>
 	</table>
 	<table name="JobCosts" uuid="A0220000000000000000000000000000" id="22">
@@ -234,6 +237,8 @@
 		<field name="centiKWh" uuid="F0230005000000000000000000000000" type="4" not_null="true" id="5"/>
 		<field name="costPence" uuid="F0230006000000000000000000000000" type="4" not_null="true" id="6"/>
 		<field name="operationID" uuid="F0230007000000000000000000000000" type="10" limiting_length="60" unique="true" not_null="true" never_null="true" id="7"/>
+		<field name="engineHours" uuid="F0230008000000000000000000000000" type="4" id="8"/>
+		<field name="hoursKnown" uuid="F0230009000000000000000000000000" type="1" not_null="true" id="9"/>
 		<primary_key field_name="ID" field_uuid="F0230001000000000000000000000000"/>
 	</table>
 	<table name="BookingEvents" uuid="A0240000000000000000000000000000" id="24">

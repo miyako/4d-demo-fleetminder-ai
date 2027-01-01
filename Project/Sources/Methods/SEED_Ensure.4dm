@@ -172,6 +172,8 @@ Try
 				$fuel.fuelType:=$vehicle.energyType
 				$fuel.recordedOn:=Current date-(100-($j*40))
 				$fuel.reading:=$vehicle.odometer-(1500-($j*500))
+				$fuel.engineHours:=$vehicle.engineHours-(100-($j*40))
+				$fuel.hoursKnown:=True
 				If ($vehicle.usageClass="Heavy")
 					$fuel.centilitres:=25000
 					$fuel.costPence:=35000

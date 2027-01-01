@@ -1,4 +1,4 @@
-Function record($vehicleID : Integer; $driverID : Integer; $outcome : Text; $note : Text; $attachmentRef : Text; $reading : Integer) -> $result : Object
+Function record($vehicleID : Integer; $driverID : Integer; $outcome : Text; $note : Text; $attachmentRef : Text; $reading : Integer; $hours : Integer) -> $result : Object
 var $vehicle : cs.VehiclesEntity
 var $reporter; $lockedDriver : cs.DriversEntity
 var $check : cs.DailyChecksEntity
@@ -37,8 +37,8 @@ Try
 	If (Not($status.success))
 		throw(1001; "Could not reload vehicle: "+String($status.statusText))
 	End if
-	If ($reading<$vehicle.odometer)
-		$result.message:="The reading cannot be lower than the current odometer."
+	If (($reading<$vehicle.odometer) | ($hours<$vehicle.engineHours))
+		$result.message:="Meter readings cannot be lower than the current values."
 		$vehicle.unlock()
 		return $result
 	End if
@@ -52,6 +52,7 @@ Try
 	$check.note:=$note
 	$check.attachmentRef:=$attachmentRef
 	$check.reading:=$reading
+	$check.engineHours:=$hours
 	$check.recordedBy:=$user
 	$status:=$check.save()
 	If (Not($status.success))
@@ -59,7 +60,7 @@ Try
 	End if
 	If ($outcome="Critical")
 		$defects:=cs.DefectService.new()
-		$hold:=$defects.reportLocked($vehicle; $note; $reading; True)
+		$hold:=$defects.reportLocked($vehicle; $note; $reading; $hours; True)
 		If (Not($hold.ok))
 			throw(1003; "Could not place vehicle on hold: "+$hold.message)
 		End if
@@ -84,7 +85,7 @@ Try
 		$meter:=ds.MeterEvents.new()
 		$meter.vehicleID:=$vehicle.ID
 		$meter.odometer:=$reading
-		$meter.engineHours:=$vehicle.engineHours
+		$meter.engineHours:=$hours
 		$meter.previousOdometer:=$vehicle.odometer
 		$meter.previousHours:=$vehicle.engineHours
 		$meter.recordedOn:=Current date
@@ -96,6 +97,7 @@ Try
 			throw(1005; "Could not save meter history: "+String($status.statusText))
 		End if
 		$vehicle.odometer:=$reading
+		$vehicle.engineHours:=$hours
 		$status:=$vehicle.save()
 		If (Not($status.success))
 			throw(1006; "Could not update odometer: "+String($status.statusText))

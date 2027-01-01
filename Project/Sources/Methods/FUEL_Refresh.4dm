@@ -4,6 +4,7 @@ var $fuelEvents : cs.FuelEventsSelection
 var $energyEvents : cs.EnergyEventsSelection
 var $i : Integer
 var $summary : Object
+var $hourSummary : Object
 var $costs : cs.CostService
 var $costSummary : Object
 Form.events:=New collection()
@@ -14,6 +15,7 @@ If (Form.energyType="Electric")
 	End for
 	$energy:=cs.EnergyService.new()
 	$summary:=$energy.summary(Form.vehicleID)
+	$hourSummary:=$energy.hourSummary(Form.vehicleID)
 Else
 	$fuelEvents:=ds.FuelEvents.query("vehicleID = :1"; Form.vehicleID).orderBy("recordedOn desc, ID desc")
 	For ($i; 0; $fuelEvents.length-1)
@@ -21,6 +23,12 @@ Else
 	End for
 	$service:=cs.FuelService.new()
 	$summary:=$service.summary(Form.vehicleID)
+	$hourSummary:=$service.hourSummary(Form.vehicleID)
+End if
+If ($hourSummary.ok)
+	Form.hourSummary:=String($hourSummary.pencePerHour)+" pence per operating hour across "+String($hourSummary.operatingHours)+" hours."
+Else
+	Form.hourSummary:=$hourSummary.message
 End if
 If ($summary.ok)
 	Form.summary:=String($summary.pencePerKm)+" pence per km across "+String($summary.distanceKm)+" km."

@@ -78,7 +78,7 @@ Try
 	If (($outcome="Fail") & ($latest[0].ID=$inspection.ID))
 		If (ds.Defects.query("vehicleID = :1 and severity = :2 and state = :3 and description = :4"; $vehicle.ID; "Critical"; "Open"; "Failed inspection: "+Trim($kind)).length=0)
 			$defectService:=cs.DefectService.new()
-			$hold:=$defectService.reportLocked($vehicle; "Failed inspection: "+Trim($kind); $vehicle.odometer; True)
+			$hold:=$defectService.reportLocked($vehicle; "Failed inspection: "+Trim($kind); $vehicle.odometer; $vehicle.engineHours; True)
 			If (Not($hold.ok))
 				throw(1002; "Could not place vehicle on hold: "+$hold.message)
 			End if

@@ -21,8 +21,10 @@ userPreferences.*/
 /stock-reopen-report.json
 /meter-correction-report.json
 /daily-check-report.json
+/daily-check-reopen-report.json
 /job-cost-report.json
 /energy-report.json
+/energy-reopen-report.json
 /schedule-report.json
 /schedule-reopen-report.json
 /service-planning-report.json

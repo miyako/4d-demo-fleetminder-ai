@@ -10,6 +10,7 @@ Case of
 		If ($vehicle#Null)
 			Form.vehicleTitle:=$vehicle.assetCode+" / "+$vehicle.description
 			Form.reading:=$vehicle.odometer
+			Form.hours:=$vehicle.engineHours
 		Else
 			Form.feedback:="Vehicle not found."
 		End if

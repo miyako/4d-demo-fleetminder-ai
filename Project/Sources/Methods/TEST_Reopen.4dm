@@ -10,6 +10,7 @@ $checks:=New collection()
 $vehicle:=ds.Vehicles.query("assetCode = :1"; "WB-101")[0]
 TEST_Check($checks; "safety hold persisted"; ($vehicle.status="Safety hold"))
 TEST_Check($checks; "defect persisted"; (ds.Defects.all().length=1))
+TEST_Check($checks; "critical morning check and both meters persisted"; ds.DailyChecks.query("vehicleID = :1 and outcome = :2 and attachmentRef = :3 and engineHours = :4"; $vehicle.ID; "Critical"; "PHOTO-BRAKE"; $vehicle.engineHours).length=1)
 TEST_Check($checks; "job persisted"; (ds.Jobs.all().length=1))
 TEST_Check($checks; "interrupted and replacement assignments persisted"; (ds.Assignments.all().length=2))
 TEST_Check($checks; "part issue cost snapshot persisted"; ds.PartIssueCosts.query("unitPence = :1 and amountPence = :2"; 250; 500).length=1)

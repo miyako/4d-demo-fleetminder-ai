@@ -71,6 +71,8 @@ requirements and interval events. The 4D service classes separate
 commands and calculations from form methods. Meter events retain snapshots
 of both counters because the source event records the readings observed
 together; the vehicle stores current readings for operational checks.
+Daily checks capture both counters. A critical result commits the check,
+meter history, safety hold, workshop job and any route interruption together.
 The fleet report and vehicle dossier use the same inspection-aware display
 status as the board, so an otherwise available vehicle with a known overdue
 inspection is counted separately rather than represented as dispatchable.
@@ -104,6 +106,11 @@ This does not value inventory receipts or calculate a stock valuation.
 Vehicle recorded spending sums energy, job work and issued parts; job work
 orders exclude energy. A missing issue-cost snapshot prevents a total rather
 than silently treating the issue as free. Other operating costs are not tracked.
+Fuel and charging purchases snapshot the vehicle's latest recorded operating
+hours. The energy cost per operating hour uses purchases after the first
+snapshot divided by the increase in hours; missing snapshots, non-increasing
+hours or a meter correction make the rate unavailable. This is a purchase-based
+estimate, not total operating cost, and depends on timely hour-meter updates.
 
 The inspection list presents the latest recorded outcome and independently
 registered deadline by vehicle and free-text inspection type. Overdue

@@ -7,6 +7,7 @@ var $driver : cs.DriversEntity
 var $alternateDriver : cs.DriversEntity
 var $unqualified : cs.DriversEntity
 var $defectService : cs.DefectService
+var $daily : cs.DailyCheckService
 var $assignmentService : cs.AssignmentService
 var $interrupted : cs.AssignmentsEntity
 var $inventory : cs.InventoryService
@@ -38,6 +39,7 @@ var $allPass : Boolean
 var $i : Integer
 $checks:=New collection()
 $defectService:=cs.DefectService.new()
+$daily:=cs.DailyCheckService.new()
 $assignmentService:=cs.AssignmentService.new()
 $inventory:=cs.InventoryService.new()
 $search:=cs.FleetSearch.new()
@@ -124,8 +126,8 @@ $vehicle:=ds.Vehicles.get($vehicle.ID)
 $result:=$defectService.reportCritical($vehicle.ID; "Brake pedal travel"; $vehicle.odometer-1)
 TEST_Check($checks; "backward reading rejected"; Not($result.ok))
 TEST_Check($checks; "rejection writes no defect or job"; (ds.Defects.all().length=0) & (ds.Jobs.all().length=0))
-$result:=$defectService.reportCritical($vehicle.ID; "Brake pedal travel"; $vehicle.odometer+10)
-TEST_Check($checks; "critical report succeeds"; $result.ok)
+$result:=$daily.record($vehicle.ID; $driver.ID; "Critical"; "Brake pedal travel"; "PHOTO-BRAKE"; $vehicle.odometer+10; $vehicle.engineHours)
+TEST_Check($checks; "critical morning check succeeds"; $result.ok & (ds.DailyChecks.query("vehicleID = :1 and driverID = :2 and attachmentRef = :3"; $vehicle.ID; $driver.ID; "PHOTO-BRAKE").length=1))
 $vehicle:=ds.Vehicles.get($vehicle.ID)
 TEST_Check($checks; "vehicle on safety hold"; ($vehicle.status="Safety hold"))
 TEST_Check($checks; "defect and job created"; (ds.Defects.all().length=1) & (ds.Jobs.all().length=1))

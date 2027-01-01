@@ -57,6 +57,8 @@ Try
 	$event.centiKWh:=$centiKWh
 	$event.costPence:=$costPence
 	$event.operationID:=$operationID
+	$event.engineHours:=$vehicle.engineHours
+	$event.hoursKnown:=True
 	$status:=$event.save()
 	If (Not($status.success))
 		throw(1002; "Charging transaction save failed: "+String($status.statusText))
@@ -126,3 +128,10 @@ $result.ok:=True
 $result.distanceKm:=$distance
 $result.costPence:=$cost
 $result.pencePerKm:=Round($cost/$distance; 2)
+
+Function hourSummary($vehicleID : Integer) -> $result : Object
+var $events : cs.EnergyEventsSelection
+var $analysis : cs.EnergyAnalysis
+$events:=ds.EnergyEvents.query("vehicleID = :1"; $vehicleID).orderBy("recordedOn, ID")
+$analysis:=cs.EnergyAnalysis.new()
+$result:=$analysis.hourSummary($vehicleID; $events.toCollection())

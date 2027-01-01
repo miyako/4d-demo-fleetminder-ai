@@ -154,7 +154,7 @@
 			"passed": true
 		},
 		{
-			"name": "critical report succeeds",
+			"name": "critical morning check succeeds",
 			"passed": true
 		},
 		{
@@ -370,5 +370,5 @@
 			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T07:14:31.440Z"
+	"timestamp": "2027-01-01T07:25:24.830Z"
 }

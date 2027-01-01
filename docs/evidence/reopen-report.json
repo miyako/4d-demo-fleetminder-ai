@@ -9,6 +9,10 @@
 			"passed": true
 		},
 		{
+			"name": "critical morning check and both meters persisted",
+			"passed": true
+		},
+		{
 			"name": "job persisted",
 			"passed": true
 		},
@@ -65,5 +69,5 @@
 			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T07:14:33.537Z"
+	"timestamp": "2027-01-01T07:25:26.886Z"
 }

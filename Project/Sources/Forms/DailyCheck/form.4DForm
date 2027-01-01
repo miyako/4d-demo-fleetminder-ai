@@ -19,10 +19,12 @@
           {"name": "status", "dataSource": "This.status", "width": 160, "enterable": false, "header": {"name": "statusHeader", "text": "Status"}}
         ]
       },
-      "OutcomeLabel": {"type": "text", "left": 30, "top": 300, "width": 310, "height": 20, "text": "Outcome: Pass, Concern or Critical", "class": "ink"},
-      "Outcome": {"type": "input", "left": 30, "top": 325, "width": 310, "height": 30, "dataSource": "Form.outcome", "dataSourceTypeHint": "text"},
-      "ReadingLabel": {"type": "text", "left": 380, "top": 300, "width": 330, "height": 20, "text": "Current odometer (km)", "class": "ink"},
-      "Reading": {"type": "input", "left": 380, "top": 325, "width": 330, "height": 30, "dataSource": "Form.reading", "dataSourceTypeHint": "integer"},
+      "OutcomeLabel": {"type": "text", "left": 30, "top": 300, "width": 215, "height": 20, "text": "Pass, Concern or Critical", "class": "ink"},
+      "Outcome": {"type": "input", "left": 30, "top": 325, "width": 215, "height": 30, "dataSource": "Form.outcome", "dataSourceTypeHint": "text"},
+      "ReadingLabel": {"type": "text", "left": 260, "top": 300, "width": 215, "height": 20, "text": "Odometer (km)", "class": "ink"},
+      "Reading": {"type": "input", "left": 260, "top": 325, "width": 215, "height": 30, "dataSource": "Form.reading", "dataSourceTypeHint": "integer"},
+      "HoursLabel": {"type": "text", "left": 490, "top": 300, "width": 220, "height": 20, "text": "Operating hours", "class": "ink"},
+      "Hours": {"type": "input", "left": 490, "top": 325, "width": 220, "height": 30, "dataSource": "Form.hours", "dataSourceTypeHint": "integer"},
       "NoteLabel": {"type": "text", "left": 30, "top": 380, "width": 680, "height": 20, "text": "Check note or defect", "class": "ink"},
       "Note": {"type": "input", "left": 30, "top": 405, "width": 680, "height": 30, "dataSource": "Form.note", "dataSourceTypeHint": "text"},
       "AttachmentLabel": {"type": "text", "left": 30, "top": 460, "width": 680, "height": 20, "text": "Attachment reference (optional; file is not imported)", "class": "ink"},

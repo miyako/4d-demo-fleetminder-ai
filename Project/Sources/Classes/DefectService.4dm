@@ -17,7 +17,7 @@ Try
 	If (Not($status.success))
 		throw(1009; "Could not reload vehicle: "+String($status.statusText))
 	End if
-	$result:=This.reportLocked($vehicle; $description; $reading; False)
+	$result:=This.reportLocked($vehicle; $description; $reading; $vehicle.engineHours; False)
 	$vehicle.unlock()
 Catch
 	$vehicle.unlock()
@@ -86,7 +86,7 @@ Catch
 	$result.message:="Could not resolve concern: "+String(Last errors[0].message)
 End try
 
-Function reportLocked($vehicle : cs.VehiclesEntity; $description : Text; $reading : Integer; $deferDriverUnlock : Boolean) -> $result : Object
+Function reportLocked($vehicle : cs.VehiclesEntity; $description : Text; $reading : Integer; $hours : Integer; $deferDriverUnlock : Boolean) -> $result : Object
 var $defect : cs.DefectsEntity
 var $meter : cs.MeterEventsEntity
 var $job : cs.JobsEntity
@@ -107,8 +107,8 @@ If (Length(Trim($description))=0)
 	$result.message:="Describe the defect."
 	return $result
 End if
-If ($reading<$vehicle.odometer)
-	$result.message:="The reading cannot be lower than the last recorded odometer."
+If (($reading<$vehicle.odometer) | ($hours<$vehicle.engineHours))
+	$result.message:="Meter readings cannot be lower than the last recorded values."
 	return $result
 End if
 If (ds.Defects.query("vehicleID = :1 and severity = :2 and state = :3 and description = :4"; $vehicle.ID; "Critical"; "Open"; $description).length>0)
@@ -154,7 +154,7 @@ Try
 	$meter:=ds.MeterEvents.new()
 	$meter.vehicleID:=$vehicle.ID
 	$meter.odometer:=$reading
-	$meter.engineHours:=$vehicle.engineHours
+	$meter.engineHours:=$hours
 	$meter.previousOdometer:=$vehicle.odometer
 	$meter.previousHours:=$vehicle.engineHours
 	$meter.recordedBy:=Current system user
@@ -203,6 +203,7 @@ Try
 	End for
 	$vehicle.status:="Safety hold"
 	$vehicle.odometer:=$reading
+	$vehicle.engineHours:=$hours
 	$status:=$vehicle.save()
 	If (Not($status.success))
 		throw(1003; "Vehicle save failed: "+String($status.statusText))

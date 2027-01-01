@@ -14,7 +14,7 @@
       "Intro": {"type": "text", "left": 35, "top": 75, "width": 670, "height": 25, "text": "Try this scenario with a fresh demonstration data file.", "class": "muted"},
       "Step1": {"type": "text", "left": 35, "top": 125, "width": 660, "height": 38, "text": "01  Select WB-101, choose Assign selected vehicle, then select Alex Morgan.", "class": "ink", "fontSize": 13},
       "Step2": {"type": "text", "left": 35, "top": 180, "width": 660, "height": 38, "text": "02  Enter North collection, Waste and Morning; assign the qualified driver.", "class": "ink", "fontSize": 13},
-      "Step3": {"type": "text", "left": 35, "top": 235, "width": 660, "height": 38, "text": "03  Refresh, select WB-101, describe a brake defect and apply a safety hold.", "class": "ink", "fontSize": 13},
+      "Step3": {"type": "text", "left": 35, "top": 235, "width": 660, "height": 38, "text": "03  Refresh WB-101, record Alex's daily check as Critical: brake defect.", "class": "ink", "fontSize": 13},
       "Step4": {"type": "text", "left": 35, "top": 290, "width": 660, "height": 38, "text": "04  Open Interrupted routes, select the route and cover it with WB-102 and Alex.", "class": "ink", "fontSize": 13},
       "Step5": {"type": "text", "left": 35, "top": 345, "width": 660, "height": 38, "text": "05  Open Workshop jobs, issue parts and record each required task outcome.", "class": "ink", "fontSize": 13},
       "Step6": {"type": "text", "left": 35, "top": 400, "width": 660, "height": 38, "text": "06  Enter a sign-off note, release the job and refresh the fleet board.", "class": "ink", "fontSize": 13},
