@@ -1,0 +1,66 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "passing check records both meters",
+			"passed": true
+		},
+		{
+			"name": "check retains driver, attachment and hours",
+			"passed": true
+		},
+		{
+			"name": "concern creates non-critical defect",
+			"passed": true
+		},
+		{
+			"name": "minor resolution requires note",
+			"passed": true
+		},
+		{
+			"name": "minor resolution records sign-off",
+			"passed": true
+		},
+		{
+			"name": "minor resolution cannot be overwritten",
+			"passed": true
+		},
+		{
+			"name": "backward reading rejects entire check",
+			"passed": true
+		},
+		{
+			"name": "backward hours reject entire check",
+			"passed": true
+		},
+		{
+			"name": "route assigned",
+			"passed": true
+		},
+		{
+			"name": "critical check applies safety hold and records hours",
+			"passed": true
+		},
+		{
+			"name": "critical check interrupts route",
+			"passed": true
+		},
+		{
+			"name": "additional critical check on hold creates another job",
+			"passed": true
+		},
+		{
+			"name": "duplicate critical check rolls back its record and hours",
+			"passed": true
+		},
+		{
+			"name": "daily check meter history retained",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:25:42.040Z"
+}

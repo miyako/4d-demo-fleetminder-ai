@@ -1,0 +1,42 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "last supervisor protected",
+			"passed": true
+		},
+		{
+			"name": "non-supervisor role change rejected",
+			"passed": true
+		},
+		{
+			"name": "supervisor restored",
+			"passed": true
+		},
+		{
+			"name": "role change requires reason",
+			"passed": true
+		},
+		{
+			"name": "supervisor can assign role",
+			"passed": true
+		},
+		{
+			"name": "same role does not create duplicate history",
+			"passed": true
+		},
+		{
+			"name": "role transition retains audit",
+			"passed": true
+		},
+		{
+			"name": "second supervisor can be disabled",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:25:55.264Z"
+}

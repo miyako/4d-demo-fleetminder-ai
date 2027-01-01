@@ -1,0 +1,235 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "past plan rejected",
+			"passed": true
+		},
+		{
+			"name": "plan requires a reason",
+			"passed": true
+		},
+		{
+			"name": "plan requires a supervisor",
+			"passed": true
+		},
+		{
+			"name": "plan snapshots verified service thresholds",
+			"passed": true
+		},
+		{
+			"name": "plan creates a defect-free service job and tasks",
+			"passed": true
+		},
+		{
+			"name": "service job cannot bypass service capacity booking",
+			"passed": true
+		},
+		{
+			"name": "service tasks require start",
+			"passed": true
+		},
+		{
+			"name": "parts issue requires start",
+			"passed": true
+		},
+		{
+			"name": "parts can be reserved before service",
+			"passed": true
+		},
+		{
+			"name": "reservation retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "reservation key rejects changed quantity",
+			"passed": true
+		},
+		{
+			"name": "reservation cannot exceed available stock",
+			"passed": true
+		},
+		{
+			"name": "reserved issue requires service start",
+			"passed": true
+		},
+		{
+			"name": "planned vehicle remains dispatchable",
+			"passed": true
+		},
+		{
+			"name": "active assignment prevents service start",
+			"passed": true
+		},
+		{
+			"name": "assignment can be completed before service",
+			"passed": true
+		},
+		{
+			"name": "planner shows scheduled date",
+			"passed": true
+		},
+		{
+			"name": "identical plan retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "revision preserves previous plan",
+			"passed": true
+		},
+		{
+			"name": "revision retains the same service job",
+			"passed": true
+		},
+		{
+			"name": "revision retains reserved parts",
+			"passed": true
+		},
+		{
+			"name": "backdated service does not complete new plan",
+			"passed": true
+		},
+		{
+			"name": "service cannot be verified before start",
+			"passed": true
+		},
+		{
+			"name": "service start takes vehicle out of duty",
+			"passed": true
+		},
+		{
+			"name": "service in progress blocks dispatch",
+			"passed": true
+		},
+		{
+			"name": "service start retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "started service cannot be cancelled",
+			"passed": true
+		},
+		{
+			"name": "started service cannot be replanned",
+			"passed": true
+		},
+		{
+			"name": "pending tasks prevent service verification",
+			"passed": true
+		},
+		{
+			"name": "parts can be issued to service job",
+			"passed": true
+		},
+		{
+			"name": "reserved parts block service completion",
+			"passed": true
+		},
+		{
+			"name": "invalid issue cost leaves reservation and stock unchanged",
+			"passed": true
+		},
+		{
+			"name": "reserved parts issue without reducing availability twice",
+			"passed": true
+		},
+		{
+			"name": "reserved issue retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "reserved issue retry rejects changed cost",
+			"passed": true
+		},
+		{
+			"name": "consumed parts cannot be cancelled",
+			"passed": true
+		},
+		{
+			"name": "overdue inspection blocks service completion",
+			"passed": true
+		},
+		{
+			"name": "passing inspection clears service gate",
+			"passed": true
+		},
+		{
+			"name": "service job exports work order",
+			"passed": true
+		},
+		{
+			"name": "verified service completes plan with evidence link",
+			"passed": true
+		},
+		{
+			"name": "completed plan clears scheduled date",
+			"passed": true
+		},
+		{
+			"name": "another vehicle can be planned",
+			"passed": true
+		},
+		{
+			"name": "reserved parts block plan cancellation",
+			"passed": true
+		},
+		{
+			"name": "reservation cancellation releases stock with actor",
+			"passed": true
+		},
+		{
+			"name": "reservation cancellation retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "cancellation requires a reason",
+			"passed": true
+		},
+		{
+			"name": "cancellation records reason and actor",
+			"passed": true
+		},
+		{
+			"name": "cancellation closes its unstarted job",
+			"passed": true
+		},
+		{
+			"name": "cancellation cannot overwrite history",
+			"passed": true
+		},
+		{
+			"name": "reserved parts block safety sign-off",
+			"passed": true
+		},
+		{
+			"name": "repair release retains active service hold",
+			"passed": true
+		},
+		{
+			"name": "service completion releases vehicle after repair",
+			"passed": true
+		},
+		{
+			"name": "service completion retains critical safety hold",
+			"passed": true
+		},
+		{
+			"name": "final repair release makes vehicle available",
+			"passed": true
+		},
+		{
+			"name": "unstarted service does not prevent safety release",
+			"passed": true
+		},
+		{
+			"name": "active reservation saved for restart",
+			"passed": true
+		}
+	],
+	"workPath": "/PACKAGE/Data/service-work-AE0A3F7B8E3047059DE4B75291D609EB.pdf",
+	"timestamp": "2027-01-01T07:25:50.936Z"
+}

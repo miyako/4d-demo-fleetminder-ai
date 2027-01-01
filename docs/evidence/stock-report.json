@@ -1,0 +1,90 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "part registered",
+			"passed": true
+		},
+		{
+			"name": "registered part starts at zero",
+			"passed": true
+		},
+		{
+			"name": "duplicate part code rejected",
+			"passed": true
+		},
+		{
+			"name": "nonpositive receipt rejected",
+			"passed": true
+		},
+		{
+			"name": "receipt requires reference",
+			"passed": true
+		},
+		{
+			"name": "receipt updates ledger",
+			"passed": true
+		},
+		{
+			"name": "receipt retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "reused receipt key cannot change quantity",
+			"passed": true
+		},
+		{
+			"name": "reused receipt key cannot change reference",
+			"passed": true
+		},
+		{
+			"name": "adjustment cannot make stock negative",
+			"passed": true
+		},
+		{
+			"name": "adjustment requires reason",
+			"passed": true
+		},
+		{
+			"name": "only demo supervisors can adjust stock",
+			"passed": true
+		},
+		{
+			"name": "demo supervisor restored",
+			"passed": true
+		},
+		{
+			"name": "positive adjustment updates ledger",
+			"passed": true
+		},
+		{
+			"name": "adjustment retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "adjustment key rejects changed request",
+			"passed": true
+		},
+		{
+			"name": "negative adjustment updates ledger",
+			"passed": true
+		},
+		{
+			"name": "test reservation reduces availability",
+			"passed": true
+		},
+		{
+			"name": "adjustment cannot consume reserved stock",
+			"passed": true
+		},
+		{
+			"name": "test reservation cancelled",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:25:37.670Z"
+}

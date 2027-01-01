@@ -1,0 +1,74 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "first job created",
+			"passed": true
+		},
+		{
+			"name": "second job created",
+			"passed": true
+		},
+		{
+			"name": "first booking records history",
+			"passed": true
+		},
+		{
+			"name": "second booking created",
+			"passed": true
+		},
+		{
+			"name": "reschedule rejects bay conflict",
+			"passed": true
+		},
+		{
+			"name": "reschedule succeeds",
+			"passed": true
+		},
+		{
+			"name": "reschedule retains old and new date",
+			"passed": true
+		},
+		{
+			"name": "same reschedule is idempotent",
+			"passed": true
+		},
+		{
+			"name": "cancellation releases resources with history",
+			"passed": true
+		},
+		{
+			"name": "cancelled job can be rebooked",
+			"passed": true
+		},
+		{
+			"name": "past completion estimate rejected",
+			"passed": true
+		},
+		{
+			"name": "completion estimate requires reason",
+			"passed": true
+		},
+		{
+			"name": "completion estimate recorded",
+			"passed": true
+		},
+		{
+			"name": "completion estimate retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "revision preserves both estimates",
+			"passed": true
+		},
+		{
+			"name": "closed job rejects estimate",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:25:48.583Z"
+}

@@ -1,0 +1,30 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "plan history survives restart",
+			"passed": true
+		},
+		{
+			"name": "completion evidence and thresholds survive restart",
+			"passed": true
+		},
+		{
+			"name": "service job and started audit survive restart",
+			"passed": true
+		},
+		{
+			"name": "reserved issue and cancellation survive restart",
+			"passed": true
+		},
+		{
+			"name": "active reservation survives restart",
+			"passed": true
+		},
+		{
+			"name": "cancellation reason survives restart",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:26:09.786Z"
+}

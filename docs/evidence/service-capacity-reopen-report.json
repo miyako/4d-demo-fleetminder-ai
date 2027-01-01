@@ -1,0 +1,18 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "closed service booking survives restart",
+			"passed": true
+		},
+		{
+			"name": "cancelled service bookings survive restart",
+			"passed": true
+		},
+		{
+			"name": "booking history survives restart",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:26:11.857Z"
+}

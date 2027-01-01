@@ -1,0 +1,29 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed", "windowSizingY": "fixed",
+  "windowMinWidth": 620, "windowMinHeight": 500,
+  "events": ["onLoad"], "windowTitle": "FleetMinder - Inspection",
+  "destination": "detailScreen", "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 620, "height": 500, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 560, "height": 35, "text": "Record inspection", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Vehicle": {"type": "input", "left": 30, "top": 70, "width": 560, "height": 25, "dataSource": "Form.vehicleTitle", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "muted"},
+      "KindLabel": {"type": "text", "left": 30, "top": 115, "width": 250, "height": 20, "text": "Inspection type", "class": "ink"},
+      "Kind": {"type": "input", "left": 30, "top": 140, "width": 250, "height": 30, "dataSource": "Form.kind", "dataSourceTypeHint": "text"},
+      "OutcomeLabel": {"type": "text", "left": 310, "top": 115, "width": 250, "height": 20, "text": "Outcome: Pass or Fail", "class": "ink"},
+      "Outcome": {"type": "input", "left": 310, "top": 140, "width": 250, "height": 30, "dataSource": "Form.outcome", "dataSourceTypeHint": "text"},
+      "DateLabel": {"type": "text", "left": 30, "top": 195, "width": 250, "height": 20, "text": "Inspection date", "class": "ink"},
+      "Date": {"type": "input", "left": 30, "top": 220, "width": 250, "height": 30, "dataSource": "Form.inspectedOn", "dataSourceTypeHint": "date"},
+      "DueLabel": {"type": "text", "left": 310, "top": 195, "width": 250, "height": 20, "text": "Next due date", "class": "ink"},
+      "Due": {"type": "input", "left": 310, "top": 220, "width": 250, "height": 30, "dataSource": "Form.nextDue", "dataSourceTypeHint": "date"},
+      "EvidenceLabel": {"type": "text", "left": 30, "top": 275, "width": 560, "height": 20, "text": "Evidence reference", "class": "ink"},
+      "Evidence": {"type": "input", "left": 30, "top": 300, "width": 560, "height": 30, "dataSource": "Form.evidence", "dataSourceTypeHint": "text"},
+      "Warning": {"type": "text", "left": 30, "top": 350, "width": 560, "height": 35, "text": "A current failed inspection creates a safety hold and workshop job.", "class": "muted"},
+      "Save": {"type": "button", "left": 30, "top": 400, "width": 180, "height": 30, "text": "Record inspection", "method": "ObjectMethods/Save.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 475, "top": 400, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 450, "width": 560, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}
+    }}
+  ]
+}

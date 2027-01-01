@@ -1,0 +1,38 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 640,
+  "windowMinHeight": 580,
+  "events": ["onLoad"],
+  "windowTitle": "FleetMinder - Assign vehicle",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 640, "height": 580, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 570, "height": 35, "text": "Assign a vehicle", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Description": {"type": "text", "left": 30, "top": 67, "width": 570, "height": 25, "text": "Choose an available, qualified driver for this task.", "class": "muted"},
+      "Drivers": {
+        "type": "listbox", "left": 30, "top": 110, "width": 575, "height": 180,
+        "listboxType": "collection", "dataSource": "Form.drivers", "currentItemSource": "Form.selectedDriver",
+        "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "driverName", "dataSource": "This.fullName", "width": 235, "truncateMode": "none", "enterable": false, "header": {"name": "driverNameHeader", "text": "Driver"}},
+          {"name": "qualification", "dataSource": "This.qualification", "width": 150, "truncateMode": "none", "enterable": false, "header": {"name": "qualificationHeader", "text": "Qualification"}},
+          {"name": "driverStatus", "dataSource": "This.status", "width": 170, "truncateMode": "none", "enterable": false, "header": {"name": "driverStatusHeader", "text": "Status"}}
+        ]
+      },
+      "RouteLabel": {"type": "text", "left": 30, "top": 310, "width": 300, "height": 20, "text": "Route or operational task", "class": "ink"},
+      "Route": {"type": "input", "left": 30, "top": 335, "width": 370, "height": 30, "dataSource": "Form.route", "dataSourceTypeHint": "text"},
+      "DepartmentLabel": {"type": "text", "left": 30, "top": 385, "width": 270, "height": 20, "text": "Department", "class": "ink"},
+      "Department": {"type": "input", "left": 30, "top": 410, "width": 270, "height": 30, "dataSource": "Form.department", "dataSourceTypeHint": "text"},
+      "ShiftLabel": {"type": "text", "left": 330, "top": 385, "width": 275, "height": 20, "text": "Shift", "class": "ink"},
+      "Shift": {"type": "input", "left": 330, "top": 410, "width": 275, "height": 30, "dataSource": "Form.shift", "dataSourceTypeHint": "text"},
+      "Assign": {"type": "button", "left": 30, "top": 465, "width": 185, "height": 30, "text": "Assign vehicle", "method": "ObjectMethods/Assign.4dm", "events": ["onClick"]},
+      "Feedback": {"type": "input", "left": 30, "top": 525, "width": 440, "height": 30, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none"},
+      "Close": {"type": "button", "left": 490, "top": 525, "width": 115, "height": 28, "text": "Close", "action": "cancel"}
+    }}
+  ]
+}

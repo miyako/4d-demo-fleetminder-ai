@@ -1,0 +1,14 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "deadline history survives reopen",
+			"passed": true
+		},
+		{
+			"name": "passing inspection still clears deadline after reopen",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:32:22.815Z"
+}

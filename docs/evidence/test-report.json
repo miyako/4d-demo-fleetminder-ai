@@ -1,0 +1,374 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "32 vehicles",
+			"passed": true
+		},
+		{
+			"name": "seed is idempotent",
+			"passed": true
+		},
+		{
+			"name": "seed fuel history excludes electric vehicle",
+			"passed": true
+		},
+		{
+			"name": "seed creates opening meter history",
+			"passed": true
+		},
+		{
+			"name": "duplicate asset code rejected",
+			"passed": true
+		},
+		{
+			"name": "negative registration reading rejected",
+			"passed": true
+		},
+		{
+			"name": "vehicle registered with unique asset code",
+			"passed": true
+		},
+		{
+			"name": "registration records opening meters",
+			"passed": true
+		},
+		{
+			"name": "new vehicle service status is unknown",
+			"passed": true
+		},
+		{
+			"name": "registration test meter removed",
+			"passed": true
+		},
+		{
+			"name": "registration test data removed",
+			"passed": true
+		},
+		{
+			"name": "search uses persisted department",
+			"passed": true
+		},
+		{
+			"name": "search supports partial asset code",
+			"passed": true
+		},
+		{
+			"name": "warranty requires reference",
+			"passed": true
+		},
+		{
+			"name": "vehicle details retain historical versions",
+			"passed": true
+		},
+		{
+			"name": "service not yet due for first vehicle",
+			"passed": true
+		},
+		{
+			"name": "service due by elapsed time",
+			"passed": true
+		},
+		{
+			"name": "invalid service interval rejected",
+			"passed": true
+		},
+		{
+			"name": "service interval change recorded",
+			"passed": true
+		},
+		{
+			"name": "unchanged interval creates no duplicate",
+			"passed": true
+		},
+		{
+			"name": "service threshold test setup",
+			"passed": true
+		},
+		{
+			"name": "service due at distance threshold",
+			"passed": true
+		},
+		{
+			"name": "service threshold test restored",
+			"passed": true
+		},
+		{
+			"name": "service due at engine-hour threshold",
+			"passed": true
+		},
+		{
+			"name": "engine-hour threshold test restored",
+			"passed": true
+		},
+		{
+			"name": "service cannot exceed current meter",
+			"passed": true
+		},
+		{
+			"name": "supervisor records verified service",
+			"passed": true
+		},
+		{
+			"name": "planner uses latest verified service",
+			"passed": true
+		},
+		{
+			"name": "duplicate service date rejected",
+			"passed": true
+		},
+		{
+			"name": "assignment requires department",
+			"passed": true
+		},
+		{
+			"name": "assignment requires shift",
+			"passed": true
+		},
+		{
+			"name": "unqualified driver rejected",
+			"passed": true
+		},
+		{
+			"name": "ineligible assignment writes nothing",
+			"passed": true
+		},
+		{
+			"name": "qualified assignment succeeds",
+			"passed": true
+		},
+		{
+			"name": "assignment retains department and shift",
+			"passed": true
+		},
+		{
+			"name": "backward reading rejected",
+			"passed": true
+		},
+		{
+			"name": "rejection writes no defect or job",
+			"passed": true
+		},
+		{
+			"name": "critical morning check succeeds",
+			"passed": true
+		},
+		{
+			"name": "vehicle on safety hold",
+			"passed": true
+		},
+		{
+			"name": "defect and job created",
+			"passed": true
+		},
+		{
+			"name": "job points to the reported defect",
+			"passed": true
+		},
+		{
+			"name": "mechanic without safety skill rejected",
+			"passed": true
+		},
+		{
+			"name": "past booking rejected",
+			"passed": true
+		},
+		{
+			"name": "qualified workshop capacity booked",
+			"passed": true
+		},
+		{
+			"name": "booking retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "capacity conflict test setup",
+			"passed": true
+		},
+		{
+			"name": "double-booked bay rejected",
+			"passed": true
+		},
+		{
+			"name": "double-booked mechanic rejected",
+			"passed": true
+		},
+		{
+			"name": "capacity conflict test cleaned up",
+			"passed": true
+		},
+		{
+			"name": "required workshop tasks created",
+			"passed": true
+		},
+		{
+			"name": "empty task outcome rejected",
+			"passed": true
+		},
+		{
+			"name": "task outcome recorded",
+			"passed": true
+		},
+		{
+			"name": "completed task cannot be overwritten",
+			"passed": true
+		},
+		{
+			"name": "remaining tasks do not release vehicle",
+			"passed": true
+		},
+		{
+			"name": "fuel cost per distance uses persisted history",
+			"passed": true
+		},
+		{
+			"name": "fuel reading cannot go backwards",
+			"passed": true
+		},
+		{
+			"name": "fuel transaction recorded",
+			"passed": true
+		},
+		{
+			"name": "fuel retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "fuel operation ID cannot change amount",
+			"passed": true
+		},
+		{
+			"name": "fuel summary reflects new transaction",
+			"passed": true
+		},
+		{
+			"name": "fuel is rejected for electric vehicle",
+			"passed": true
+		},
+		{
+			"name": "manual meters reject backwards odometer",
+			"passed": true
+		},
+		{
+			"name": "manual meters reject backwards hours",
+			"passed": true
+		},
+		{
+			"name": "manual hours and history persist",
+			"passed": true
+		},
+		{
+			"name": "manual duplicate rejected",
+			"passed": true
+		},
+		{
+			"name": "fuel and defect readings have history",
+			"passed": true
+		},
+		{
+			"name": "inspection requires evidence",
+			"passed": true
+		},
+		{
+			"name": "inspection records evidence",
+			"passed": true
+		},
+		{
+			"name": "calendar flags upcoming inspection",
+			"passed": true
+		},
+		{
+			"name": "calendar shows latest inspection without erasing history",
+			"passed": true
+		},
+		{
+			"name": "opening stock from ledger",
+			"passed": true
+		},
+		{
+			"name": "part issue requires unit cost",
+			"passed": true
+		},
+		{
+			"name": "overissue rejected",
+			"passed": true
+		},
+		{
+			"name": "overissue creates no reservation or movement",
+			"passed": true
+		},
+		{
+			"name": "part issue succeeds",
+			"passed": true
+		},
+		{
+			"name": "issue reduces stock in ledger",
+			"passed": true
+		},
+		{
+			"name": "issue snapshots unit and extended cost",
+			"passed": true
+		},
+		{
+			"name": "issue retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "operation ID cannot be reused for a different quantity",
+			"passed": true
+		},
+		{
+			"name": "operation ID cannot be reused for a different unit cost",
+			"passed": true
+		},
+		{
+			"name": "transaction rollback removes a saved reservation",
+			"passed": true
+		},
+		{
+			"name": "active route interrupted",
+			"passed": true
+		},
+		{
+			"name": "held vehicle cannot be assigned",
+			"passed": true
+		},
+		{
+			"name": "interrupted route is visible as needing cover",
+			"passed": true
+		},
+		{
+			"name": "cover must match interrupted task",
+			"passed": true
+		},
+		{
+			"name": "qualified replacement can be assigned",
+			"passed": true
+		},
+		{
+			"name": "replacement links to interrupted route",
+			"passed": true
+		},
+		{
+			"name": "interrupted route shows linked cover",
+			"passed": true
+		},
+		{
+			"name": "interrupted route cannot be covered twice",
+			"passed": true
+		},
+		{
+			"name": "repeat report rejected",
+			"passed": true
+		},
+		{
+			"name": "repeat does not duplicate records",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:35:59.641Z"
+}

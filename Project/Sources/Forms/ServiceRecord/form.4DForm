@@ -1,0 +1,31 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 620,
+  "windowMinHeight": 480,
+  "events": ["onLoad"],
+  "windowTitle": "FleetMinder - Verified service",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 620, "height": 480, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 560, "height": 35, "text": "Verify a service", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Vehicle": {"type": "input", "left": 30, "top": 70, "width": 560, "height": 25, "dataSource": "Form.vehicleTitle", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "muted"},
+      "DateLabel": {"type": "text", "left": 30, "top": 125, "width": 250, "height": 20, "text": "Service date", "class": "ink"},
+      "Date": {"type": "input", "left": 30, "top": 150, "width": 250, "height": 30, "dataSource": "Form.serviceDate", "dataSourceTypeHint": "date"},
+      "ReadingLabel": {"type": "text", "left": 310, "top": 125, "width": 250, "height": 20, "text": "Odometer at service (km)", "class": "ink"},
+      "Reading": {"type": "input", "left": 310, "top": 150, "width": 250, "height": 30, "dataSource": "Form.reading", "dataSourceTypeHint": "integer"},
+      "HoursLabel": {"type": "text", "left": 30, "top": 210, "width": 250, "height": 20, "text": "Engine hours at service", "class": "ink"},
+      "Hours": {"type": "input", "left": 30, "top": 235, "width": 250, "height": 30, "dataSource": "Form.hours", "dataSourceTypeHint": "integer"},
+      "ReferenceLabel": {"type": "text", "left": 310, "top": 210, "width": 250, "height": 20, "text": "Evidence reference", "class": "ink"},
+      "Reference": {"type": "input", "left": 310, "top": 235, "width": 250, "height": 30, "dataSource": "Form.reference", "dataSourceTypeHint": "text"},
+      "Note": {"type": "text", "left": 30, "top": 300, "width": 560, "height": 25, "text": "The current OS user must be a demo supervisor.", "class": "muted"},
+      "Save": {"type": "button", "left": 30, "top": 350, "width": 180, "height": 30, "text": "Verify service", "method": "ObjectMethods/Save.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 475, "top": 350, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 410, "width": 560, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}
+    }}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "charging hour snapshots survive restart",
+			"passed": true
+		},
+		{
+			"name": "correction still blocks hourly rate after restart",
+			"passed": true
+		},
+		{
+			"name": "fuel hourly rate survives restart",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:26:05.631Z"
+}

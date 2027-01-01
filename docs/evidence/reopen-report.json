@@ -1,0 +1,73 @@
+{
+	"checks": [
+		{
+			"name": "safety hold persisted",
+			"passed": true
+		},
+		{
+			"name": "defect persisted",
+			"passed": true
+		},
+		{
+			"name": "critical morning check and both meters persisted",
+			"passed": true
+		},
+		{
+			"name": "job persisted",
+			"passed": true
+		},
+		{
+			"name": "interrupted and replacement assignments persisted",
+			"passed": true
+		},
+		{
+			"name": "part issue cost snapshot persisted",
+			"passed": true
+		},
+		{
+			"name": "assignment department and shift persist",
+			"passed": true
+		},
+		{
+			"name": "replacement link persists",
+			"passed": true
+		},
+		{
+			"name": "workshop task outcome persisted",
+			"passed": true
+		},
+		{
+			"name": "workshop capacity booking persisted",
+			"passed": true
+		},
+		{
+			"name": "fuel transaction and odometer persisted",
+			"passed": true
+		},
+		{
+			"name": "verified service persisted",
+			"passed": true
+		},
+		{
+			"name": "meter history persisted",
+			"passed": true
+		},
+		{
+			"name": "vehicle profile versions persisted",
+			"passed": true
+		},
+		{
+			"name": "service interval history persisted",
+			"passed": true
+		},
+		{
+			"name": "inspection history and latest result persisted",
+			"passed": true
+		},
+		{
+			"name": "stock ledger persisted",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:36:01.665Z"
+}

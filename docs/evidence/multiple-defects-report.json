@@ -1,0 +1,86 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "first critical defect recorded",
+			"passed": true
+		},
+		{
+			"name": "second critical defect recorded while held",
+			"passed": true
+		},
+		{
+			"name": "separate jobs created",
+			"passed": true
+		},
+		{
+			"name": "historical first hold established",
+			"passed": true
+		},
+		{
+			"name": "overlapping second hold established",
+			"passed": true
+		},
+		{
+			"name": "overlapping holds count once",
+			"passed": true
+		},
+		{
+			"name": "first job task completed",
+			"passed": true
+		},
+		{
+			"name": "first job task completed",
+			"passed": true
+		},
+		{
+			"name": "first job task completed",
+			"passed": true
+		},
+		{
+			"name": "first job closes but hold remains",
+			"passed": true
+		},
+		{
+			"name": "hold remains open after partial sign-off",
+			"passed": true
+		},
+		{
+			"name": "remaining defect blocks assignment",
+			"passed": true
+		},
+		{
+			"name": "second job task completed",
+			"passed": true
+		},
+		{
+			"name": "second job task completed",
+			"passed": true
+		},
+		{
+			"name": "second job task completed",
+			"passed": true
+		},
+		{
+			"name": "last sign-off releases vehicle",
+			"passed": true
+		},
+		{
+			"name": "combined hold ends at final sign-off",
+			"passed": true
+		},
+		{
+			"name": "separate holds remain separate",
+			"passed": true
+		},
+		{
+			"name": "historical as-of date clips an ongoing hold",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:25:57.419Z"
+}

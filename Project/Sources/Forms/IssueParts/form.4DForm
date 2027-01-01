@@ -1,0 +1,46 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 640,
+  "windowMinHeight": 670,
+  "events": ["onLoad"],
+  "windowTitle": "FleetMinder - Workshop parts",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 640, "height": 670, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 570, "height": 35, "text": "Workshop parts", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Description": {"type": "text", "left": 30, "top": 67, "width": 570, "height": 25, "text": "Reserve stock ahead of work or issue unreserved stock directly.", "class": "muted"},
+      "Parts": {
+        "type": "listbox", "left": 30, "top": 110, "width": 575, "height": 170,
+        "listboxType": "collection", "dataSource": "Form.parts", "currentItemSource": "Form.selected", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "method": "ObjectMethods/Parts.4dm", "events": ["onSelectionChange"],
+        "columns": [
+          {"name": "code", "dataSource": "This.partCode", "width": 150, "truncateMode": "none", "enterable": false, "header": {"name": "codeHeader", "text": "Part"}},
+          {"name": "description", "dataSource": "This.description", "width": 405, "truncateMode": "none", "enterable": false, "header": {"name": "descriptionHeader", "text": "Description"}}
+        ]
+      },
+      "QuantityLabel": {"type": "text", "left": 30, "top": 300, "width": 140, "height": 20, "text": "Quantity", "class": "ink"},
+      "Quantity": {"type": "input", "left": 30, "top": 325, "width": 140, "height": 30, "dataSource": "Form.quantity", "dataSourceTypeHint": "integer"},
+      "CostLabel": {"type": "text", "left": 185, "top": 300, "width": 140, "height": 20, "text": "Unit cost (pence)", "class": "ink"},
+      "Cost": {"type": "input", "left": 185, "top": 325, "width": 140, "height": 30, "dataSource": "Form.unitPence", "dataSourceTypeHint": "integer"},
+      "Issue": {"type": "button", "left": 340, "top": 325, "width": 130, "height": 30, "text": "Issue parts", "method": "ObjectMethods/Issue.4dm", "events": ["onClick"]},
+      "Reserve": {"type": "button", "left": 480, "top": 325, "width": 125, "height": 30, "text": "Reserve", "method": "ObjectMethods/Reserve.4dm", "events": ["onClick"]},
+      "Feedback": {"type": "input", "left": 30, "top": 370, "width": 575, "height": 30, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none"},
+      "ReservationsLabel": {"type": "text", "left": 30, "top": 410, "width": 575, "height": 20, "text": "Active reservations for this job", "class": "ink"},
+      "Reservations": {"type": "listbox", "left": 30, "top": 440, "width": 575, "height": 140, "listboxType": "collection", "dataSource": "Form.reservations", "currentItemSource": "Form.selectedReservation", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px", "columns": [
+        {"name": "reservedPart", "dataSource": "This.part.partCode", "width": 150, "enterable": false, "header": {"name": "reservedPartHeader", "text": "Part"}},
+        {"name": "reservedQuantity", "dataSource": "This.quantity", "width": 100, "enterable": false, "header": {"name": "reservedQuantityHeader", "text": "Quantity"}},
+        {"name": "reservedBy", "dataSource": "This.recordedBy", "width": 300, "enterable": false, "header": {"name": "reservedByHeader", "text": "Reserved by"}}
+      ]},
+      "IssueReserved": {"type": "button", "left": 30, "top": 600, "width": 180, "height": 30, "text": "Issue selected", "method": "ObjectMethods/IssueReserved.4dm", "events": ["onClick"]},
+      "CancelReserved": {"type": "button", "left": 225, "top": 600, "width": 185, "height": 30, "text": "Cancel reservation", "method": "ObjectMethods/CancelReserved.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 490, "top": 600, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "NewOperation": {"type": "button", "left": 30, "top": 635, "width": 180, "height": 28, "text": "Start new operation", "method": "ObjectMethods/NewOperation.4dm", "events": ["onClick"]},
+      "NewOperationHint": {"type": "text", "left": 225, "top": 640, "width": 380, "height": 20, "text": "Use only when recording another issue or reservation.", "class": "muted"}
+    }}
+  ]
+}

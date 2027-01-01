@@ -1,0 +1,26 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "overdue requirement registered",
+			"passed": true
+		},
+		{
+			"name": "report fixture includes blocked vehicle",
+			"passed": true
+		},
+		{
+			"name": "inspection-aware fleet PDF exported",
+			"passed": true
+		},
+		{
+			"name": "inspection-aware dossier PDF exported",
+			"passed": true
+		}
+	],
+	"available": 29,
+	"blocked": 1,
+	"fleetPath": "/PACKAGE/Data/blocked-fleet-B0861731CAAF485D98544A0D8FA89928.pdf",
+	"dossierPath": "/PACKAGE/Data/blocked-dossier-B0861731CAAF485D98544A0D8FA89928.pdf",
+	"timestamp": "2027-01-01T07:32:25.061Z"
+}

@@ -1,0 +1,31 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 850,
+  "windowMinHeight": 470,
+  "events": ["onLoad"],
+  "windowTitle": "FleetMinder - Vehicle downtime",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 850, "height": 470, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 790, "height": 35, "text": "Safety-hold downtime", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Intro": {"type": "text", "left": 30, "top": 70, "width": 790, "height": 25, "text": "Calendar-day hold periods; overlapping critical defects are combined.", "class": "muted"},
+      "Rows": {
+        "type": "listbox", "left": 30, "top": 110, "width": 790, "height": 260,
+        "listboxType": "collection", "dataSource": "Form.rows", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "asset", "dataSource": "This.asset", "width": 95, "truncateMode": "none", "enterable": false, "header": {"name": "assetHeader", "text": "Asset"}},
+          {"name": "start", "dataSource": "This.start", "width": 150, "truncateMode": "none", "enterable": false, "header": {"name": "startHeader", "text": "Hold began"}},
+          {"name": "end", "dataSource": "This.end", "width": 180, "truncateMode": "none", "enterable": false, "header": {"name": "endHeader", "text": "Hold ended"}},
+          {"name": "state", "dataSource": "This.state", "width": 200, "truncateMode": "none", "enterable": false, "header": {"name": "stateHeader", "text": "State"}},
+          {"name": "days", "dataSource": "This.daysText", "width": 130, "truncateMode": "none", "enterable": false, "header": {"name": "daysHeader", "text": "Days"}}
+        ]
+      },
+      "Close": {"type": "button", "left": 705, "top": 405, "width": 115, "height": 30, "text": "Close", "action": "cancel"}
+    }}
+  ]
+}

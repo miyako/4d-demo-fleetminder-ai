@@ -1,0 +1,38 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "ordinary reading cannot go backwards",
+			"passed": true
+		},
+		{
+			"name": "non-supervisor cannot correct",
+			"passed": true
+		},
+		{
+			"name": "supervisor restored",
+			"passed": true
+		},
+		{
+			"name": "negative correction rejected",
+			"passed": true
+		},
+		{
+			"name": "correction requires reason",
+			"passed": true
+		},
+		{
+			"name": "supervisor correction changes readings",
+			"passed": true
+		},
+		{
+			"name": "correction retains before, after, reason and identity",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:25:39.844Z"
+}

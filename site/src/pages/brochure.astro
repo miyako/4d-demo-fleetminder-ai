@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="FleetMinder — Project brochure" description="A concise introduction to the FleetMinder demonstration.">
+  <main class="brochure">
+    <header class="brochure-top"><a class="brand" href={base}><span class="brandmark">F</span> FleetMinder</a><span>PROJECT BROCHURE / 01</span></header>
+    <section class="brochure-hero"><div><p class="eyebrow">WESTBOROUGH SERVICES</p><h1>Keep the<br /><em>city moving.</em></h1><p>A safety-first native desktop concept for municipal fleets and workshops.</p></div><img src={`${base}fleet-illustration.png`} alt="" /></section>
+    <section class="brochure-intro"><div><p class="eyebrow">THE CHALLENGE</p><h2>Behind every<br /><em>public service.</em></h2></div><p>Vehicles keep collections, streets and community services moving. FleetMinder brings the fleet, dispatch and workshop context together around the decisions that protect availability and safety.</p></section>
+    <section class="brochure-features"><article><span>01</span><h3>See</h3><p>Find an asset on the native fleet status board.</p></article><article><span>02</span><h3>Protect</h3><p>Place a safety-critical vehicle on hold and create a workshop job.</p></article><article><span>03</span><h3>Respond</h3><p>Interrupt the affected assignment and find a qualified replacement.</p></article></section>
+    <section class="brochure-screen"><div><p class="eyebrow">THE CURRENT BUILD</p><h2>Clarity at<br /><em>the depot.</em></h2><p>A real capture of the native 4D fleet board with synthetic demonstration vehicles.</p></div><img src={`${base}runtime-fleet-board.png`} alt="Native FleetMinder fleet board with demonstration vehicles" /></section>
+    <footer><p><strong>Demonstration only.</strong> Production authorization, multi-user validation and several brief workflows remain unfinished. Westborough is fictional.</p><a href="https://github.com/miyako/4d-demo-fleetminder-ai">github.com/miyako/4d-demo-fleetminder-ai</a></footer>
+  </main>
+</Base>

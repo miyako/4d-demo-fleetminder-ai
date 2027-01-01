@@ -1,0 +1,36 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed", "windowSizingY": "fixed",
+  "windowMinWidth": 800, "windowMinHeight": 620,
+  "events": ["onLoad"], "windowTitle": "FleetMinder - Inventory",
+  "destination": "detailScreen", "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 800, "height": 620, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 740, "height": 35, "text": "Parts inventory", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Description": {"type": "text", "left": 30, "top": 67, "width": 740, "height": 25, "text": "Available stock is derived from movements and active reservations.", "class": "muted"},
+      "Rows": {
+        "type": "listbox", "left": 30, "top": 110, "width": 740, "height": 210,
+        "listboxType": "collection", "dataSource": "Form.rows", "currentItemSource": "Form.selected", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "code", "dataSource": "This.code", "width": 150, "enterable": false, "header": {"name": "codeHeader", "text": "Part"}},
+          {"name": "description", "dataSource": "This.description", "width": 420, "enterable": false, "header": {"name": "descriptionHeader", "text": "Description"}},
+          {"name": "available", "dataSource": "This.available", "width": 130, "enterable": false, "header": {"name": "availableHeader", "text": "Available"}}
+        ]
+      },
+      "ReceiveTitle": {"type": "text", "left": 30, "top": 345, "width": 300, "height": 25, "text": "Receive selected part", "fontWeight": "bold", "class": "ink"},
+      "Quantity": {"type": "input", "left": 30, "top": 380, "width": 100, "height": 30, "dataSource": "Form.quantity", "dataSourceTypeHint": "integer"},
+      "Reference": {"type": "input", "left": 145, "top": 380, "width": 290, "height": 30, "dataSource": "Form.reference", "dataSourceTypeHint": "text", "placeholder": "Delivery reference"},
+      "Receive": {"type": "button", "left": 450, "top": 380, "width": 140, "height": 30, "text": "Receive stock", "method": "ObjectMethods/Receive.4dm", "events": ["onClick"]},
+      "RegisterTitle": {"type": "text", "left": 30, "top": 450, "width": 300, "height": 25, "text": "Register a part", "fontWeight": "bold", "class": "ink"},
+      "Code": {"type": "input", "left": 30, "top": 485, "width": 150, "height": 30, "dataSource": "Form.code", "dataSourceTypeHint": "text", "placeholder": "Part code"},
+      "PartDescription": {"type": "input", "left": 195, "top": 485, "width": 240, "height": 30, "dataSource": "Form.description", "dataSourceTypeHint": "text", "placeholder": "Description"},
+      "Register": {"type": "button", "left": 450, "top": 485, "width": 140, "height": 30, "text": "Register part", "method": "ObjectMethods/Register.4dm", "events": ["onClick"]},
+      "Adjust": {"type": "button", "left": 610, "top": 380, "width": 160, "height": 30, "text": "Adjust selected", "method": "ObjectMethods/Adjust.4dm", "events": ["onClick"]},
+      "Refresh": {"type": "button", "left": 610, "top": 485, "width": 160, "height": 30, "text": "Refresh stock", "method": "ObjectMethods/Refresh.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 655, "top": 550, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 555, "width": 600, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}
+    }}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed", "windowSizingY": "fixed",
+  "windowMinWidth": 620, "windowMinHeight": 430,
+  "events": ["onLoad"], "windowTitle": "FleetMinder - Inspection deadline",
+  "destination": "detailScreen", "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 620, "height": 430, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 560, "height": 35, "text": "Inspection deadline", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Vehicle": {"type": "input", "left": 30, "top": 70, "width": 560, "height": 25, "dataSource": "Form.vehicleTitle", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "muted"},
+      "KindLabel": {"type": "text", "left": 30, "top": 125, "width": 260, "height": 20, "text": "Inspection type", "class": "ink"},
+      "Kind": {"type": "input", "left": 30, "top": 150, "width": 260, "height": 30, "dataSource": "Form.kind", "dataSourceTypeHint": "text"},
+      "DueLabel": {"type": "text", "left": 330, "top": 125, "width": 260, "height": 20, "text": "Due date", "class": "ink"},
+      "Due": {"type": "input", "left": 330, "top": 150, "width": 260, "height": 30, "dataSource": "Form.dueOn", "dataSourceTypeHint": "date"},
+      "ReasonLabel": {"type": "text", "left": 30, "top": 210, "width": 560, "height": 20, "text": "Source or reason for deadline", "class": "ink"},
+      "Reason": {"type": "input", "left": 30, "top": 235, "width": 560, "height": 30, "dataSource": "Form.reason", "dataSourceTypeHint": "text"},
+      "Save": {"type": "button", "left": 30, "top": 300, "width": 180, "height": 30, "text": "Record deadline", "method": "ObjectMethods/Save.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 475, "top": 300, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 360, "width": 560, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}
+    }}
+  ]
+}

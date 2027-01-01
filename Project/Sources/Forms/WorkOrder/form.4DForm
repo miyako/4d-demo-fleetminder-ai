@@ -1,0 +1,34 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowTitle": "Workshop work order",
+  "destination": "detailPrinter",
+  "markerHeader": 0,
+  "markerBody": 700,
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Header": {"type": "rectangle", "left": 0, "top": 0, "width": 535, "height": 88, "fill": "#103344", "stroke": "#103344"},
+      "Brand": {"type": "text", "left": 25, "top": 20, "width": 280, "height": 28, "text": "FleetMinder", "fontSize": 20, "fontWeight": "bold", "stroke": "#FFFFFF"},
+      "Tagline": {"type": "text", "left": 25, "top": 52, "width": 350, "height": 20, "text": "WESTBOROUGH SERVICES / WORKSHOP", "fontSize": 9, "stroke": "#B6DDD7"},
+      "Heading": {"type": "text", "left": 25, "top": 120, "width": 400, "height": 35, "text": "Workshop work order", "fontSize": 22, "fontWeight": "bold", "stroke": "#103344"},
+      "NumberLabel": {"type": "text", "left": 25, "top": 185, "width": 170, "height": 20, "text": "WORK ORDER", "fontSize": 10, "stroke": "#516D70"},
+      "Number": {"type": "input", "left": 25, "top": 210, "width": 210, "height": 25, "dataSource": "Form.number", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "stroke": "#103344"},
+      "DateLabel": {"type": "text", "left": 300, "top": 185, "width": 170, "height": 20, "text": "OPENED", "fontSize": 10, "stroke": "#516D70"},
+      "Date": {"type": "input", "left": 300, "top": 210, "width": 200, "height": 25, "dataSource": "Form.opened", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "stroke": "#103344"},
+      "AssetLabel": {"type": "text", "left": 25, "top": 270, "width": 170, "height": 20, "text": "VEHICLE", "fontSize": 10, "stroke": "#516D70"},
+      "Asset": {"type": "input", "left": 25, "top": 295, "width": 180, "height": 25, "dataSource": "Form.asset", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "stroke": "#103344"},
+      "Vehicle": {"type": "input", "left": 200, "top": 295, "width": 300, "height": 25, "dataSource": "Form.vehicle", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "stroke": "#103344"},
+      "DeptLabel": {"type": "text", "left": 25, "top": 345, "width": 170, "height": 20, "text": "DEPARTMENT", "fontSize": 10, "stroke": "#516D70"},
+      "Department": {"type": "input", "left": 25, "top": 370, "width": 210, "height": 25, "dataSource": "Form.department", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "stroke": "#103344"},
+      "StatusLabel": {"type": "text", "left": 300, "top": 345, "width": 170, "height": 20, "text": "JOB STATUS", "fontSize": 10, "stroke": "#516D70"},
+      "Status": {"type": "input", "left": 300, "top": 370, "width": 210, "height": 25, "dataSource": "Form.state", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "stroke": "#103344"},
+      "DefectLabel": {"type": "text", "left": 25, "top": 430, "width": 400, "height": 20, "text": "WORK DESCRIPTION", "fontSize": 10, "stroke": "#516D70"},
+      "Defect": {"type": "input", "left": 25, "top": 455, "width": 480, "height": 45, "dataSource": "Form.defect", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "stroke": "#103344"},
+      "ReadingLabel": {"type": "text", "left": 25, "top": 525, "width": 200, "height": 20, "text": "ODOMETER", "fontSize": 10, "stroke": "#516D70"},
+      "Reading": {"type": "input", "left": 25, "top": 550, "width": 180, "height": 25, "dataSource": "Form.reading", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "stroke": "#103344"},
+      "CostLabel": {"type": "text", "left": 25, "top": 590, "width": 480, "height": 20, "text": "RECORDED JOB COSTS (PENCE)", "fontSize": 10, "stroke": "#516D70"},
+      "Cost": {"type": "input", "left": 25, "top": 612, "width": 480, "height": 25, "dataSource": "Form.costLine", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "stroke": "#103344"},
+      "Footer": {"type": "text", "left": 25, "top": 650, "width": 485, "height": 24, "text": "SAFETY BEFORE SERVICE   /   INTERNAL WORKSHOP COPY", "fontSize": 9, "stroke": "#516D70"}
+    }}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "critical check and hour snapshot survive restart",
+			"passed": true
+		},
+		{
+			"name": "rejected duplicate did not advance persisted hours",
+			"passed": true
+		},
+		{
+			"name": "critical meter event retains previous and new hours",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:26:03.572Z"
+}
