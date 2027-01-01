@@ -90,7 +90,7 @@ done
 
 The optional weather panel uses 4D's HTTP client with Open-Meteo's free forecast API, using explicitly labelled London demonstration coordinates. Responses are validated and cached for 15 minutes with provenance and retrieval time; on failure the app reports the error or uses a valid cached response. Fleet operations do not require the service. See [Open-Meteo](https://open-meteo.com/) for its current terms.
 
-The original illustration and actual screenshots appear in the supplementary Astro site. Build it with `npm ci --prefix site && npm run build --prefix site`; output is in `site/dist/`. The [printable brochure](docs/FleetMinder-brochure.pdf) is also in `site/public/`. **The site has not been published:** the request was to publish upon completion, and the full assignment remains incomplete.
+The original illustration and actual screenshots appear in the supplementary Astro site. Build it with `npm ci --prefix site && npm run build --prefix site`; output is in `site/dist/`. The [printable brochure](docs/FleetMinder-brochure.pdf) is also in `site/public/`. A GitHub Pages workflow is included for `main`, but **the site has not been published or verified live**. The repository's `github-pages` environment currently permits deployments from `main` only.
 
 ## Limitations
 
@@ -104,4 +104,4 @@ The intended domain and design tradeoffs are described in [docs/domain-model.md]
 
 ## Work and usage measurement
 
-Snapshot at **2027-01-01 06:55:54 UTC**: this implementation session began at 05:06:55 UTC, approximately **1 hour 48 minutes 59 seconds elapsed**. The local session usage ledger recorded **679 model calls**, **91,697,705 input tokens**, **385,184 output tokens**, **90,648,289 cache-read tokens**, **1,046,669 cache-write tokens**, and **5,523,167 ms aggregate API duration** for `gpt-6.1-terra`. Cache figures may overlap input and must not be added to it. API duration is summed request duration, not elapsed or human work time; wall time includes waiting and does not measure active effort. This is a point-in-time snapshot of this session only, excludes later work and any coordinator/other-session usage, and is not a billing statement.
+Snapshot at **2027-01-01 06:57:23 UTC**: this implementation session began at 05:06:55 UTC, approximately **1 hour 50 minutes 28 seconds elapsed**. The local session usage ledger recorded **692 model calls**, **93,804,561 input tokens**, **390,303 output tokens**, **92,747,422 cache-read tokens**, **1,054,353 cache-write tokens**, and **5,606,448 ms aggregate API duration** for `gpt-6.1-terra`. Cache figures may overlap input and must not be added to it. API duration is summed request duration, not elapsed or human work time; wall time includes waiting and does not measure active effort. This is a point-in-time snapshot of this session only, excludes later work and any coordinator/other-session usage, and is not a billing statement.
