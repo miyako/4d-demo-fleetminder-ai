@@ -305,3 +305,68 @@ End if
 $event.recordedOn:=Current date
 $event.recordedBy:=Current system user
 $status:=$event.save()
+
+Function estimate($jobID : Integer; $completionOn : Date; $reason : Text) -> $result : Object
+var $job : cs.JobsEntity
+var $estimate : cs.JobEstimatesEntity
+var $previous : cs.JobEstimatesSelection
+var $status : Object
+var $actor : Text
+var $locked : Boolean
+$result:=New object("ok"; False; "message"; "Completion estimate was not recorded.")
+$actor:=Trim(Current system user)
+$reason:=Trim($reason)
+If (($completionOn=!00-00-00!) | ($completionOn<Current date) | (Length($reason)=0) | (Length($reason)>200) | (Length($actor)=0) | (Length($actor)>120))
+	$result.message:="Enter today or a future completion date and a reason."
+	return $result
+End if
+$job:=ds.Jobs.get($jobID)
+If ($job=Null)
+	$result.message:="Select a workshop job."
+	return $result
+End if
+Try
+	$status:=$job.lock()
+	If (Not($status.success))
+		$result.message:="The job is being changed by another process."
+		return $result
+	End if
+	$locked:=True
+	$status:=$job.reload()
+	If (Not($status.success))
+		throw(1001; "Could not reload job: "+String($status.statusText))
+	End if
+	If ($job.state#"Open")
+		$job.unlock()
+		$result.message:="Only open jobs can be estimated."
+		return $result
+	End if
+	$previous:=ds.JobEstimates.query("jobID = :1"; $jobID).orderBy("ID desc")
+	If ($previous.length>0)
+		If (($previous[0].completionOn=$completionOn) & ($previous[0].reason=$reason) & ($previous[0].recordedBy=$actor))
+			$job.unlock()
+			$result.ok:=True
+			$result.message:="This estimate was already recorded."
+			return $result
+		End if
+	End if
+	$estimate:=ds.JobEstimates.new()
+	$estimate.jobID:=$jobID
+	$estimate.completionOn:=$completionOn
+	$estimate.reason:=$reason
+	$estimate.recordedBy:=$actor
+	$estimate.recordedOn:=Current date
+	$status:=$estimate.save()
+	If (Not($status.success))
+		throw(1002; "Could not save estimate: "+String($status.statusText))
+	End if
+	$job.unlock()
+	$locked:=False
+	$result.ok:=True
+	$result.message:="Completion estimate recorded; this is not a release authorisation."
+Catch
+	If ($locked)
+		$job.unlock()
+	End if
+	$result.message:="Completion estimate failed: "+String(Last errors[0].message)
+End try

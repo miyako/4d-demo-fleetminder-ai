@@ -44,7 +44,31 @@
 		{
 			"name": "cancelled job can be rebooked",
 			"passed": true
+		},
+		{
+			"name": "past completion estimate rejected",
+			"passed": true
+		},
+		{
+			"name": "completion estimate requires reason",
+			"passed": true
+		},
+		{
+			"name": "completion estimate recorded",
+			"passed": true
+		},
+		{
+			"name": "completion estimate retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "revision preserves both estimates",
+			"passed": true
+		},
+		{
+			"name": "closed job rejects estimate",
+			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T06:42:56.809Z"
+	"timestamp": "2027-01-01T06:45:54.513Z"
 }

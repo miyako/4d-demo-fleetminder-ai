@@ -75,7 +75,9 @@ together; the vehicle stores current readings for operational checks.
 An assignment stores the task, department and shift as dispatch-time
 snapshots; a replacement links to the interrupted assignment it covers.
 The current model handles active duty, not scheduled future time intervals.
-Stock corrections append a signed movement with an actor and reason; they
+Workshop completion estimates are independent of one-day bookings and retain
+their reason, actor and earlier revisions; an estimate does not authorise a
+vehicle's release. Stock corrections append a signed movement with an actor and reason; they
 cannot reduce available stock below zero or consume reserved quantities.
 Each issue atomically saves a user-entered unit price and extended cost
 against its reservation, so later prices cannot rewrite recorded job costs.

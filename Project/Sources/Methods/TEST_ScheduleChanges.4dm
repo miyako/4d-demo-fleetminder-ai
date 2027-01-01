@@ -7,6 +7,8 @@ var $job1; $job2 : cs.JobsEntity
 var $bay1; $bay2 : cs.BaysEntity
 var $mechanic1; $mechanic2 : cs.MechanicsEntity
 var $event : cs.BookingEventsEntity
+var $estimates : cs.JobEstimatesSelection
+var $status : Object
 var $result; $report : Object
 var $i : Integer
 var $allPass : Boolean
@@ -42,6 +44,21 @@ $result:=$scheduler.cancel($job1.ID)
 TEST_Check($checks; "cancellation releases resources with history"; $result.ok & (ds.BookingEvents.all().length=4) & (ds.Bookings.query("jobID = :1 and state = :2"; $job1.ID; "Booked").length=0))
 $result:=$scheduler.book($job1.ID; $bay1.ID; $mechanic1.ID; Current date)
 TEST_Check($checks; "cancelled job can be rebooked"; $result.ok & (ds.Bookings.query("jobID = :1 and state = :2"; $job1.ID; "Booked").length=1) & (ds.BookingEvents.all().length=5))
+$result:=$scheduler.estimate($job1.ID; Current date-1; "Invalid")
+TEST_Check($checks; "past completion estimate rejected"; Not($result.ok) & (ds.JobEstimates.all().length=0))
+$result:=$scheduler.estimate($job1.ID; Current date+2; "")
+TEST_Check($checks; "completion estimate requires reason"; Not($result.ok) & (ds.JobEstimates.all().length=0))
+$result:=$scheduler.estimate($job1.ID; Current date+2; "Parts expected")
+TEST_Check($checks; "completion estimate recorded"; $result.ok & (ds.JobEstimates.all().length=1))
+$result:=$scheduler.estimate($job1.ID; Current date+2; "Parts expected")
+TEST_Check($checks; "completion estimate retry is idempotent"; $result.ok & (ds.JobEstimates.all().length=1))
+$result:=$scheduler.estimate($job1.ID; Current date+3; "Specialist availability")
+$estimates:=ds.JobEstimates.query("jobID = :1"; $job1.ID).orderBy("ID")
+TEST_Check($checks; "revision preserves both estimates"; $result.ok & ($estimates.length=2) & ($estimates[0].completionOn=(Current date+2)) & ($estimates[1].completionOn=(Current date+3)) & ($estimates[1].reason="Specialist availability") & ($estimates[1].recordedBy=Current system user))
+$job2.state:="Closed"
+$status:=$job2.save()
+$result:=$scheduler.estimate($job2.ID; Current date+2; "Closed job")
+TEST_Check($checks; "closed job rejects estimate"; $status.success & Not($result.ok) & (ds.JobEstimates.all().length=2))
 $allPass:=True
 For ($i; 0; $checks.length-1)
 	If (Not($checks[$i].passed))

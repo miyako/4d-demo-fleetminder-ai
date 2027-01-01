@@ -23,6 +23,7 @@ userPreferences.*/
 /job-cost-report.json
 /energy-report.json
 /schedule-report.json
+/schedule-reopen-report.json
 /roles-report.json
 /Settings/
 seed-error.log

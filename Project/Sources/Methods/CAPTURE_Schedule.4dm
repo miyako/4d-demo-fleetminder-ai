@@ -25,7 +25,13 @@ If (Not($result.ok))
 	QUIT 4D
 	return
 End if
+$result:=$scheduler.estimate($job.ID; Current date+2; "Parts and inspection")
+If (Not($result.ok))
+	File("/PACKAGE/Data/capture-error.log").setText($result.message)
+	QUIT 4D
+	return
+End if
 $window:=Open form window("Schedule"; Plain form window)
-SET WINDOW RECT(80; 70; 880; 810)
+SET WINDOW RECT(80; 40; 880; 900)
 DIALOG("Schedule"; New object("jobID"; $job.ID; "capturePath"; "/PACKAGE/docs/screenshots/runtime-workshop-capacity.png"); *)
 CALL FORM($window; Formula(CAPTURE_Queue))

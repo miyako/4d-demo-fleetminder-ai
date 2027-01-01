@@ -1,0 +1,14 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "estimate history persists across restart",
+			"passed": true
+		},
+		{
+			"name": "latest estimate retains its date and actor",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T06:45:56.693Z"
+}
