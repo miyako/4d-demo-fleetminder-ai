@@ -30,6 +30,30 @@
 			"passed": true
 		},
 		{
+			"name": "part issue records cost snapshot",
+			"passed": true
+		},
+		{
+			"name": "recorded cost combines energy, work and parts",
+			"passed": true
+		},
+		{
+			"name": "work order cost excludes vehicle energy",
+			"passed": true
+		},
+		{
+			"name": "missing issue cost prevents a misleading total",
+			"passed": true
+		},
+		{
+			"name": "missing issue cost prevents a misleading work order total",
+			"passed": true
+		},
+		{
+			"name": "test fixture removed from consumed issues",
+			"passed": true
+		},
+		{
 			"name": "invalid mixed cost rejected",
 			"passed": true
 		},
@@ -38,5 +62,5 @@
 			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T06:38:49.707Z"
+	"timestamp": "2027-01-01T06:43:32.653Z"
 }

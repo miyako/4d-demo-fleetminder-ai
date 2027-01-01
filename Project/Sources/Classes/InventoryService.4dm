@@ -116,17 +116,23 @@ Catch
 	$result.message:="Stock receipt failed: "+String(Last errors[0].message)
 End try
 
-Function issue($partID : Integer; $jobID : Integer; $quantity : Integer; $operationID : Text) -> $result : Object
+Function issue($partID : Integer; $jobID : Integer; $quantity : Integer; $unitPence : Integer; $operationID : Text) -> $result : Object
 var $part : cs.PartsEntity
 var $job : cs.JobsEntity
 var $reservation : cs.ReservationsEntity
 var $movement : cs.StockMovementsEntity
 var $existing : cs.ReservationsSelection
+var $costs : cs.PartIssueCostsSelection
+var $cost : cs.PartIssueCostsEntity
 var $status : Object
+var $total : Real
+var $user : Text
 var $locked; $jobLocked; $inTransaction : Boolean
 $result:=New object("ok"; False; "message"; "Parts were not issued.")
-If (($quantity<=0) | (Length(Trim($operationID))=0))
-	$result.message:="Enter a positive quantity and an operation ID."
+$user:=Current system user
+$total:=$quantity*($unitPence*1.0)
+If (($quantity<=0) | ($quantity>1000000) | ($unitPence<=0) | ($unitPence>1000000) | ($total>1000000000) | (Length(Trim($operationID))=0) | (Length($operationID)>60) | (Length(Trim($user))=0))
+	$result.message:="Enter positive quantity and unit cost, and a valid operation ID."
 	return $result
 End if
 $part:=ds.Parts.get($partID)
@@ -156,11 +162,17 @@ Try
 	$existing:=ds.Reservations.query("operationID = :1"; $operationID)
 	If ($existing.length>0)
 		$reservation:=$existing[0]
-		If (($reservation.partID=$partID) & ($reservation.jobID=$jobID) & ($reservation.quantity=$quantity) & ($reservation.state="Consumed"))
-			$result.ok:=True
-			$result.message:="This issue was already recorded."
+		$costs:=ds.PartIssueCosts.query("reservationID = :1"; $reservation.ID)
+		If (($reservation.partID=$partID) & ($reservation.jobID=$jobID) & ($reservation.quantity=$quantity) & ($reservation.state="Consumed") & ($costs.length=1))
+			$cost:=$costs[0]
+			If ($cost.unitPence=$unitPence)
+				$result.ok:=True
+				$result.message:="This issue was already recorded."
+			Else
+				$result.message:="The operation ID has already been used for another request."
+			End if
 		Else
-			$result.message:="The operation ID has already been used for another request."
+			$result.message:="The operation ID is already in use or its cost record is missing."
 		End if
 		$job.unlock()
 		$part.unlock()
@@ -189,6 +201,15 @@ Try
 	$status:=$reservation.save()
 	If (Not($status.success))
 		throw(1001; "Reservation save failed: "+String($status.statusText))
+	End if
+	$cost:=ds.PartIssueCosts.new()
+	$cost.reservationID:=$reservation.ID
+	$cost.unitPence:=$unitPence
+	$cost.amountPence:=$total
+	$cost.recordedBy:=$user
+	$status:=$cost.save()
+	If (Not($status.success))
+		throw(1004; "Part cost save failed: "+String($status.statusText))
 	End if
 	$movement:=ds.StockMovements.new()
 	$movement.partID:=$partID

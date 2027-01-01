@@ -64,7 +64,7 @@ identifies which parts have actually been implemented and verified.
 
 The current native schema contains vehicles, defects, jobs, drivers,
 assignments, parts, reservations, stock movements, receipts and adjustments, service
-records, job tasks and costs, fuel and charging events, demo user roles and
+records, job tasks and costs, part-issue cost snapshots, fuel and charging events, demo user roles and
 role events, release events, bays, mechanics, bookings and booking events,
 meter events, vehicle profiles, daily checks, inspections, inspection
 requirements and interval events. The 4D service classes separate
@@ -77,6 +77,12 @@ snapshots; a replacement links to the interrupted assignment it covers.
 The current model handles active duty, not scheduled future time intervals.
 Stock corrections append a signed movement with an actor and reason; they
 cannot reduce available stock below zero or consume reserved quantities.
+Each issue atomically saves a user-entered unit price and extended cost
+against its reservation, so later prices cannot rewrite recorded job costs.
+This does not value inventory receipts or calculate a stock valuation.
+Vehicle recorded spending sums energy, job work and issued parts; job work
+orders exclude energy. A missing issue-cost snapshot prevents a total rather
+than silently treating the issue as free. Other operating costs are not tracked.
 
 The inspection list presents the latest recorded outcome and independently
 registered deadline by vehicle and free-text inspection type. Overdue

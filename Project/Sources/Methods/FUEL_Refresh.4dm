@@ -4,7 +4,8 @@ var $fuelEvents : cs.FuelEventsSelection
 var $energyEvents : cs.EnergyEventsSelection
 var $i : Integer
 var $summary : Object
-var $workCosts : cs.JobCostService
+var $costs : cs.CostService
+var $costSummary : Object
 Form.events:=New collection()
 If (Form.energyType="Electric")
 	$energyEvents:=ds.EnergyEvents.query("vehicleID = :1"; Form.vehicleID).orderBy("recordedOn desc, ID desc")
@@ -26,5 +27,10 @@ If ($summary.ok)
 Else
 	Form.summary:=$summary.message
 End if
-$workCosts:=cs.JobCostService.new()
-Form.workCostSummary:="Recorded labour and subcontract total: "+String($workCosts.totalForVehicle(Form.vehicleID))+" pence (excludes parts)."
+$costs:=cs.CostService.new()
+$costSummary:=$costs.summary(Form.vehicleID)
+If ($costSummary.ok)
+	Form.workCostSummary:="Recorded pence: energy "+String($costSummary.energyPence)+" / work "+String($costSummary.workPence)+" / parts "+String($costSummary.partsPence)+" / total "+String($costSummary.totalPence)+"."
+Else
+	Form.workCostSummary:=$costSummary.message
+End if

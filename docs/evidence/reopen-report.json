@@ -17,6 +17,10 @@
 			"passed": true
 		},
 		{
+			"name": "part issue cost snapshot persisted",
+			"passed": true
+		},
+		{
 			"name": "assignment department and shift persist",
 			"passed": true
 		},
@@ -61,5 +65,5 @@
 			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T06:37:59.892Z"
+	"timestamp": "2027-01-01T06:42:21.661Z"
 }

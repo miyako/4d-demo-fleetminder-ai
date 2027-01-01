@@ -25,7 +25,9 @@
       },
       "QuantityLabel": {"type": "text", "left": 30, "top": 300, "width": 140, "height": 20, "text": "Quantity", "class": "ink"},
       "Quantity": {"type": "input", "left": 30, "top": 325, "width": 140, "height": 30, "dataSource": "Form.quantity", "dataSourceTypeHint": "integer"},
-      "Issue": {"type": "button", "left": 185, "top": 325, "width": 150, "height": 30, "text": "Issue parts", "method": "ObjectMethods/Issue.4dm", "events": ["onClick"]},
+      "CostLabel": {"type": "text", "left": 185, "top": 300, "width": 140, "height": 20, "text": "Unit cost (pence)", "class": "ink"},
+      "Cost": {"type": "input", "left": 185, "top": 325, "width": 140, "height": 30, "dataSource": "Form.unitPence", "dataSourceTypeHint": "integer"},
+      "Issue": {"type": "button", "left": 340, "top": 325, "width": 130, "height": 30, "text": "Issue parts", "method": "ObjectMethods/Issue.4dm", "events": ["onClick"]},
       "Close": {"type": "button", "left": 490, "top": 325, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
       "Feedback": {"type": "input", "left": 30, "top": 385, "width": 575, "height": 30, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none"}
     }}

@@ -290,6 +290,10 @@
 			"passed": true
 		},
 		{
+			"name": "part issue requires unit cost",
+			"passed": true
+		},
+		{
 			"name": "overissue rejected",
 			"passed": true
 		},
@@ -306,11 +310,19 @@
 			"passed": true
 		},
 		{
+			"name": "issue snapshots unit and extended cost",
+			"passed": true
+		},
+		{
 			"name": "issue retry is idempotent",
 			"passed": true
 		},
 		{
 			"name": "operation ID cannot be reused for a different quantity",
+			"passed": true
+		},
+		{
+			"name": "operation ID cannot be reused for a different unit cost",
 			"passed": true
 		},
 		{
@@ -358,5 +370,5 @@
 			"passed": true
 		}
 	],
-	"timestamp": "2027-01-01T06:37:57.847Z"
+	"timestamp": "2027-01-01T06:42:19.611Z"
 }
