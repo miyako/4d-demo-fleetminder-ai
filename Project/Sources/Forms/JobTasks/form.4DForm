@@ -1,0 +1,35 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 750,
+  "windowMinHeight": 480,
+  "events": ["onLoad"],
+  "windowTitle": "FleetMinder - Workshop tasks",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 750, "height": 480, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 690, "height": 35, "text": "Required workshop tasks", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Intro": {"type": "text", "left": 30, "top": 67, "width": 690, "height": 25, "text": "All tasks must be complete before a supervisor can release the vehicle.", "class": "muted"},
+      "Tasks": {
+        "type": "listbox", "left": 30, "top": 110, "width": 690, "height": 200,
+        "listboxType": "collection", "dataSource": "Form.tasks", "currentItemSource": "Form.selected", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "description", "dataSource": "This.description", "width": 270, "truncateMode": "none", "enterable": false, "header": {"name": "descriptionHeader", "text": "Task"}},
+          {"name": "state", "dataSource": "This.state", "width": 110, "truncateMode": "none", "enterable": false, "header": {"name": "stateHeader", "text": "Status"}},
+          {"name": "outcome", "dataSource": "This.outcome", "width": 190, "truncateMode": "none", "enterable": false, "header": {"name": "outcomeHeader", "text": "Outcome"}},
+          {"name": "user", "dataSource": "This.completedBy", "width": 110, "truncateMode": "none", "enterable": false, "header": {"name": "userHeader", "text": "Recorded by"}}
+        ]
+      },
+      "OutcomeLabel": {"type": "text", "left": 30, "top": 325, "width": 690, "height": 20, "text": "Task outcome or supervisor sign-off note", "class": "ink"},
+      "Outcome": {"type": "input", "left": 30, "top": 350, "width": 475, "height": 30, "dataSource": "Form.outcome", "dataSourceTypeHint": "text"},
+      "Complete": {"type": "button", "left": 520, "top": 350, "width": 200, "height": 30, "text": "Record completion", "method": "ObjectMethods/Complete.4dm", "events": ["onClick"]},
+      "Release": {"type": "button", "left": 30, "top": 400, "width": 200, "height": 30, "text": "Sign off and release", "method": "ObjectMethods/Release.4dm", "events": ["onClick"]},
+      "Feedback": {"type": "input", "left": 245, "top": 400, "width": 340, "height": 30, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none"},
+      "Close": {"type": "button", "left": 605, "top": 410, "width": 115, "height": 30, "text": "Close", "action": "cancel"}
+    }}
+  ]
+}

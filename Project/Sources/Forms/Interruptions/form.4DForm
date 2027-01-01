@@ -1,0 +1,30 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 720,
+  "windowMinHeight": 420,
+  "events": ["onLoad"],
+  "windowTitle": "FleetMinder - Interrupted routes",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 720, "height": 420, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 650, "height": 35, "text": "Interrupted routes", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Description": {"type": "text", "left": 30, "top": 67, "width": 650, "height": 25, "text": "Routes affected by a safety hold remain visible here.", "class": "muted"},
+      "Assignments": {
+        "type": "listbox", "left": 30, "top": 110, "width": 660, "height": 230,
+        "listboxType": "collection", "dataSource": "Form.assignments", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "route", "dataSource": "This.route", "width": 250, "truncateMode": "none", "enterable": false, "header": {"name": "routeHeader", "text": "Route / task"}},
+          {"name": "asset", "dataSource": "This.vehicle.assetCode", "width": 120, "truncateMode": "none", "enterable": false, "header": {"name": "assetHeader", "text": "Vehicle"}},
+          {"name": "driver", "dataSource": "This.driver.fullName", "width": 170, "truncateMode": "none", "enterable": false, "header": {"name": "driverHeader", "text": "Driver"}},
+          {"name": "date", "dataSource": "This.assignedOn", "width": 100, "truncateMode": "none", "enterable": false, "header": {"name": "dateHeader", "text": "Date"}}
+        ]
+      },
+      "Close": {"type": "button", "left": 575, "top": 370, "width": 115, "height": 28, "text": "Close", "action": "cancel"}
+    }}
+  ]
+}

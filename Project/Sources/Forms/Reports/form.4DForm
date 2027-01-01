@@ -1,0 +1,21 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 550,
+  "windowMinHeight": 370,
+  "windowTitle": "FleetMinder - Reports",
+  "destination": "detailScreen",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 550, "height": 370, "class": "surface"},
+      "Title": {"type": "text", "left": 35, "top": 30, "width": 480, "height": 35, "text": "Export a report", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Intro": {"type": "text", "left": 35, "top": 80, "width": 480, "height": 40, "text": "The dossier uses the vehicle selected on the fleet board.", "class": "muted"},
+      "Fleet": {"type": "button", "left": 35, "top": 145, "width": 220, "height": 35, "text": "Fleet status summary", "method": "ObjectMethods/Fleet.4dm", "events": ["onClick"]},
+      "Vehicle": {"type": "button", "left": 285, "top": 145, "width": 220, "height": 35, "text": "Selected vehicle dossier", "method": "ObjectMethods/Vehicle.4dm", "events": ["onClick"]},
+      "Downtime": {"type": "button", "left": 35, "top": 205, "width": 220, "height": 35, "text": "Vehicle downtime", "method": "ObjectMethods/Downtime.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 390, "top": 300, "width": 115, "height": 30, "text": "Close", "action": "cancel"}
+    }}
+  ]
+}

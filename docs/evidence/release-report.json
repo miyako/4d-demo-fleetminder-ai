@@ -1,0 +1,78 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "non-supervisor sign-off rejected",
+			"passed": true
+		},
+		{
+			"name": "supervisor restored",
+			"passed": true
+		},
+		{
+			"name": "open safety-hold downtime calculated",
+			"passed": true
+		},
+		{
+			"name": "incomplete tasks block release",
+			"passed": true
+		},
+		{
+			"name": "required task completed",
+			"passed": true
+		},
+		{
+			"name": "required task completed",
+			"passed": true
+		},
+		{
+			"name": "empty sign-off note rejected",
+			"passed": true
+		},
+		{
+			"name": "another open job blocks release",
+			"passed": true
+		},
+		{
+			"name": "temporary conflict removed",
+			"passed": true
+		},
+		{
+			"name": "supervisor releases completed job",
+			"passed": true
+		},
+		{
+			"name": "release atomically resolves defect and job",
+			"passed": true
+		},
+		{
+			"name": "closed downtime ends at sign-off",
+			"passed": true
+		},
+		{
+			"name": "sign-off audit records OS identity",
+			"passed": true
+		},
+		{
+			"name": "release frees booked capacity",
+			"passed": true
+		},
+		{
+			"name": "duplicate sign-off rejected",
+			"passed": true
+		},
+		{
+			"name": "released vehicle can be assigned",
+			"passed": true
+		},
+		{
+			"name": "completed route releases vehicle and driver",
+			"passed": true
+		},
+		{
+			"name": "assignment completion cannot repeat",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T05:56:56.816Z"
+}

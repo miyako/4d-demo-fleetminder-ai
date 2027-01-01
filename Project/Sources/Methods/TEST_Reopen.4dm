@@ -1,0 +1,28 @@
+MESSAGES OFF
+var $vehicle : cs.VehiclesEntity
+var $checks : Collection
+var $report : Object
+var $inventory : cs.InventoryService
+var $part : cs.PartsEntity
+var $inspections : cs.InspectionService
+var $calendar : Collection
+$checks:=New collection()
+$vehicle:=ds.Vehicles.query("assetCode = :1"; "WB-101")[0]
+TEST_Check($checks; "safety hold persisted"; ($vehicle.status="Safety hold"))
+TEST_Check($checks; "defect persisted"; (ds.Defects.all().length=1))
+TEST_Check($checks; "job persisted"; (ds.Jobs.all().length=1))
+TEST_Check($checks; "interrupted and replacement assignments persisted"; (ds.Assignments.all().length=2))
+TEST_Check($checks; "workshop task outcome persisted"; (ds.JobTasks.query("state = :1 and outcome = :2"; "Completed"; "Pads replaced").length=1))
+TEST_Check($checks; "workshop capacity booking persisted"; (ds.Bookings.query("state = :1"; "Booked").length=1))
+TEST_Check($checks; "fuel transaction and odometer persisted"; (ds.FuelEvents.query("operationID = :1"; "test-fuel").length=1) & ($vehicle.odometer=25110))
+TEST_Check($checks; "verified service persisted"; (ds.ServiceRecords.query("vehicleID = :1 and reference = :2"; $vehicle.ID; "test-service").length=1))
+TEST_Check($checks; "meter history persisted"; (ds.MeterEvents.query("source = :1"; "Manual").length=1))
+$inspections:=cs.InspectionService.new()
+$calendar:=$inspections.calendar()
+TEST_Check($checks; "inspection history and latest failure persisted"; (ds.Inspections.all().length=2) & ($calendar.length=1) & ($calendar[0].state="Failed"))
+$inventory:=cs.InventoryService.new()
+$part:=ds.Parts.query("partCode = :1"; "BR-100")[0]
+TEST_Check($checks; "stock ledger persisted"; ($inventory.available($part.ID)=10))
+$report:=New object("checks"; $checks; "timestamp"; Timestamp)
+File("/PACKAGE/reopen-report.json").setText(JSON Stringify($report; *))
+QUIT 4D

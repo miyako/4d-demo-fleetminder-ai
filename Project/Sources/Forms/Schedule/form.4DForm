@@ -1,0 +1,52 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 800,
+  "windowMinHeight": 690,
+  "events": ["onLoad"],
+  "windowTitle": "FleetMinder - Workshop capacity",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 800, "height": 690, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 740, "height": 35, "text": "Workshop capacity", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Intro": {"type": "text", "left": 30, "top": 70, "width": 740, "height": 25, "text": "One job per bay and mechanic per day. Select both resources.", "class": "muted"},
+      "BayLabel": {"type": "text", "left": 30, "top": 110, "width": 340, "height": 20, "text": "Workshop bays", "fontWeight": "bold", "class": "ink"},
+      "MechanicLabel": {"type": "text", "left": 410, "top": 110, "width": 340, "height": 20, "text": "Mechanics and skills", "fontWeight": "bold", "class": "ink"},
+      "Bays": {
+        "type": "listbox", "left": 30, "top": 140, "width": 340, "height": 180,
+        "listboxType": "collection", "dataSource": "Form.bays", "currentItemSource": "Form.bay", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "bayName", "dataSource": "This.name", "width": 320, "truncateMode": "none", "enterable": false, "header": {"name": "bayNameHeader", "text": "Bay"}}
+        ]
+      },
+      "Mechanics": {
+        "type": "listbox", "left": 410, "top": 140, "width": 360, "height": 180,
+        "listboxType": "collection", "dataSource": "Form.mechanics", "currentItemSource": "Form.mechanic", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "mechanicName", "dataSource": "This.name", "width": 210, "truncateMode": "none", "enterable": false, "header": {"name": "mechanicNameHeader", "text": "Mechanic"}},
+          {"name": "skill", "dataSource": "This.skill", "width": 130, "truncateMode": "none", "enterable": false, "header": {"name": "skillHeader", "text": "Skill"}}
+        ]
+      },
+      "BookingLabel": {"type": "text", "left": 30, "top": 335, "width": 740, "height": 20, "text": "Active bookings", "fontWeight": "bold", "class": "ink"},
+      "Bookings": {
+        "type": "listbox", "left": 30, "top": 360, "width": 740, "height": 145,
+        "listboxType": "collection", "dataSource": "Form.bookings", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "date", "dataSource": "This.plannedDate", "width": 150, "truncateMode": "none", "enterable": false, "header": {"name": "dateHeader", "text": "Date"}},
+          {"name": "job", "dataSource": "This.jobID", "width": 90, "truncateMode": "none", "enterable": false, "header": {"name": "jobHeader", "text": "Job"}},
+          {"name": "bay", "dataSource": "This.bay.name", "width": 190, "truncateMode": "none", "enterable": false, "header": {"name": "bayHeader", "text": "Bay"}},
+          {"name": "mechanic", "dataSource": "This.mechanic.name", "width": 260, "truncateMode": "none", "enterable": false, "header": {"name": "mechanicHeader", "text": "Mechanic"}}
+        ]
+      },
+      "DateLabel": {"type": "text", "left": 30, "top": 520, "width": 260, "height": 20, "text": "Planned date", "class": "ink"},
+      "Date": {"type": "input", "left": 30, "top": 545, "width": 220, "height": 30, "dataSource": "Form.plannedDate", "dataSourceTypeHint": "date"},
+      "Book": {"type": "button", "left": 275, "top": 545, "width": 210, "height": 30, "text": "Book selected resources", "method": "ObjectMethods/Book.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 655, "top": 610, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 610, "width": 600, "height": 30, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none"}
+    }}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "missing preference defaults to light",
+			"passed": true
+		},
+		{
+			"name": "dark preference saved",
+			"passed": true
+		},
+		{
+			"name": "saved preference reloaded",
+			"passed": true
+		},
+		{
+			"name": "unsupported preference rejected",
+			"passed": true
+		},
+		{
+			"name": "rejection preserves saved preference",
+			"passed": true
+		},
+		{
+			"name": "invalid JSON reports an error",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T05:44:05.583Z"
+}

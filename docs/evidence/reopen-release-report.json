@@ -1,0 +1,29 @@
+{
+	"checks": [
+		{
+			"name": "released vehicle assignment persisted",
+			"passed": true
+		},
+		{
+			"name": "job closure persisted",
+			"passed": true
+		},
+		{
+			"name": "defect resolution persisted",
+			"passed": true
+		},
+		{
+			"name": "authorised sign-off persisted",
+			"passed": true
+		},
+		{
+			"name": "closed booking persisted",
+			"passed": true
+		},
+		{
+			"name": "route completion persisted",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T05:56:58.886Z"
+}

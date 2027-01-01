@@ -1,0 +1,20 @@
+# 4D data and derived files
+[dD][aA][tT][aA]/
+Logs/
+DerivedData/
+Libraries/
+userPreferences.*/
+/compile.json
+/test-report.json
+/reopen-report.json
+/release-report.json
+/reopen-release-report.json
+/preferences-report.json
+/document-report.json
+/weather-report.json
+/Settings/
+seed-error.log
+.DS_Store
+node_modules/
+dist/
+.astro/

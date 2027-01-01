@@ -1,0 +1,15 @@
+{
+	"validFixtureAccepted": true,
+	"invalidFixtureRejected": true,
+	"liveOrCached": {
+		"ok": true,
+		"message": "Current Open-Meteo conditions.",
+		"temperature": 4.1,
+		"wind": 7.9,
+		"observedAt": "2027-01-01T05:45",
+		"source": "Open-Meteo / London demonstration coordinates",
+		"bucket": "2027-01-01-59",
+		"retrievedAt": "2027-01-01T05:57:22.646Z"
+	},
+	"secondReadCached": true
+}

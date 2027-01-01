@@ -1,0 +1,22 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 550,
+  "windowMinHeight": 320,
+  "windowTitle": "FleetMinder - Appearance",
+  "destination": "detailScreen",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 550, "height": 320, "class": "surface"},
+      "Title": {"type": "text", "left": 35, "top": 30, "width": 480, "height": 35, "text": "Choose your appearance", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Intro": {"type": "text", "left": 35, "top": 80, "width": 480, "height": 30, "text": "Saved outside business data. Printing remains light.", "class": "muted"},
+      "Light": {"type": "button", "left": 35, "top": 140, "width": 140, "height": 35, "text": "Light", "method": "ObjectMethods/Light.4dm", "events": ["onClick"]},
+      "Dark": {"type": "button", "left": 205, "top": 140, "width": 140, "height": 35, "text": "Dark", "method": "ObjectMethods/Dark.4dm", "events": ["onClick"]},
+      "System": {"type": "button", "left": 375, "top": 140, "width": 140, "height": 35, "text": "System", "method": "ObjectMethods/System.4dm", "events": ["onClick"]},
+      "Feedback": {"type": "input", "left": 35, "top": 205, "width": 480, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"},
+      "Close": {"type": "button", "left": 400, "top": 260, "width": 115, "height": 30, "text": "Close", "action": "cancel"}
+    }}
+  ]
+}

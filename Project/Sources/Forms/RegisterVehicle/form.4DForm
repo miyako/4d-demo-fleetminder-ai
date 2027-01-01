@@ -1,0 +1,38 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 740,
+  "windowMinHeight": 620,
+  "events": ["onLoad"],
+  "windowTitle": "FleetMinder - Register vehicle",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 740, "height": 620, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 680, "height": 35, "text": "Register a vehicle", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Intro": {"type": "text", "left": 30, "top": 70, "width": 680, "height": 25, "text": "Service intervals are set from the usage class.", "class": "muted"},
+      "AssetLabel": {"type": "text", "left": 30, "top": 115, "width": 320, "height": 20, "text": "Asset code", "class": "ink"},
+      "Asset": {"type": "input", "left": 30, "top": 140, "width": 320, "height": 30, "dataSource": "Form.asset", "dataSourceTypeHint": "text"},
+      "DescriptionLabel": {"type": "text", "left": 390, "top": 115, "width": 320, "height": 20, "text": "Vehicle description", "class": "ink"},
+      "Description": {"type": "input", "left": 390, "top": 140, "width": 320, "height": 30, "dataSource": "Form.description", "dataSourceTypeHint": "text"},
+      "DepartmentLabel": {"type": "text", "left": 30, "top": 195, "width": 320, "height": 20, "text": "Department", "class": "ink"},
+      "Department": {"type": "input", "left": 30, "top": 220, "width": 320, "height": 30, "dataSource": "Form.department", "dataSourceTypeHint": "text"},
+      "QualificationLabel": {"type": "text", "left": 390, "top": 195, "width": 320, "height": 20, "text": "Required qualification: Car or HGV", "class": "ink"},
+      "Qualification": {"type": "input", "left": 390, "top": 220, "width": 320, "height": 30, "dataSource": "Form.qualification", "dataSourceTypeHint": "text"},
+      "UsageLabel": {"type": "text", "left": 30, "top": 275, "width": 320, "height": 20, "text": "Usage class: Standard or Heavy", "class": "ink"},
+      "Usage": {"type": "input", "left": 30, "top": 300, "width": 320, "height": 30, "dataSource": "Form.usageClass", "dataSourceTypeHint": "text"},
+      "EnergyLabel": {"type": "text", "left": 390, "top": 275, "width": 320, "height": 20, "text": "Energy: Diesel, Petrol or Electric", "class": "ink"},
+      "Energy": {"type": "input", "left": 390, "top": 300, "width": 320, "height": 30, "dataSource": "Form.energyType", "dataSourceTypeHint": "text"},
+      "OdometerLabel": {"type": "text", "left": 30, "top": 355, "width": 320, "height": 20, "text": "Current odometer (km)", "class": "ink"},
+      "Odometer": {"type": "input", "left": 30, "top": 380, "width": 320, "height": 30, "dataSource": "Form.odometer", "dataSourceTypeHint": "integer"},
+      "HoursLabel": {"type": "text", "left": 390, "top": 355, "width": 320, "height": 20, "text": "Current engine hours", "class": "ink"},
+      "Hours": {"type": "input", "left": 390, "top": 380, "width": 320, "height": 30, "dataSource": "Form.engineHours", "dataSourceTypeHint": "integer"},
+      "Save": {"type": "button", "left": 30, "top": 460, "width": 180, "height": 30, "text": "Register vehicle", "method": "ObjectMethods/Save.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 595, "top": 460, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 535, "width": 680, "height": 30, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}
+    }}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 1130,
+  "windowMinHeight": 720,
+  "rightMargin": 0,
+  "bottomMargin": 0,
+  "events": ["onLoad"],
+  "windowTitle": "FleetMinder - Fleet control",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 1130, "height": 720, "class": "surface"},
+      "TopBar": {"type": "rectangle", "left": 0, "top": 0, "width": 1130, "height": 105, "fill": "#103344", "stroke": "#103344"},
+      "Brand": {"type": "text", "left": 38, "top": 20, "width": 420, "height": 36, "text": "FleetMinder", "fontSize": 25, "fontWeight": "bold", "stroke": "#FFFFFF"},
+      "Subtitle": {"type": "text", "left": 40, "top": 62, "width": 650, "height": 20, "text": "WESTBOROUGH SERVICES   /   FLEET CONTROL", "fontSize": 11, "stroke": "#B6DDD7"},
+      "Weather": {"type": "button", "left": 950, "top": 36, "width": 140, "height": 30, "text": "Road weather", "method": "ObjectMethods/Weather.4dm", "events": ["onClick"]},
+      "Planner": {"type": "button", "left": 795, "top": 36, "width": 145, "height": 30, "text": "Service planner", "method": "ObjectMethods/Planner.4dm", "events": ["onClick"]},
+      "Guide": {"type": "button", "left": 640, "top": 36, "width": 145, "height": 30, "text": "Walkthrough", "method": "ObjectMethods/Guide.4dm", "events": ["onClick"]},
+      "Reports": {"type": "button", "left": 485, "top": 36, "width": 145, "height": 30, "text": "Reports", "method": "ObjectMethods/Reports.4dm", "events": ["onClick"]},
+      "Preferences": {"type": "button", "left": 875, "top": 647, "width": 145, "height": 30, "text": "Appearance", "method": "ObjectMethods/Preferences.4dm", "events": ["onClick"]},
+      "Heading": {"type": "text", "left": 38, "top": 130, "width": 600, "height": 35, "text": "A clear view of the fleet.", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Assignments": {"type": "button", "left": 550, "top": 125, "width": 150, "height": 30, "text": "Active assignments", "method": "ObjectMethods/Assignments.4dm", "events": ["onClick"]},
+      "Intro": {"type": "text", "left": 40, "top": 170, "width": 490, "height": 22, "text": "Select an asset to report a critical defect.", "fontSize": 12, "class": "muted"},
+      "Register": {"type": "button", "left": 550, "top": 165, "width": 150, "height": 30, "text": "Register vehicle", "method": "ObjectMethods/Register.4dm", "events": ["onClick"]},
+      "Search": {"type": "input", "left": 735, "top": 151, "width": 230, "height": 30, "dataSource": "Form.search", "dataSourceTypeHint": "text", "placeholder": "Asset, vehicle or department"},
+      "Find": {"type": "button", "left": 975, "top": 151, "width": 115, "height": 30, "text": "Search", "method": "ObjectMethods/Find.4dm", "events": ["onClick"]},
+      "Vehicles": {
+        "type": "listbox", "left": 40, "top": 215, "width": 660, "height": 360,
+        "listboxType": "collection", "dataSource": "Form.vehicles", "currentItemSource": "Form.selected",
+        "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "34px", "verticalAlign": "middle",
+        "method": "ObjectMethods/Vehicles.4dm", "events": ["onSelectionChange"],
+        "columns": [
+          {"name": "code", "dataSource": "This.assetCode", "width": 100, "truncateMode": "none", "enterable": false, "header": {"name": "codeHeader", "text": "Asset"}},
+          {"name": "vehicle", "dataSource": "This.description", "width": 175, "truncateMode": "none", "enterable": false, "header": {"name": "vehicleHeader", "text": "Vehicle"}},
+          {"name": "department", "dataSource": "This.department", "width": 120, "truncateMode": "none", "enterable": false, "header": {"name": "departmentHeader", "text": "Department"}},
+          {"name": "status", "dataSource": "This.status", "width": 120, "truncateMode": "none", "enterable": false, "header": {"name": "statusHeader", "text": "Status"}},
+          {"name": "meter", "dataSource": "This.odometer", "width": 120, "truncateMode": "none", "enterable": false, "header": {"name": "meterHeader", "text": "Odometer"}}
+        ]
+      },
+      "Panel": {"type": "rectangle", "left": 735, "top": 215, "width": 355, "height": 360, "class": "panel", "borderRadius": 12},
+      "PanelTitle": {"type": "text", "left": 760, "top": 240, "width": 310, "height": 28, "text": "Report a critical defect", "fontSize": 17, "fontWeight": "bold", "class": "ink"},
+      "PanelInfo": {"type": "text", "left": 760, "top": 278, "width": 310, "height": 35, "text": "This removes the vehicle from service.", "fontSize": 12, "class": "ink"},
+      "NoteLabel": {"type": "text", "left": 760, "top": 325, "width": 300, "height": 20, "text": "Defect description", "class": "ink"},
+      "Note": {"type": "input", "left": 760, "top": 350, "width": 300, "height": 30, "dataSource": "Form.note", "dataSourceTypeHint": "text"},
+      "ReadingLabel": {"type": "text", "left": 760, "top": 396, "width": 300, "height": 20, "text": "Current odometer", "class": "ink"},
+      "Reading": {"type": "input", "left": 760, "top": 421, "width": 300, "height": 30, "dataSource": "Form.reading", "dataSourceTypeHint": "integer"},
+      "Report": {"type": "button", "left": 760, "top": 475, "width": 220, "height": 34, "text": "Apply safety hold", "method": "ObjectMethods/Report.4dm", "events": ["onClick"]},
+      "Feedback": {"type": "input", "left": 40, "top": 603, "width": 1025, "height": 35, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none"},
+      "Dispatch": {"type": "button", "left": 40, "top": 647, "width": 190, "height": 30, "text": "Assign selected vehicle", "method": "ObjectMethods/Dispatch.4dm", "events": ["onClick"]},
+      "Refresh": {"type": "button", "left": 240, "top": 647, "width": 110, "height": 30, "text": "Refresh", "method": "ObjectMethods/Refresh.4dm", "events": ["onClick"]},
+      "Interruptions": {"type": "button", "left": 360, "top": 647, "width": 180, "height": 30, "text": "Interrupted routes", "method": "ObjectMethods/Interruptions.4dm", "events": ["onClick"]},
+      "Jobs": {"type": "button", "left": 550, "top": 647, "width": 150, "height": 30, "text": "Workshop jobs", "method": "ObjectMethods/Jobs.4dm", "events": ["onClick"]},
+      "Fuel": {"type": "button", "left": 710, "top": 647, "width": 145, "height": 30, "text": "Fuel and cost", "method": "ObjectMethods/Fuel.4dm", "events": ["onClick"]},
+      "Footer": {"type": "text", "left": 1030, "top": 655, "width": 60, "height": 20, "text": "4D", "fontSize": 11, "class": "muted"}
+    }}
+  ]
+}

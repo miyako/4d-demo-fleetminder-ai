@@ -1,0 +1,32 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 800,
+  "windowMinHeight": 480,
+  "events": ["onLoad"],
+  "windowTitle": "FleetMinder - Active assignments",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 800, "height": 480, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 740, "height": 35, "text": "Active assignments", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Intro": {"type": "text", "left": 30, "top": 70, "width": 740, "height": 25, "text": "Complete a finished route to free its driver and vehicle.", "class": "muted"},
+      "Assignments": {
+        "type": "listbox", "left": 30, "top": 110, "width": 740, "height": 230,
+        "listboxType": "collection", "dataSource": "Form.assignments", "currentItemSource": "Form.selected", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "asset", "dataSource": "This.vehicle.assetCode", "width": 115, "truncateMode": "none", "enterable": false, "header": {"name": "assetHeader", "text": "Asset"}},
+          {"name": "driver", "dataSource": "This.driver.fullName", "width": 200, "truncateMode": "none", "enterable": false, "header": {"name": "driverHeader", "text": "Driver"}},
+          {"name": "route", "dataSource": "This.route", "width": 260, "truncateMode": "none", "enterable": false, "header": {"name": "routeHeader", "text": "Route"}},
+          {"name": "date", "dataSource": "This.assignedOn", "width": 140, "truncateMode": "none", "enterable": false, "header": {"name": "dateHeader", "text": "Assigned"}}
+        ]
+      },
+      "Complete": {"type": "button", "left": 30, "top": 365, "width": 210, "height": 30, "text": "Complete selected route", "method": "ObjectMethods/Complete.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 655, "top": 365, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 420, "width": 740, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}
+    }}
+  ]
+}

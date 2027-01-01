@@ -1,0 +1,38 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 800,
+  "windowMinHeight": 480,
+  "events": ["onLoad"],
+  "windowTitle": "FleetMinder - Service planner",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 800, "height": 480, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 740, "height": 35, "text": "Service planner", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Description": {"type": "text", "left": 30, "top": 67, "width": 740, "height": 25, "text": "Due status uses the latest verified service and class-specific intervals.", "class": "muted"},
+      "Rows": {
+        "type": "listbox", "left": 30, "top": 110, "width": 740, "height": 270,
+        "listboxType": "collection", "dataSource": "Form.rows", "currentItemSource": "Form.selected", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
+        "columns": [
+          {"name": "asset", "dataSource": "This.asset", "width": 90, "truncateMode": "none", "enterable": false, "header": {"name": "assetHeader", "text": "Asset"}},
+          {"name": "vehicle", "dataSource": "This.vehicle", "width": 140, "truncateMode": "none", "enterable": false, "header": {"name": "vehicleHeader", "text": "Vehicle"}},
+          {"name": "class", "dataSource": "This.usageClass", "width": 80, "truncateMode": "none", "enterable": false, "header": {"name": "classHeader", "text": "Usage"}},
+          {"name": "status", "dataSource": "This.status", "width": 90, "truncateMode": "none", "enterable": false, "header": {"name": "statusHeader", "text": "Status"}},
+          {"name": "date", "dataSource": "This.nextDate", "width": 110, "truncateMode": "none", "enterable": false, "header": {"name": "dateHeader", "text": "Due date"}},
+          {"name": "reading", "dataSource": "This.nextReading", "width": 120, "truncateMode": "none", "enterable": false, "header": {"name": "readingHeader", "text": "Due odometer"}},
+          {"name": "hours", "dataSource": "This.nextHours", "width": 110, "truncateMode": "none", "enterable": false, "header": {"name": "hoursHeader", "text": "Due hours"}}
+        ]
+      },
+      "Record": {"type": "button", "left": 30, "top": 410, "width": 175, "height": 30, "text": "Record service", "method": "ObjectMethods/Record.4dm", "events": ["onClick"]},
+      "Refresh": {"type": "button", "left": 215, "top": 410, "width": 80, "height": 30, "text": "Refresh", "method": "ObjectMethods/Refresh.4dm", "events": ["onClick"]},
+      "Meters": {"type": "button", "left": 305, "top": 410, "width": 110, "height": 30, "text": "Update meters", "method": "ObjectMethods/Meters.4dm", "events": ["onClick"]},
+      "Inspection": {"type": "button", "left": 425, "top": 410, "width": 115, "height": 30, "text": "Add inspection", "method": "ObjectMethods/Inspection.4dm", "events": ["onClick"]},
+      "Calendar": {"type": "button", "left": 550, "top": 410, "width": 95, "height": 30, "text": "Calendar", "method": "ObjectMethods/Calendar.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 655, "top": 410, "width": 115, "height": 30, "text": "Close", "action": "cancel"}
+    }}
+  ]
+}

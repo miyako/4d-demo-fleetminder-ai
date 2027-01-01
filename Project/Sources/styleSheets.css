@@ -1,0 +1,15 @@
+@media (prefers-color-scheme: light) {
+  .surface { fill: #F7F9F7; stroke: #F7F9F7; }
+  .panel { fill: #E7F1EE; stroke: #E7F1EE; }
+  .ink { stroke: #103344; }
+  .muted { stroke: #37525C; }
+  .caution { stroke: #9B4C24; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .surface { fill: #172A31; stroke: #172A31; }
+  .panel { fill: #243E43; stroke: #243E43; }
+  .ink { stroke: #E2F3EF; }
+  .muted { stroke: #B5CDC9; }
+  .caution { stroke: #FFCA98; }
+}
