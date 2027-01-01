@@ -3,6 +3,8 @@ var $vehicle : cs.VehiclesEntity
 var $job : cs.JobsEntity
 var $defects : cs.DefectService
 var $scheduler : cs.ScheduleService
+var $maintenance : cs.MaintenanceService
+var $serviceVehicle : cs.VehiclesEntity
 var $result : Object
 var $window : Integer
 If (Not(SEED_Ensure()))
@@ -26,6 +28,20 @@ If (Not($result.ok))
 	return
 End if
 $result:=$scheduler.estimate($job.ID; Current date+2; "Parts and inspection")
+If (Not($result.ok))
+	File("/PACKAGE/Data/capture-error.log").setText($result.message)
+	QUIT 4D
+	return
+End if
+$serviceVehicle:=ds.Vehicles.query("assetCode = :1"; "WB-102")[0]
+$maintenance:=cs.MaintenanceService.new()
+$result:=$maintenance.plan($serviceVehicle.ID; Current date+1; "Preventive service")
+If (Not($result.ok))
+	File("/PACKAGE/Data/capture-error.log").setText($result.message)
+	QUIT 4D
+	return
+End if
+$result:=$scheduler.bookService($serviceVehicle.ID; ds.Bays.query("name = :1"; "Bay 1")[0].ID; ds.Mechanics.query("name = :1"; "Sidney Khan")[0].ID)
 If (Not($result.ok))
 	File("/PACKAGE/Data/capture-error.log").setText($result.message)
 	QUIT 4D

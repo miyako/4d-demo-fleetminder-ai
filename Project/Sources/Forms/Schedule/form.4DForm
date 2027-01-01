@@ -13,7 +13,7 @@
     {"objects": {
       "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 800, "height": 860, "class": "surface"},
       "Title": {"type": "text", "left": 30, "top": 25, "width": 740, "height": 35, "text": "Workshop capacity", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
-      "Intro": {"type": "text", "left": 30, "top": 70, "width": 740, "height": 25, "text": "One job per bay and mechanic per day. Select both resources.", "class": "muted"},
+      "Intro": {"type": "text", "left": 30, "top": 70, "width": 740, "height": 25, "text": "One booking per bay and mechanic per day. Service plans share capacity.", "class": "muted"},
       "BayLabel": {"type": "text", "left": 30, "top": 110, "width": 340, "height": 20, "text": "Workshop bays", "fontWeight": "bold", "class": "ink"},
       "MechanicLabel": {"type": "text", "left": 410, "top": 110, "width": 340, "height": 20, "text": "Mechanics and skills", "fontWeight": "bold", "class": "ink"},
       "Bays": {
@@ -37,9 +37,10 @@
         "listboxType": "collection", "dataSource": "Form.bookings", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px",
         "columns": [
           {"name": "date", "dataSource": "This.plannedDate", "width": 150, "truncateMode": "none", "enterable": false, "header": {"name": "dateHeader", "text": "Date"}},
-          {"name": "job", "dataSource": "This.jobID", "width": 90, "truncateMode": "none", "enterable": false, "header": {"name": "jobHeader", "text": "Job"}},
-          {"name": "bay", "dataSource": "This.bay.name", "width": 190, "truncateMode": "none", "enterable": false, "header": {"name": "bayHeader", "text": "Bay"}},
-          {"name": "mechanic", "dataSource": "This.mechanic.name", "width": 260, "truncateMode": "none", "enterable": false, "header": {"name": "mechanicHeader", "text": "Mechanic"}}
+          {"name": "job", "dataSource": "This.jobID", "width": 70, "truncateMode": "none", "enterable": false, "header": {"name": "jobHeader", "text": "Job"}},
+          {"name": "plan", "dataSource": "This.servicePlanID", "width": 90, "truncateMode": "none", "enterable": false, "header": {"name": "planHeader", "text": "Service plan"}},
+          {"name": "bay", "dataSource": "This.bay.name", "width": 170, "truncateMode": "none", "enterable": false, "header": {"name": "bayHeader", "text": "Bay"}},
+          {"name": "mechanic", "dataSource": "This.mechanic.name", "width": 220, "truncateMode": "none", "enterable": false, "header": {"name": "mechanicHeader", "text": "Mechanic"}}
         ]
       },
       "DateLabel": {"type": "text", "left": 30, "top": 520, "width": 260, "height": 20, "text": "Planned date", "class": "ink"},

@@ -1,0 +1,34 @@
+{
+  "$4d": {"version": "1", "kind": "form"},
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 740,
+  "windowMinHeight": 530,
+  "events": ["onLoad"],
+  "windowTitle": "FleetMinder - Preventive service capacity",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {"objects": {}},
+    {"objects": {
+      "Background": {"type": "rectangle", "left": 0, "top": 0, "width": 740, "height": 530, "class": "surface"},
+      "Title": {"type": "text", "left": 30, "top": 25, "width": 680, "height": 35, "text": "Preventive service capacity", "fontSize": 22, "fontWeight": "bold", "class": "ink"},
+      "Plan": {"type": "input", "left": 30, "top": 70, "width": 680, "height": 25, "dataSource": "Form.planLabel", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "muted"},
+      "BayLabel": {"type": "text", "left": 30, "top": 110, "width": 320, "height": 20, "text": "Workshop bays", "fontWeight": "bold", "class": "ink"},
+      "MechanicLabel": {"type": "text", "left": 390, "top": 110, "width": 320, "height": 20, "text": "Mechanics and skills", "fontWeight": "bold", "class": "ink"},
+      "Bays": {"type": "listbox", "left": 30, "top": 140, "width": 320, "height": 180, "listboxType": "collection", "dataSource": "Form.bays", "currentItemSource": "Form.bay", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px", "columns": [
+        {"name": "bayName", "dataSource": "This.name", "width": 300, "enterable": false, "header": {"name": "bayHeader", "text": "Bay"}}
+      ]},
+      "Mechanics": {"type": "listbox", "left": 390, "top": 140, "width": 320, "height": 180, "listboxType": "collection", "dataSource": "Form.mechanics", "currentItemSource": "Form.mechanic", "selectionMode": "single", "resizingMode": "legacy", "rowHeight": "30px", "columns": [
+        {"name": "mechanicName", "dataSource": "This.name", "width": 180, "enterable": false, "header": {"name": "mechanicHeader", "text": "Mechanic"}},
+        {"name": "skill", "dataSource": "This.skill", "width": 120, "enterable": false, "header": {"name": "skillHeader", "text": "Skill"}}
+      ]},
+      "Current": {"type": "input", "left": 30, "top": 345, "width": 680, "height": 25, "dataSource": "Form.currentBooking", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"},
+      "Note": {"type": "text", "left": 30, "top": 380, "width": 680, "height": 20, "text": "The selected mechanic must have General skill. One full day is reserved.", "fontSize": 11, "class": "muted"},
+      "Book": {"type": "button", "left": 30, "top": 425, "width": 190, "height": 30, "text": "Book selected resources", "method": "ObjectMethods/Book.4dm", "events": ["onClick"]},
+      "CancelBooking": {"type": "button", "left": 235, "top": 425, "width": 190, "height": 30, "text": "Cancel service booking", "method": "ObjectMethods/CancelBooking.4dm", "events": ["onClick"]},
+      "Close": {"type": "button", "left": 595, "top": 425, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
+      "Feedback": {"type": "input", "left": 30, "top": 475, "width": 680, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}
+    }}
+  ]
+}

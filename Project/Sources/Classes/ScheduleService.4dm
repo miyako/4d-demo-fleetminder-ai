@@ -73,6 +73,7 @@ Try
 		$booking:=ds.Bookings.new()
 	End if
 	$booking.jobID:=$job.ID
+	$booking.ownerKey:="job/"+String($job.ID)
 	$booking.bayID:=$bay.ID
 	$booking.mechanicID:=$mechanic.ID
 	$booking.plannedDate:=$date
@@ -369,4 +370,218 @@ Catch
 		$job.unlock()
 	End if
 	$result.message:="Completion estimate failed: "+String(Last errors[0].message)
+End try
+
+Function bookService($vehicleID : Integer; $bayID : Integer; $mechanicID : Integer) -> $result : Object
+var $vehicle : cs.VehiclesEntity
+var $plans : cs.ServicePlansSelection
+var $plan : cs.ServicePlansEntity
+var $bay : cs.BaysEntity
+var $mechanic : cs.MechanicsEntity
+var $bookings : cs.BookingsSelection
+var $booking : cs.BookingsEntity
+var $status : Object
+var $bayKey; $mechanicKey; $user : Text
+var $locked; $inTransaction : Boolean
+$result:=New object("ok"; False; "message"; "Service capacity was not booked.")
+$user:=Current system user
+If ((Length(Trim($user))=0) | (ds.UserRoles.query("systemUser = :1 and role = :2"; $user; "Supervisor").length#1))
+	$result.message:="Only a demo supervisor can book service capacity."
+	return $result
+End if
+$vehicle:=ds.Vehicles.get($vehicleID)
+$bay:=ds.Bays.get($bayID)
+$mechanic:=ds.Mechanics.get($mechanicID)
+If (($vehicle=Null) | ($bay=Null) | ($mechanic=Null))
+	$result.message:="Select a vehicle, bay and mechanic."
+	return $result
+End if
+Try
+	$status:=$vehicle.lock()
+	If (Not($status.success))
+		$result.message:="The vehicle is being changed by another process."
+		return $result
+	End if
+	$locked:=True
+	$plans:=ds.ServicePlans.query("vehicleID = :1 and state = :2"; $vehicleID; "Planned")
+	If ($plans.length#1)
+		$vehicle.unlock()
+		$result.message:="The vehicle must have exactly one active service plan."
+		return $result
+	End if
+	$plan:=$plans[0]
+	If ($plan.plannedOn<Current date)
+		$vehicle.unlock()
+		$result.message:="Revise the overdue service plan before booking capacity."
+		return $result
+	End if
+	If ($mechanic.skill#"General")
+		$vehicle.unlock()
+		$result.message:="A General-skilled mechanic is required for preventive service."
+		return $result
+	End if
+	$bookings:=ds.Bookings.query("servicePlanID = :1"; $plan.ID)
+	If ($bookings.length>1)
+		throw(1001; "The service plan has inconsistent bookings.")
+	End if
+	If ($bookings.length=1)
+		$booking:=$bookings[0]
+		If ($booking.state="Booked")
+			If (($booking.bayID=$bayID) & ($booking.mechanicID=$mechanicID) & ($booking.plannedDate=$plan.plannedOn))
+				$vehicle.unlock()
+				$result.ok:=True
+				$result.message:="This service booking is already recorded."
+				return $result
+			End if
+			$vehicle.unlock()
+			$result.message:="Cancel the current service booking before changing resources."
+			return $result
+		End if
+		If ($booking.state#"Cancelled")
+			throw(1002; "The service booking is not available for reuse.")
+		End if
+	End if
+	$bayKey:=String($plan.plannedOn; "yyyy-MM-dd")+"/bay/"+String($bayID)
+	$mechanicKey:=String($plan.plannedOn; "yyyy-MM-dd")+"/mechanic/"+String($mechanicID)
+	If ((ds.Bookings.query("bayKey = :1"; $bayKey).length>0) | (ds.Bookings.query("mechanicKey = :1"; $mechanicKey).length>0))
+		$vehicle.unlock()
+		$result.message:="The selected bay or mechanic is already booked for that date."
+		return $result
+	End if
+	ds.startTransaction()
+	$inTransaction:=True
+	If ($booking=Null)
+		$booking:=ds.Bookings.new()
+	End if
+	$booking.servicePlanID:=$plan.ID
+	$booking.ownerKey:="service/"+String($plan.ID)
+	$booking.bayID:=$bayID
+	$booking.mechanicID:=$mechanicID
+	$booking.plannedDate:=$plan.plannedOn
+	$booking.state:="Booked"
+	$booking.bayKey:=$bayKey
+	$booking.mechanicKey:=$mechanicKey
+	$status:=$booking.save()
+	If (Not($status.success))
+		throw(1003; "Could not save service booking: "+String($status.statusText))
+	End if
+	$status:=This.saveEvent($booking; "Booked"; 0; 0; !00-00-00!)
+	If (Not($status.success))
+		throw(1004; "Could not save booking history: "+String($status.statusText))
+	End if
+	If (Not(ds.validateTransaction()))
+		ds.cancelTransaction()
+		$inTransaction:=False
+		$vehicle.unlock()
+		$result.message:="The service booking could not be committed."
+		return $result
+	End if
+	$inTransaction:=False
+	$vehicle.unlock()
+	$locked:=False
+	$result.ok:=True
+	$result.message:="Service capacity booked for "+String($plan.plannedOn; "yyyy-MM-dd")+"."
+Catch
+	If ($inTransaction)
+		ds.cancelTransaction()
+	End if
+	If ($locked)
+		$vehicle.unlock()
+	End if
+	$result.message:="Service booking failed: "+String(Last errors[0].message)
+End try
+
+Function finishServiceBooking($planID : Integer; $kind : Text) -> $result : Object
+var $bookings : cs.BookingsSelection
+var $booking : cs.BookingsEntity
+var $status : Object
+var $oldBay; $oldMechanic : Integer
+var $oldDate : Date
+$result:=New object("success"; False; "statusText"; "Invalid service booking transition.")
+If (($kind#"Cancelled") & ($kind#"Closed"))
+	return $result
+End if
+$bookings:=ds.Bookings.query("servicePlanID = :1 and state = :2"; $planID; "Booked")
+If ($bookings.length=0)
+	$result.success:=True
+	return $result
+End if
+If ($bookings.length#1)
+	$result.statusText:="The service plan has inconsistent active bookings."
+	return $result
+End if
+$booking:=$bookings[0]
+$oldBay:=$booking.bayID
+$oldMechanic:=$booking.mechanicID
+$oldDate:=$booking.plannedDate
+$booking.state:=$kind
+$booking.bayKey:=Lowercase($kind)+"/bay/"+String($booking.ID)
+$booking.mechanicKey:=Lowercase($kind)+"/mechanic/"+String($booking.ID)
+$status:=$booking.save()
+If (Not($status.success))
+	return $status
+End if
+$result:=This.saveEvent($booking; $kind; $oldBay; $oldMechanic; $oldDate)
+
+Function cancelService($vehicleID : Integer) -> $result : Object
+var $vehicle : cs.VehiclesEntity
+var $plans : cs.ServicePlansSelection
+var $status : Object
+var $user : Text
+var $locked; $inTransaction : Boolean
+$result:=New object("ok"; False; "message"; "Service booking was not cancelled.")
+$user:=Current system user
+If ((Length(Trim($user))=0) | (ds.UserRoles.query("systemUser = :1 and role = :2"; $user; "Supervisor").length#1))
+	$result.message:="Only a demo supervisor can cancel service capacity."
+	return $result
+End if
+$vehicle:=ds.Vehicles.get($vehicleID)
+If ($vehicle=Null)
+	$result.message:="Select a vehicle."
+	return $result
+End if
+Try
+	$status:=$vehicle.lock()
+	If (Not($status.success))
+		$result.message:="The vehicle is being changed by another process."
+		return $result
+	End if
+	$locked:=True
+	$plans:=ds.ServicePlans.query("vehicleID = :1 and state = :2"; $vehicleID; "Planned")
+	If ($plans.length#1)
+		$vehicle.unlock()
+		$result.message:="The vehicle must have exactly one active service plan."
+		return $result
+	End if
+	If (ds.Bookings.query("servicePlanID = :1 and state = :2"; $plans[0].ID; "Booked").length#1)
+		$vehicle.unlock()
+		$result.message:="The service plan must have one active booking."
+		return $result
+	End if
+	ds.startTransaction()
+	$inTransaction:=True
+	$status:=This.finishServiceBooking($plans[0].ID; "Cancelled")
+	If (Not($status.success))
+		throw(1001; "Could not cancel service booking: "+String($status.statusText))
+	End if
+	If (Not(ds.validateTransaction()))
+		ds.cancelTransaction()
+		$inTransaction:=False
+		$vehicle.unlock()
+		$result.message:="The cancellation could not be committed."
+		return $result
+	End if
+	$inTransaction:=False
+	$vehicle.unlock()
+	$locked:=False
+	$result.ok:=True
+	$result.message:="Service booking cancelled; capacity is available."
+Catch
+	If ($inTransaction)
+		ds.cancelTransaction()
+	End if
+	If ($locked)
+		$vehicle.unlock()
+	End if
+	$result.message:="Service booking cancellation failed: "+String(Last errors[0].message)
 End try

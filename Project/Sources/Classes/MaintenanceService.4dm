@@ -46,6 +46,7 @@ var $status : Object
 var $user : Text
 var $plans : cs.ServicePlansSelection
 var $plan : cs.ServicePlansEntity
+var $scheduler : cs.ScheduleService
 var $locked; $inTransaction : Boolean
 $result:=New object("ok"; False; "message"; "Service record was not saved.")
 $user:=Current system user
@@ -115,6 +116,11 @@ Try
 			If (Not($status.success))
 				throw(1003; "Could not complete the service plan: "+String($status.statusText))
 			End if
+			$scheduler:=cs.ScheduleService.new()
+			$status:=$scheduler.finishServiceBooking($plan.ID; "Closed")
+			If (Not($status.success))
+				throw(1004; "Could not close service capacity: "+String($status.statusText))
+			End if
 		End if
 	End if
 	If (Not(ds.validateTransaction()))
@@ -144,6 +150,7 @@ var $vehicle : cs.VehiclesEntity
 var $plans : cs.ServicePlansSelection
 var $previous; $plan : cs.ServicePlansEntity
 var $status; $due : Object
+var $scheduler : cs.ScheduleService
 var $user : Text
 var $locked; $inTransaction : Boolean
 $result:=New object("ok"; False; "message"; "Service plan was not recorded.")
@@ -197,6 +204,11 @@ Try
 	ds.startTransaction()
 	$inTransaction:=True
 	If ($plans.length=1)
+		$scheduler:=cs.ScheduleService.new()
+		$status:=$scheduler.finishServiceBooking($previous.ID; "Cancelled")
+		If (Not($status.success))
+			throw(1004; "Could not release previous service capacity: "+String($status.statusText))
+		End if
 		$previous.state:="Superseded"
 		$status:=$previous.save()
 		If (Not($status.success))
@@ -244,9 +256,10 @@ Function cancelPlan($vehicleID : Integer; $reason : Text) -> $result : Object
 var $vehicle : cs.VehiclesEntity
 var $plans : cs.ServicePlansSelection
 var $plan : cs.ServicePlansEntity
+var $scheduler : cs.ScheduleService
 var $status : Object
 var $user : Text
-var $locked : Boolean
+var $locked; $inTransaction : Boolean
 $result:=New object("ok"; False; "message"; "Service plan was not cancelled.")
 $user:=Trim(Current system user)
 $reason:=Trim($reason)
@@ -277,6 +290,13 @@ Try
 		return $result
 	End if
 	$plan:=$plans[0]
+	ds.startTransaction()
+	$inTransaction:=True
+	$scheduler:=cs.ScheduleService.new()
+	$status:=$scheduler.finishServiceBooking($plan.ID; "Cancelled")
+	If (Not($status.success))
+		throw(1002; "Could not release service capacity: "+String($status.statusText))
+	End if
 	$plan.state:="Cancelled"
 	$plan.cancelReason:=$reason
 	$plan.cancelledBy:=$user
@@ -285,11 +305,22 @@ Try
 	If (Not($status.success))
 		throw(1001; "Could not cancel service plan: "+String($status.statusText))
 	End if
+	If (Not(ds.validateTransaction()))
+		ds.cancelTransaction()
+		$inTransaction:=False
+		$vehicle.unlock()
+		$result.message:="The service plan cancellation could not be committed."
+		return $result
+	End if
+	$inTransaction:=False
 	$vehicle.unlock()
 	$locked:=False
 	$result.ok:=True
 	$result.message:="Service plan cancelled."
 Catch
+	If ($inTransaction)
+		ds.cancelTransaction()
+	End if
 	If ($locked)
 		$vehicle.unlock()
 	End if

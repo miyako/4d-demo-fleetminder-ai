@@ -1,0 +1,78 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fresh seed",
+			"passed": true
+		},
+		{
+			"name": "first service planned",
+			"passed": true
+		},
+		{
+			"name": "preventive service requires general skill",
+			"passed": true
+		},
+		{
+			"name": "service reserves shared capacity",
+			"passed": true
+		},
+		{
+			"name": "service booking retry is idempotent",
+			"passed": true
+		},
+		{
+			"name": "multiple service bookings can coexist",
+			"passed": true
+		},
+		{
+			"name": "repair cannot reserve mechanic used by service",
+			"passed": true
+		},
+		{
+			"name": "repair cannot reserve bay used by service",
+			"passed": true
+		},
+		{
+			"name": "repair can reserve different bay",
+			"passed": true
+		},
+		{
+			"name": "service cannot reserve resources already in use",
+			"passed": true
+		},
+		{
+			"name": "service booking cancellation frees capacity",
+			"passed": true
+		},
+		{
+			"name": "service cannot reserve bay used by a repair",
+			"passed": true
+		},
+		{
+			"name": "cancelled service booking can be reused",
+			"passed": true
+		},
+		{
+			"name": "plan revision releases old capacity",
+			"passed": true
+		},
+		{
+			"name": "revised plan can reserve capacity",
+			"passed": true
+		},
+		{
+			"name": "verified service closes booking atomically",
+			"passed": true
+		},
+		{
+			"name": "plan cancellation releases booking",
+			"passed": true
+		},
+		{
+			"name": "cancelling without a service plan reports an error",
+			"passed": true
+		}
+	],
+	"timestamp": "2027-01-01T07:04:06.546Z"
+}

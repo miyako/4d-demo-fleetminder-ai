@@ -78,7 +78,11 @@ Preventive service plans snapshot the verified-service baseline and its
 due date, distance and hour thresholds. Revisions supersede rather than erase
 the prior plan; cancellation records a reason and actor. A later verified
 service completes an active plan atomically, while a backdated service does
-not. Plans do not reserve capacity or create workshop jobs.
+not. A plan may reserve a bay and General-skilled mechanic in the same booking
+ledger used by repair jobs. Unique owner and resource keys prevent duplicate
+bookings; cancellation, revision or verified completion releases its capacity
+with booking history in the same transaction. Plans do not create workshop
+jobs or reserve parts.
 
 An assignment stores the task, department and shift as dispatch-time
 snapshots; a replacement links to the interrupted assignment it covers.

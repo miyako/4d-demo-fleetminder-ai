@@ -27,9 +27,10 @@
       "ReasonLabel": {"type": "text", "left": 250, "top": 350, "width": 400, "height": 20, "text": "Planning or cancellation reason", "class": "ink"},
       "Date": {"type": "input", "left": 30, "top": 375, "width": 200, "height": 30, "dataSource": "Form.plannedOn", "dataSourceTypeHint": "date"},
       "Reason": {"type": "input", "left": 250, "top": 375, "width": 460, "height": 30, "dataSource": "Form.reason", "dataSourceTypeHint": "text"},
-      "Note": {"type": "text", "left": 30, "top": 420, "width": 680, "height": 25, "text": "Planning does not reserve workshop resources or remove the vehicle from duty.", "fontSize": 11, "class": "muted"},
+      "Note": {"type": "text", "left": 30, "top": 420, "width": 680, "height": 25, "text": "Reserve capacity separately; planning does not remove the vehicle from duty.", "fontSize": 11, "class": "muted"},
       "Save": {"type": "button", "left": 30, "top": 460, "width": 180, "height": 30, "text": "Record service plan", "method": "ObjectMethods/Save.4dm", "events": ["onClick"]},
       "CancelPlan": {"type": "button", "left": 225, "top": 460, "width": 180, "height": 30, "text": "Cancel active plan", "method": "ObjectMethods/CancelPlan.4dm", "events": ["onClick"]},
+      "Capacity": {"type": "button", "left": 420, "top": 460, "width": 165, "height": 30, "text": "Reserve capacity", "method": "ObjectMethods/Capacity.4dm", "events": ["onClick"]},
       "Close": {"type": "button", "left": 595, "top": 460, "width": 115, "height": 30, "text": "Close", "action": "cancel"},
       "Feedback": {"type": "input", "left": 30, "top": 510, "width": 680, "height": 25, "dataSource": "Form.feedback", "dataSourceTypeHint": "text", "enterable": false, "borderStyle": "none", "class": "ink"}
     }}
