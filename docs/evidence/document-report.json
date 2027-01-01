@@ -10,6 +10,18 @@
 			"passed": true
 		},
 		{
+			"name": "dossier includes interrupted assignment",
+			"passed": true
+		},
+		{
+			"name": "dossier includes ongoing hold",
+			"passed": true
+		},
+		{
+			"name": "unrelated vehicle has no assignment or hold",
+			"passed": true
+		},
+		{
 			"name": "work order PDF exported",
 			"passed": true
 		},
@@ -22,8 +34,8 @@
 			"passed": true
 		}
 	],
-	"fleetPath": "/PACKAGE/Data/fleet-8547B198EECF4717AF4EFBCD400267B9.pdf",
-	"vehiclePath": "/PACKAGE/Data/vehicle-8547B198EECF4717AF4EFBCD400267B9.pdf",
-	"workPath": "/PACKAGE/Data/work-8547B198EECF4717AF4EFBCD400267B9.pdf",
-	"timestamp": "2027-01-01T07:32:49.520Z"
+	"fleetPath": "/PACKAGE/Data/fleet-6E0150CB400B4AFC805365AAECDE1253.pdf",
+	"vehiclePath": "/PACKAGE/Data/vehicle-6E0150CB400B4AFC805365AAECDE1253.pdf",
+	"workPath": "/PACKAGE/Data/work-6E0150CB400B4AFC805365AAECDE1253.pdf",
+	"timestamp": "2027-01-01T07:36:03.965Z"
 }

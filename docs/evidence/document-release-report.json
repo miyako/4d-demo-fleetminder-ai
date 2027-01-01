@@ -1,0 +1,41 @@
+{
+	"allPassed": true,
+	"checks": [
+		{
+			"name": "fleet status PDF exported",
+			"passed": true
+		},
+		{
+			"name": "vehicle dossier PDF exported",
+			"passed": true
+		},
+		{
+			"name": "dossier includes interrupted assignment",
+			"passed": true
+		},
+		{
+			"name": "dossier includes released hold",
+			"passed": true
+		},
+		{
+			"name": "unrelated vehicle has no assignment or hold",
+			"passed": true
+		},
+		{
+			"name": "work order PDF exported",
+			"passed": true
+		},
+		{
+			"name": "existing PDF is not overwritten",
+			"passed": true
+		},
+		{
+			"name": "missing vehicle rejected",
+			"passed": true
+		}
+	],
+	"fleetPath": "/PACKAGE/Data/fleet-96BF9D869E914D879C26F4D63608259E.pdf",
+	"vehiclePath": "/PACKAGE/Data/vehicle-96BF9D869E914D879C26F4D63608259E.pdf",
+	"workPath": "/PACKAGE/Data/work-96BF9D869E914D879C26F4D63608259E.pdf",
+	"timestamp": "2027-01-01T07:36:10.426Z"
+}

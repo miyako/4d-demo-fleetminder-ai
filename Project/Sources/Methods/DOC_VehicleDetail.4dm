@@ -1,14 +1,16 @@
 #DECLARE($vehicle : cs.VehiclesEntity) -> $lines : Collection
-var $block : Collection
+var $block; $periods : Collection
 var $profiles : cs.VehicleProfilesSelection
 var $defects : cs.DefectsSelection
 var $services : cs.ServiceRecordsSelection
 var $requirements : cs.InspectionRequirementsSelection
 var $inspections : cs.InspectionsSelection
 var $jobs : cs.JobsSelection
+var $assignments : cs.AssignmentsSelection
 var $costService : cs.CostService
-var $cost : Object
-var $i : Integer
+var $downtime : cs.DowntimeService
+var $cost; $period : Object
+var $i; $periodCount : Integer
 $lines:=New collection()
 DOC_AddLines($lines; "VEHICLE PROFILE AND METERS")
 DOC_AddLines($lines; "Usage: "+$vehicle.usageClass+" / energy: "+$vehicle.energyType)
@@ -34,6 +36,49 @@ If ($cost.ok)
 	DOC_AddLines($lines; "Recorded total: "+String($cost.totalPence)+"p")
 Else
 	DOC_AddLines($lines; $cost.message)
+End if
+DOC_AddLines($lines; "")
+DOC_AddLines($lines; "ASSIGNMENT HISTORY")
+$assignments:=ds.Assignments.query("vehicleID = :1"; $vehicle.ID).orderBy("ID asc")
+If ($assignments.length=0)
+	DOC_AddLines($lines; "No assignments recorded.")
+End if
+For ($i; 0; $assignments.length-1)
+	$block:=New collection()
+	DOC_AddLines($block; "Assignment "+String($assignments[$i].ID)+" / "+$assignments[$i].state)
+	DOC_AddLines($block; "Task: "+$assignments[$i].route)
+	DOC_AddLines($block; "Driver: "+$assignments[$i].driver.fullName)
+	DOC_AddLines($block; "Department: "+$assignments[$i].department+" / shift: "+$assignments[$i].shift)
+	DOC_AddLines($block; "Assigned: "+String($assignments[$i].assignedOn; "yyyy-MM-dd"))
+	If ($assignments[$i].completedOn#Null)
+		DOC_AddLines($block; "Completed: "+String($assignments[$i].completedOn; "yyyy-MM-dd"))
+	End if
+	If ($assignments[$i].replacesID#Null)
+		If ($assignments[$i].replacesID>0)
+			DOC_AddLines($block; "Covers interrupted assignment "+String($assignments[$i].replacesID))
+		End if
+	End if
+	DOC_AddLines($block; "")
+	DOC_AddBlock($lines; $block)
+End for
+DOC_AddLines($lines; "CRITICAL DEFECT HOLD PERIODS")
+DOC_AddLines($lines; "Days use calendar-date differences only.")
+DOC_AddLines($lines; "Other downtime is not included.")
+$downtime:=cs.DowntimeService.new()
+$periods:=$downtime.rows(Current date)
+For ($i; 0; $periods.length-1)
+	$period:=$periods[$i]
+	If ($period.vehicleID=$vehicle.ID)
+		$periodCount:=$periodCount+1
+		$block:=New collection()
+		DOC_AddLines($block; $period.start+" / "+$period.end)
+		DOC_AddLines($block; $period.state+" / days: "+$period.daysText)
+		DOC_AddLines($block; "")
+		DOC_AddBlock($lines; $block)
+	End if
+End for
+If ($periodCount=0)
+	DOC_AddLines($lines; "No critical defect holds recorded.")
 End if
 DOC_AddLines($lines; "")
 DOC_AddLines($lines; "DEFECT HISTORY")
